@@ -40,9 +40,7 @@ import android.nfc.tech.MifareClassic;
 import android.nfc.tech.NfcA;
 import android.os.Build;
 import android.provider.OpenableColumns;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.util.SparseArray;
 import android.util.TypedValue;
@@ -214,7 +212,6 @@ public class Common extends Application {
 
     private static NfcAdapter mNfcAdapter;
     private static Context mAppContext;
-    private static float mScale;
 
 // ############################################################################
 
@@ -226,7 +223,6 @@ public class Common extends Application {
     public void onCreate() {
         super.onCreate();
         mAppContext = getApplicationContext();
-        mScale = getResources().getDisplayMetrics().density;
 
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -811,18 +807,6 @@ public class Common extends Application {
             return mHasMifareClassicSupport == 1;
         }
 
-        // Check for the MifareClassic class.
-        // It is most likely there on all NFC enabled phones.
-        // Therefore this check is not needed.
-        /*
-        try {
-            Class.forName("android.nfc.tech.MifareClassic");
-        } catch( ClassNotFoundException e ) {
-            // Class not found. Devices does not support MIFARE Classic.
-            return false;
-        }
-        */
-
         // Check if ther is any NFC hardware at all.
         if (NfcAdapter.getDefaultAdapter(mAppContext) == null) {
             mUseAsEditorOnly = true;
@@ -911,17 +895,6 @@ public class Common extends Application {
                 return -2;
             }
             return 0;
-
-        // This is no longer valid. There are some devices (e.g. LG's F60)
-        // that have this system feature but no MIFARE Classic support.
-        // (The F60 has a Broadcom NFC controller.)
-        /*
-        } else if (context.getPackageManager().hasSystemFeature(
-                "com.nxp.mifare")){
-            // Tag does not support MIFARE Classic.
-            return -2;
-        */
-
         } else {
             // Check if device does not support MIFARE Classic.
             // For doing so, check if the SAK of the tag indicate that
@@ -949,32 +922,6 @@ public class Common extends Application {
                     return -2;
                 }
             }
-
-            // Old MIFARE Classic support check. No longer valid.
-            // Check if the ATQA + SAK of the tag indicate that it's a MIFARE Classic tag.
-            // See: http://www.nxp.com/documents/application_note/AN10833.pdf
-            // (Table 5 and 6)
-            // 0x28 is for some emulated tags.
-            /*
-            NfcA nfca = NfcA.get(tag);
-            byte[] atqa = nfca.getAtqa();
-            if (atqa[1] == 0 &&
-                    (atqa[0] == 4 || atqa[0] == (byte)0x44 ||
-                     atqa[0] == 2 || atqa[0] == (byte)0x42)) {
-                // ATQA says it is most likely a MIFARE Classic tag.
-                byte sak = (byte)nfca.getSak();
-                if (sak == 8 || sak == 9 || sak == (byte)0x18 ||
-                                            sak == (byte)0x88 ||
-                                            sak == (byte)0x28) {
-                    // SAK says it is most likely a MIFARE Classic tag.
-                    // --> Device does not support MIFARE Classic.
-                    return -1;
-                }
-            }
-            // Nope, it's not the device (most likely).
-            // The tag does not support MIFARE Classic.
-            return -2;
-            */
         }
     }
 
@@ -1992,19 +1939,6 @@ public static String decLE2Hex(String dec) {
     }
 
     /**
-     * Create a colored string.
-     * @param data The text to be colored.
-     * @param color The color for the text.
-     * @return A colored string.
-     */
-    public static SpannableString colorString(String data, int color) {
-        SpannableString ret = new SpannableString(data);
-        ret.setSpan(new ForegroundColorSpan(color),
-                0, data.length(), 0);
-        return ret;
-    }
-
-    /**
      * Get the current themes accent color.
      * @param context Context with a theme.
      * @return The accent color of the theme.
@@ -2106,15 +2040,6 @@ public static String decLE2Hex(String dec) {
         while((read = in.read(buffer)) != -1){
           out.write(buffer, 0, read);
         }
-    }
-
-    /**
-     * Convert Dips to pixels.
-     * @param dp Dips.
-     * @return Dips as px.
-     */
-    public static int dpToPx(int dp) {
-        return (int) (dp * mScale + 0.5f);
     }
 
     /**
