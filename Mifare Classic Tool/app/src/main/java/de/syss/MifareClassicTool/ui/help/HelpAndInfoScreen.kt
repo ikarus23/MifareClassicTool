@@ -1,6 +1,7 @@
 package de.syss.MifareClassicTool.ui.help
 
 import android.view.ViewGroup
+import android.graphics.Color
 import android.webkit.WebView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.WindowInsets
@@ -56,6 +57,8 @@ fun HelpAndInfoScreen(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
+                    // Avoid a white flash before the (possibly dark) page is drawn.
+                    setBackgroundColor(Color.TRANSPARENT)
                     loadUrl("file:///android_asset/help/help.html")
                     webView = this
                 }

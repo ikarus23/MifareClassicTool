@@ -21,12 +21,53 @@
 -->
 
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Help and Info</title>
+  <style>
+    :root {
+      --background: #F6F8FA;
+      --text: #1F2328;
+      --link: #0284C7;
+      --line: #D0D7DE;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0D1117;
+        --text: #E6EDF3;
+        --link: #38BDF8;
+        --line: #30363D;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--background);
+      color: var(--text);
+      font-family: sans-serif;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+    a {
+      color: var(--link);
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+    }
+    .logo {
+      text-align: center;
+    }
+    .logo img {
+      width: 250px;
+      max-width: 100%;
+    }
+  </style>
 </head>
 <body>
-  <font face="sans-serif">
-  <div align="center">
-    <img src="mct_logo.png" width="250px" alt="logo" />
+  <div class="logo">
+    <img src="mct_logo.png" alt="logo" />
   </div>
   <hr>
   <h1>Help and Info</h1>
@@ -41,8 +82,8 @@
       </ul>
     </li>
     <li><a href="#getting_started">2. Getting Started</a></li>
-    <li><a href="#read_tag">3 Read Tag</a></li>
-    <li><a href="#write_tag">4 Write Tags</a>
+    <li><a href="#read_tag">3. Read Tag</a></li>
+    <li><a href="#write_tag">4. Write Tag</a>
     <ul>
       <li><a href="#write_block">4.1 Write Block</a></li>
       <li><a href="#write_dump">4.2 Write Dump (Clone)</a></li>
@@ -228,10 +269,10 @@
     &quot;Read Tag&quot; from the main menu. Changes to these key files
     will be lost. Create your own key file for your keys.
     <br><br>
-    Once you know some keys, you cam to put them into a simple text
+    Once you know some keys, you can put them into a simple text
     file (one key per line). You can do this on your PC and import
     the file using MCT's <a href="#import_export_tool">Import/Export
-    Tool</a>, or you can create a new key file via &quot;Edit or Add
+    Tool</a>, or you can create a new key file via &quot;Edit/Add
     Key File&quot; from the main menu. If you are finished setting up your
     key file, you can read a tag using &quot;Read Tag&quot; from the main menu.
     <br><br>
@@ -266,7 +307,7 @@
         Press &quot;Read Tag&quot; in the main menu. Now select
         key files which (perhaps) contain the keys for the tag.
         You can also specify the range of sectors you want to read.
-        Start the mapping process with the lower right button.<br>
+        Start the mapping process with the button at the bottom.<br>
         But: For large key files this could take quite some time!
       </li>
       <li>
@@ -365,7 +406,7 @@
     <a href="https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf">
     MIFARE Classic (1k) Datasheet</a> (PDF).
 
-  <h3 id="trans_rest_value_block">4.4 Transfer &amp; Restore Value Block</h3>
+  <h3 id="trans_rest_value_block">4.5 Transfer &amp; Restore Value Block</h3>
     Value Blocks can be configured to only be decrementable. However, the decrement permission
     also allows to do a transfer and restore operation. In combination with another writable block
     (staging block) this can be used to bypass the decrement-only limitation and to
@@ -386,15 +427,14 @@
       </li>
       <li>
         <i>Open a saved tag</i><br>
-        You can edit a saved dump via &quot;Edit Tag Dump&quot; from
+        You can edit a saved dump via &quot;Edit/Analyze Dump File&quot; from
         the main menu.
       </li>
     </ul>
-    You can save a dump into a file by pressing the save toolbar button
-    (or menu item).
+    You can save a dump into a file via the menu.
 
   <h3 id="share_dump">5.1 Share a Dump</h3>
-    From the dump editor, you can share a dump (via toolbar or menu item).
+    From the dump editor, you can share a dump (via the menu).
     You can choose between Apps that are willing to process the dump file.
     Note that some Apps fail to process the dump.<br>
     Apps which are known to work with MCT: Gmail, Bluetooth, etc.
@@ -592,8 +632,8 @@
 
 
   <h2 id="external_nfc">8. External NFC</h2>
-    MCT can be used with
-    <a href="https://play.google.com/store/apps/details?id=eu.dedb.nfc.service">External NFC</a>.
+    MCT can be used with the External NFC app
+    (eu.dedb.nfc.service, no longer available on Google Play).
     This app allows you to connect an external USB-based RFID reader to
     your Android device. Not every RFID reader is supported by External
     NFC and your Android device must be USB-OTG enabled.<br><br>
@@ -607,11 +647,8 @@
 
     According to user reports, the ACR 122U reader works the best.<br><br>
 
-    For questions regarding the External NFC app please have a look at its
-    <a href="https://play.google.com/store/apps/details?id=eu.dedb.nfc.service">Play Store</a>
-    page and/or contact its developer.
+    For questions regarding the External NFC app please contact its developer.
 
 
-  </font>
 </body>
 </html>
