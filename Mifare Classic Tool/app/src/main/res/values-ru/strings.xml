@@ -266,7 +266,6 @@
     <string name="action_save_as_default">Сохранить по умолчанию</string>
     <string name="action_save_keys">Сохранить ключи</string>
     <string name="action_calc_bcc">Расчет BCC</string>
-    <string name="action_install_external_nfc">Установите «Внешний NFC»</string>
     <string name="action_start_external_nfc">Перейдите в раздел «Внешний NFC».</string>
     <string name="action_external_nfc_is_running">«Внешний NFC» работает.</string>
     <string name="action_clone_uid">Вычислить блок 0 и клонировать UID</string>
@@ -377,18 +376,32 @@
     <string name="dialog_nfc_not_enabled">NFC не включен. Перейдите в раздел «Настройки» и включите его.</string>
     <string name="dialog_nfc_not_enabled_title">NFC не включен</string>
     <string name="dialog_no_mfc_support_device_title">Не поддерживается MIFARE Classic</string>
-    <string name="dialog_no_mfc_support_device">«Ваше устройство (по аппаратным причинам) не
-        поддерживает MIFARE Classic! Единственное, что возможно, — это отобразить UID и
-        некоторую другую общую информацию. Дальнейшие операции ввода-вывода невозможны.
-        &lt;br />&lt;br />Вы можете просмотреть список известных устройств без поддержки MIFARE Classic
-        на странице &lt;a href=https://github.com/ikarus23/MifareClassicTool/blob/master/INCOMPATIBLE_DEVICES.md>GitHub&lt;/a>.
-        Если вашего устройства нет в этом списке , напишите &lt;a href=mailto:fooblubb@gmail.com>электронное письмо разработчику&lt;/a>.
-        &lt;br />&lt;br />Если ваше устройство поддерживает USB-OTG, вы можете подключить внешний Устройство чтения NFC
-        на ваше устройство Android. Классический инструмент MIFARE должен работать вместе с приложением &lt;i>External NFC&lt;/i>,
-        которое поддерживает несколько устройств чтения NFC на базе USB. Однако могут быть некоторые ограничения».
-    </string>
+    <string name="dialog_no_mfc_support_device">
+        <![CDATA[
+        Ваше устройство (по аппаратным причинам) не поддерживает MIFARE Classic!
+        Можно только отобразить UID и некоторую другую общую информацию.
+        Другие операции ввода-вывода невозможны.
+        <br /><br />Список известных устройств без поддержки MIFARE Classic доступен на
+        <a href="https://github.com/ikarus23/MifareClassicTool/blob/master/INCOMPATIBLE_DEVICES.md">GitHub</a>.
+        Если вашего устройства нет в этом списке, напишите
+        <a href="mailto:fooblubb@gmail.com">письмо разработчику</a>.
+        <br /><br />Если ваше устройство поддерживает USB-OTG, вы можете подключить к нему
+        внешний NFC-считыватель. MIFARE Classic Tool должен работать вместе с приложением
+        <i>External NFC</i>, которое поддерживает несколько USB NFC-считывателей.
+        Однако возможны некоторые ограничения.
+        ]]>
+        </string>
     <string name="dialog_no_mfc_support_tag_title">Не является тегом MIFARE Classic</string>
-    <string name="dialog_no_mfc_support_tag">Этот тег не совместим с технологией MIFARE Classic! Обратите внимание, что это приложение предназначено только для тегов MIFARE Classic! &lt;br />&lt;br />&lt;b>Пожалуйста, используйте другой тег.&lt;/b> &lt;br />&lt;br />&lt;small>(Примечание: в некоторых редких случаях это сообщение может быть ложное срабатывание, вызванное несколькими тегами в поле чтения или странными значениями ATQA+SAK.)&lt;/small></string>
+    <string name="dialog_no_mfc_support_tag">
+        <![CDATA[
+        Этот тег не совместим с технологией MIFARE Classic! Обратите внимание, что
+        это приложение предназначено только для тегов MIFARE Classic!
+        <br /><br /><b>Пожалуйста, используйте другой тег.</b>
+        <br /><br /><small>(Примечание: в редких случаях это сообщение может быть ложным
+        срабатыванием, вызванным несколькими тегами в поле считывателя или необычными
+        значениями ATQA+SAK.)</small>
+        ]]>
+        </string>
     <string name="dialog_save_dump_title">Сохранить дамп</string>
     <string name="dialog_save_dump">Введите имя файла для дампа:</string>
     <string name="dialog_mapping_range_title">Выбрать диапазон</string>
@@ -457,8 +470,8 @@
          <a href="market://details?id=de.syss.MifareClassicToolDonate">Google Play</a></b><br /><br />
          Полезная информация:<br />
          &#8226; <a href="https://github.com/ikarus23/MifareClassicTool/issues">Баг-трекер</a><br />
-         &#8226; <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Журнал изменений/История версий</a><br />
-         &#8226; <a href="http://publications.icaria.de/mct/">Документация, APK-файлы и т.д</a><br />
+         &#8226; <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Журнал изменений/История версий</a><br />
+         &#8226; <a href="https://www.icaria.de/mct/">Документация, APK-файлы и т.д</a><br />
          &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Тема на форуме Proxmark</a><br /><br />
          MIFARE&reg; является зарегистрированной торговой маркой NXP Semiconductors.
          ]]>
@@ -511,7 +524,7 @@
     <string name="dialog_donate_title">Пожертвовать</string>
     <string name="dialog_donate"><b>MIFARE Classic Tool был обновлен!</b>
         \nВы можете найти полную версию
-        <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">изменений</a>
+        <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">изменений</a>
         в интернете.
         \n\nЕсли новые функции, исправления или приложение в целом вас порадовали,
          пожалуйста, подумайте о том, чтобы порадовать разработчика. Купи ему пива! ;)

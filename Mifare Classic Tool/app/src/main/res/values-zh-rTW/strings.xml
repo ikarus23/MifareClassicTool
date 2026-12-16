@@ -299,7 +299,6 @@
     <string name="action_save_as_default">儲存為預設值</string>
     <string name="action_save_keys">儲存金鑰</string>
     <string name="action_calc_bcc">計算 BCC</string>
-    <string name="action_install_external_nfc">安裝「External NFC」</string>
     <string name="action_start_external_nfc">前往「External NFC」</string>
     <string name="action_external_nfc_is_running">「External NFC」正在執行中</string>
     <string name="action_clone_uid">產生區塊 0 並複製 UID</string>
@@ -548,9 +547,9 @@
         Google Play</a></b><br /><br />
         實用資訊：<br />
         &#8226; <a href="https://github.com/ikarus23/MifareClassicTool/issues">問題追蹤</a><br />
-        &#8226; <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日誌
+        &#8226; <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日誌
         / 版本歷史</a><br />
-        &#8226; <a href="http://publications.icaria.de/mct/">文件、
+        &#8226; <a href="https://www.icaria.de/mct/">文件、
         APK 等</a><br />
         &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Proxmark
         論壇討論串</a><br /><br />
@@ -601,7 +600,7 @@
     <string name="dialog_donate_title">贊助</string>
     <string name="dialog_donate"><b>MIFARE Classic Tool 已更新！</b>
         \n完整的
-        <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日誌</a>
+        <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日誌</a>
         可在線上查閱。
         \n\n如果新功能、修正或此 App 讓您感到滿意，
         請考慮贊助開發者，請他喝杯啤酒吧！;)

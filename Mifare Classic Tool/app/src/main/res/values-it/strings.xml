@@ -290,7 +290,6 @@
     <string name="action_save_as_default">Salva come Predefinito</string>
     <string name="action_save_keys">Salva Chiavi</string>
     <string name="action_calc_bcc">Calcola BCC</string>
-    <string name="action_install_external_nfc">Installa l\'app \"External NFC\"</string>
     <string name="action_start_external_nfc">Vai all\'app \"External NFC\"</string>
     <string name="action_external_nfc_is_running">L\'app \"External NFC\" è in esecuzione</string>
     <string name="action_clone_uid">Genera il blocco 0 e clona l\'UID</string>
@@ -512,9 +511,9 @@
         Informazioni utili:<br />
         &#8226; <a href="https://github.com/ikarus23/MifareClassicTool/issues">Bug
         Tracker</a><br />
-        &#8226; <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Changelog
+        &#8226; <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Changelog
         / Cronologia delle Versioni</a><br />
-        &#8226; <a href="http://publications.icaria.de/mct/">Documentazione,
+        &#8226; <a href="https://www.icaria.de/mct/">Documentazione,
         APK, ecc.</a><br />
         &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Discussione
         sul forum Proxmark</a><br /><br />
@@ -557,7 +556,7 @@
     <string name="dialog_donate_title">Dona</string>
     <string name="dialog_donate"><b>MIFARE Classic Tool è stato aggiornato!</b>
         \nPuoi trovare il
-        <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">changelog completo</a>
+        <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">changelog completo</a>
         online.
         \n\nSe le nuove funzionalità, i fix, o l\'app in generale ti hanno aiutato,
         prendi in considerazione la possibilità di aiutare lo sviluppatore. Offrigli una birra! ;)

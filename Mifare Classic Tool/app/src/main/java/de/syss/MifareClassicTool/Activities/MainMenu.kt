@@ -19,14 +19,12 @@ package de.syss.MifareClassicTool.Activities
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.NameNotFoundException
-import android.net.Uri
 import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Bundle
@@ -115,7 +113,7 @@ class MainMenu : AppCompatActivity() {
      * Dialogs that can be shown during the startup.
      */
     private enum class StartUpDialog {
-        FirstUse, NoMifareClassicSupport, NfcNotEnabled, InstallExternalNfc,
+        FirstUse, NoMifareClassicSupport, NfcNotEnabled, NoNfc,
         StartExternalNfcService, InfoExternalNfcService, Donate
     }
 
@@ -240,7 +238,7 @@ class MainMenu : AppCompatActivity() {
                 if (!Common.hasExternalNfcInstalled(this) && !Common.useAsEditorOnly()) {
                     mStartUpDialog.value = if (mHasNoNfc) {
                         // Here because the phone is not NFC enabled.
-                        StartUpDialog.InstallExternalNfc
+                        StartUpDialog.NoNfc
                     } else {
                         // Here because phone does not support MIFARE Classic.
                         StartUpDialog.NoMifareClassicSupport
@@ -372,19 +370,6 @@ class MainMenu : AppCompatActivity() {
     }
 
     /**
-     * Open the Google Play page of "External NFC".
-     */
-    private fun openExternalNfcMarket() {
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW,
-                Uri.parse("market://details?id=$EXTERNAL_NFC_PACKAGE")))
-        } catch (e: ActivityNotFoundException) {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(
-                "https://play.google.com/store/apps/details?id=$EXTERNAL_NFC_PACKAGE")))
-        }
-    }
-
-    /**
      * Close the current startup dialog (like a click on a button of
      * a legacy AlertDialog does).
      */
@@ -444,12 +429,8 @@ class MainMenu : AppCompatActivity() {
                 icon = alertIcon,
                 testTag = "dialog_no_mfc_support",
                 buttons = listOf(
-                    MctDialogButton(R.string.action_install_external_nfc,
-                        MctDialogButtonStyle.Primary) {
-                        closeStartUpDialog()
-                        openExternalNfcMarket()
-                    },
-                    MctDialogButton(R.string.action_editor_only) { continueAsEditorOnly() },
+                    MctDialogButton(R.string.action_editor_only,
+                        MctDialogButtonStyle.Primary) { continueAsEditorOnly() },
                     MctDialogButton(R.string.action_exit_app,
                         MctDialogButtonStyle.Danger) { exitApp() }
                 ),
@@ -472,18 +453,14 @@ class MainMenu : AppCompatActivity() {
                 ),
                 onDismissRequest = { exitApp() }
             )
-            StartUpDialog.InstallExternalNfc -> MctMessageDialog(
+            StartUpDialog.NoNfc -> MctMessageDialog(
                 title = getString(R.string.dialog_no_nfc_support_title),
                 message = getText(R.string.dialog_no_nfc_support),
                 icon = alertIcon,
-                testTag = "dialog_install_external_nfc",
+                testTag = "dialog_no_nfc",
                 buttons = listOf(
-                    MctDialogButton(R.string.action_install_external_nfc,
-                        MctDialogButtonStyle.Primary) {
-                        closeStartUpDialog()
-                        openExternalNfcMarket()
-                    },
-                    MctDialogButton(R.string.action_editor_only) { continueAsEditorOnly() },
+                    MctDialogButton(R.string.action_editor_only,
+                        MctDialogButtonStyle.Primary) { continueAsEditorOnly() },
                     MctDialogButton(R.string.action_exit_app,
                         MctDialogButtonStyle.Danger) { exitApp() }
                 ),

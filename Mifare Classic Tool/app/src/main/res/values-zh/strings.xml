@@ -278,7 +278,6 @@
     <string name="action_save_as_default">保存为默认</string>
     <string name="action_save_keys">保存密钥</string>
     <string name="action_calc_bcc">BCC 计算器</string>
-    <string name="action_install_external_nfc">安装“External NFC”App</string>
     <string name="action_start_external_nfc">转到“External NFC”App</string>
     <string name="action_external_nfc_is_running">“External NFC”正在运行</string>
     <string name="action_clone_uid">计算块 0 并克隆 UID</string>
@@ -402,7 +401,17 @@
     <string name="dialog_nfc_not_enabled">未启用 NFC，请到设置中启用。</string>
     <string name="dialog_nfc_not_enabled_title">NFC 未启用</string>
     <string name="dialog_no_mfc_support_device_title">没有支持 MIFARE Classic 的设备</string>
-    <string name="dialog_no_mfc_support_device"><![CDATA[您的设备（由于硬件）不支持 MIFARE Classic！！仅可能显示 UID 和其他一些常规信息。无法进行进一步的 I/O 操作。<br /><br />您可以在<a href="https://github.com/ikarus23/MifareClassicTool/blob/master/INCOMPATIBLE_DEVICES.md">上查看不支持 MIFARE Classic 的已知设备列表。</a>若您的设备不在该列表中，请通过电子邮件告知开发人员<a href="mailto:fooblubb@gmail.com"></a><br /><br />若您的设备支持 USB-OTG，则可以将外部 NFC 读卡器连接到 Android 设备。MIFARE Classic Tool 应该与<i>External NFC</i>应用程序配合使用，该应用程序支持多种基于 USB 的 NFC 读取器。但是可能会有一些限制。]]></string>
+    <string name="dialog_no_mfc_support_device">
+        <![CDATA[
+        您的设备（由于硬件）不支持 MIFARE Classic！仅可显示 UID 和其他一些常规信息，
+        无法进行进一步的 I/O 操作。
+        <br /><br />您可以在 <a href="https://github.com/ikarus23/MifareClassicTool/blob/master/INCOMPATIBLE_DEVICES.md">GitHub</a> 上查看不支持 MIFARE Classic 的已知设备列表。
+        若您的设备不在该列表中，请<a href="mailto:fooblubb@gmail.com">发送电子邮件给开发者</a>。
+        <br /><br />若您的设备支持 USB-OTG，则可以将外部 NFC 读卡器连接到 Android 设备。
+        MIFARE Classic Tool 应能与 <i>External NFC</i> 应用程序配合使用，该应用程序支持多种基于
+        USB 的 NFC 读卡器，但可能会有一些限制。
+        ]]>
+        </string>
     <string name="dialog_no_mfc_support_tag_title">没有 MIFARE Classic 标签</string>
     <string name="dialog_no_mfc_support_tag"><![CDATA[此标签与 MIFARE Classic 技术不兼容！请注意，此 App 仅适用于 MIFARE Classic 标签！<br /><br /><b>请使用其他标签。</b><br /><br /><small>（注意：在极少数情况下，此消息可能是由于读卡区放置了多个标签或由于特殊的 ATQA + SAK 值。）</small>]]></string>
     <string name="dialog_save_dump_title">保存转储</string>
@@ -433,16 +442,23 @@
     <string name="dialog_about_mct_title">关于 MCT</string>
     <string name="dialog_about_mct">
         <![CDATA[
+        <b>MIFARE Classic Tool (MCT)<br /><br />
         &#8226; 版本：%1$s<br />
-        &#8226; 许可证：<a href="https://www.gnu.org/licenses/gpl-3.0.txt">GPLv3</a><br />
-        &#8226; 项目主页：<a href="https://github.com/ikarus23/MifareClassicTool">MCT on GitHub</a><br />
-        &#8226; 应用评分：<a href="market://details?id=de.syss.MifareClassicTool">去谷歌商店</a><br />
-        &#8226; 捐赠：<a href="market://details?id=de.syss.MifareClassicToolDonate">去谷歌商店</a></b><br /><br />
+        &#8226; 许可证：
+        <a href="https://www.gnu.org/licenses/gpl-3.0.txt">GPLv3</a><br />
+        &#8226; 项目主页：
+        <a href="https://github.com/ikarus23/MifareClassicTool">GitHub 上的 MCT</a><br />
+        &#8226; 应用评分：
+        <a href="market://details?id=de.syss.MifareClassicTool">去 Google Play</a><br />
+        &#8226; 捐赠：
+        <a href="market://details?id=de.syss.MifareClassicToolDonate">Google Play</a></b><br /><br />
         有用的信息：<br />
         &#8226; <a href="https://github.com/ikarus23/MifareClassicTool/issues">Bug 提交处</a><br />
-        &#8226; <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日志 / 历史版本</a><br />
-        &#8226; <a href="http://publications.icaria.de/mct/">文档，安装包等</a><br />
-        &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Proxmark 论坛</a><br /><br />MIFARE&reg; 为 NXP Semiconductors 的注册商标。]]>
+        &#8226; <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日志 / 历史版本</a><br />
+        &#8226; <a href="https://www.icaria.de/mct/">文档、安装包等</a><br />
+        &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Proxmark 论坛帖子</a><br /><br />
+        MIFARE&reg; 为 NXP Semiconductors 的注册商标。
+        ]]>
     </string>
     <string name="dialog_auto_reconnect_title">自动重连</string>
     <string name="dialog_auto_reconnect">密钥映射过程中，若出现连接丢失（天线问题、超时等），该 App 将尝试重新连接（间隔 500ms）直到成功。\n\n<b>若在密钥映射过程中遇到问题，这也许有用。然而，这也可能导致 MCT 行为异常。</b>\n\n对某些已知问题，本设置也许有用：\n&#8226; 特殊标签（例如 smartMX）</string>
@@ -457,7 +473,7 @@
     <string name="dialog_save_conflict_dump">这个文件已经存在，怎么办？\n\n<b>注：包含多个转储文件的文件（使用“追加”创建）不能显示、编辑或写入。</b></string>
     <string name="dialog_save_conflict_keyfile">文件已存在，怎么办？</string>
     <string name="dialog_donate_title">捐赠</string>
-    <string name="dialog_donate"><b>MIFARE Classic Tool 更新啦！</b>\n你可以联网查看完整的<a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日志</a>\n\n如果新功能、bug 修复或者这个 App 帮助到了你，请考虑支持一下开发者。给他买瓶啤酒吧！ ;)</string>
+    <string name="dialog_donate"><b>MIFARE Classic Tool 更新啦！</b>\n你可以联网查看完整的<a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">更新日志</a>\n\n如果新功能、bug 修复或者这个 App 帮助到了你，请考虑支持一下开发者。给他买瓶啤酒吧！ ;)</string>
     <string name="dialog_save_before_quitting_title">更改未保存</string>
     <string name="dialog_save_before_quitting"><b>有未保存的更改！</b>\n要保存这些更改吗？</string>
     <string name="dialog_no_nfc_support_title">没有支持的 NFC 设备</string>
