@@ -284,7 +284,7 @@ fun MctMessageDialog(
                             onClick = button.onClick,
                             shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(
-                                1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                                1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
                             colors = ButtonDefaults.outlinedButtonColors(
                                 contentColor = if (button.style == MctDialogButtonStyle.Danger) {
                                     MaterialTheme.colorScheme.error

@@ -211,7 +211,7 @@ fun KeyEditorScreen(
                     Text(
                         text = stringResource(R.string.text_key_file_stats, state.lineCount, state.validKeyCount),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.outline
+                        color = MaterialTheme.colorScheme.outlineVariant
                     )
                 }
             }
@@ -226,7 +226,7 @@ fun KeyEditorScreen(
                     .testTag("card_key_editor_content"),
                 shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.surface,
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             ) {
                 AndroidView(
                     factory = { context ->

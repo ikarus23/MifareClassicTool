@@ -568,7 +568,7 @@ private fun WriteModeCard(
             if (isSelected) {
                 MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
             } else {
-                MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
             }
         )
     ) {
@@ -599,7 +599,7 @@ private fun WriteModeCard(
             if (isSelected) {
                 HorizontalDivider(
                     modifier = Modifier.padding(vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
                 Column(
                     modifier = Modifier

@@ -380,7 +380,7 @@ fun CloneUidScreen(
                             Text(
                                 text = "-",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline
+                                color = MaterialTheme.colorScheme.outlineVariant
                             )
                         } else {
                             for (logLine in state.statusLogs) {

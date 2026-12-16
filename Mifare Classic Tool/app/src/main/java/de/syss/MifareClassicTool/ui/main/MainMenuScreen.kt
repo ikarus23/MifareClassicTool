@@ -241,7 +241,7 @@ fun MainMenuScreen(
                 )
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
                 MctSettingItem(
                     title = stringResource(R.string.action_edit_key_dump),
@@ -347,7 +347,7 @@ private fun ToolsDialog(
                         color = MaterialTheme.colorScheme.surfaceVariant
                             .copy(alpha = if (enabled) 0.5f else 0.2f),
                         border = BorderStroke(
-                            1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                            1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                     ) {
                         Row(
                             modifier = Modifier
@@ -444,7 +444,7 @@ private fun PrimaryActionCard(
         border = BorderStroke(
             1.dp,
             if (enabled) accentColor.copy(alpha = 0.45f)
-            else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+            else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         )
     ) {
         Column(
@@ -508,7 +508,7 @@ private fun SecondaryActionCard(
             .clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
     ) {
         Row(
             modifier = Modifier

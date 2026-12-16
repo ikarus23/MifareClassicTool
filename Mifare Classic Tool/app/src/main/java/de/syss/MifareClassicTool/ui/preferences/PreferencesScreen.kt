@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -23,6 +26,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -87,6 +91,57 @@ fun PreferencesScreen(
                 title = stringResource(R.string.title_activity_preferences),
                 onBackClick = onCancel
             )
+        },
+        bottomBar = {
+            Surface(
+                color = MaterialTheme.colorScheme.background,
+                shadowElevation = 8.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(
+                                WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+                            )
+                        )
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = onCancel,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(44.dp)
+                            .testTag("btn_cancel")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_cancel),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+                        )
+                    }
+
+                    Button(
+                        onClick = onSave,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        modifier = Modifier
+                            .weight(1.2f)
+                            .height(44.dp)
+                            .testTag("btn_save")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_save),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                    }
+                }
+            }
         }
     ) { innerPadding ->
         Column(
@@ -111,7 +166,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 MctSwitchItem(
@@ -123,7 +178,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 MctSwitchItem(
@@ -151,7 +206,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 // Custom Sector Count
@@ -174,7 +229,7 @@ fun PreferencesScreen(
                         shape = RoundedCornerShape(12.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = MaterialTheme.colorScheme.primary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -186,7 +241,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 // Retry Authentication
@@ -209,7 +264,7 @@ fun PreferencesScreen(
                         shape = RoundedCornerShape(12.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = MaterialTheme.colorScheme.primary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -236,7 +291,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 MctSwitchItem(
@@ -250,7 +305,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 // Language Selection Item
@@ -264,7 +319,7 @@ fun PreferencesScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)
                 )
 
                 // UID Format Selection Item (clean vertical modal dialog, solves horizontal squeezing!)
@@ -275,47 +330,6 @@ fun PreferencesScreen(
                     onClick = { uidFormatDialogOpen = true },
                     testTag = "setting_uid_format"
                 )
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            // Action Buttons (Cancel & Save)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                OutlinedButton(
-                    onClick = onCancel,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(44.dp)
-                        .testTag("btn_cancel")
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_cancel),
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
-                    )
-                }
-
-                Button(
-                    onClick = onSave,
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary
-                    ),
-                    modifier = Modifier
-                        .weight(1.2f)
-                        .height(44.dp)
-                        .testTag("btn_save")
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_save),
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-                    )
-                }
             }
 
             Spacer(modifier = Modifier.height(10.dp))

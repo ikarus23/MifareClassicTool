@@ -38,7 +38,14 @@ val MctOnSurfaceLight = Color(0xFF1F2328)
 val MctSurfaceVariantLight = Color(0xFFF0F3F6)
 val MctOnSurfaceVariantLight = Color(0xFF656D76)
 
-val MctOutlineLight = Color(0xFFD0D7DE)
+val MctOutlineLight = Color(0xFF6E7781)
+val MctOutlineVariantLight = Color(0xFFD0D7DE)
+
+val MctSurfaceContainerLowestLight = Color(0xFFFFFFFF)
+val MctSurfaceContainerLowLight = Color(0xFFF6F8FA)
+val MctSurfaceContainerLight = Color(0xFFF0F3F6)
+val MctSurfaceContainerHighLight = Color(0xFFEAEEF2)
+val MctSurfaceContainerHighestLight = Color(0xFFDFE4EA)
 
 val MctErrorLight = Color(0xFFDC2626)
 val MctOnErrorLight = Color(0xFFFFFFFF)
@@ -63,7 +70,14 @@ val MctOnSurfaceDark = Color(0xFFF0F6FC)
 val MctSurfaceVariantDark = Color(0xFF21262D)
 val MctOnSurfaceVariantDark = Color(0xFF8B949E)
 
-val MctOutlineDark = Color(0xFF30363D)
+val MctOutlineDark = Color(0xFF6E7681)
+val MctOutlineVariantDark = Color(0xFF30363D)
+
+val MctSurfaceContainerLowestDark = Color(0xFF0D1117)
+val MctSurfaceContainerLowDark = Color(0xFF12171E)
+val MctSurfaceContainerDark = Color(0xFF161B22)
+val MctSurfaceContainerHighDark = Color(0xFF1C2128)
+val MctSurfaceContainerHighestDark = Color(0xFF2D333B)
 
 val MctErrorDark = Color(0xFFF87171)
 val MctOnErrorDark = Color(0xFF450A0A)

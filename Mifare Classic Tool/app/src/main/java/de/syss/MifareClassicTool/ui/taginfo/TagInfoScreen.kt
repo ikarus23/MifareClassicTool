@@ -202,7 +202,7 @@ fun TagInfoScreen(
                         Text(
                             text = "(${stringResource(R.string.text_tag_type_guess)})",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline
+                            color = MaterialTheme.colorScheme.outlineVariant
                         )
                     }
                 }
