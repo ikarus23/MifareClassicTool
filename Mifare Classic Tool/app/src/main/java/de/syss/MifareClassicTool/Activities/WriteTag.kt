@@ -1225,29 +1225,35 @@ class WriteTag : BasicActivity() {
             reader.close()
             return
         }
-        var result = -1
+        var resultKeyB = -1
+        var resultKeyA = -1
 
         if (keys[1] != null) {
-            result = reader.writeValueBlock(
+            resultKeyB = reader.writeValueBlock(
                 sector, block, value, s.vbIncrease, keys[1]!!, true
             )
         }
-        if (result == -1 && keys[0] != null) {
-            result = reader.writeValueBlock(
+        // Error while writing? Maybe tag has default factory settings ->
+        // try to write with key a (if there is one).
+        if (resultKeyB != 0 && keys[0] != null) {
+            resultKeyA = reader.writeValueBlock(
                 sector, block, value, s.vbIncrease, keys[0]!!, false
             )
         }
         reader.close()
 
-        when (result) {
-            2 -> {
-                Toast.makeText(this, R.string.info_block_not_in_sector, Toast.LENGTH_LONG).show()
-                return
-            }
-            -1 -> {
-                Toast.makeText(this, R.string.info_error_writing_value_block, Toast.LENGTH_LONG).show()
-                return
-            }
+        val results = listOf(resultKeyB, resultKeyA)
+        val error = when {
+            0 in results -> null
+            1 in results -> R.string.info_sector_out_of_range
+            2 in results -> R.string.info_block_not_in_sector
+            -1 in results -> R.string.info_error_writing_value_block
+            // Authentication failed with all keys.
+            else -> R.string.info_incorrect_key
+        }
+        if (error != null) {
+            Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+            return
         }
         Toast.makeText(this, R.string.info_write_successful, Toast.LENGTH_LONG).show()
         finish()
