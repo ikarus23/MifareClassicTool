@@ -678,6 +678,8 @@
     <string name="pref_custom_sector_count_label">Nombre de secteurs (1-40)</string>
     <string name="pref_retry_auth_count_label">Nombre d\'essais (1-1000)</string>
     <string name="pref_uid_format_title">Format d\'affichage de l\'UID</string>
+    <string name="pref_dynamic_colors">Couleurs dynamiques</string>
+    <string name="pref_dynamic_colors_desc">Utiliser la palette de couleurs de votre fond d\'écran (Android 12+)</string>
     <string name="pref_uid_format_dialog_title">Choisir le format d\'affichage de l\'UID</string>
     <string name="pref_theme_dialog_title">Choisir le thème</string>
     <string name="pref_language_dialog_title">Choisir la langue de l\'appli</string>

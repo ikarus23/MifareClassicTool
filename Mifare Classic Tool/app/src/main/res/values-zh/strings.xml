@@ -524,6 +524,8 @@
     <string name="pref_custom_sector_count_label">扇区数量（1-40）</string>
     <string name="pref_retry_auth_count_label">重试次数（1-1000）</string>
     <string name="pref_uid_format_title">UID 显示格式</string>
+    <string name="pref_dynamic_colors">动态取色</string>
+    <string name="pref_dynamic_colors_desc">使用壁纸的配色方案（Android 12+）</string>
     <string name="pref_uid_format_dialog_title">选择 UID 显示格式</string>
     <string name="pref_theme_dialog_title">选择主题</string>
     <string name="pref_language_dialog_title">选择应用语言</string>

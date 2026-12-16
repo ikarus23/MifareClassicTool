@@ -623,6 +623,8 @@
     <string name="pref_custom_sector_count_label">Количество секторов (1-40)</string>
     <string name="pref_retry_auth_count_label">Количество попыток (1-1000)</string>
     <string name="pref_uid_format_title">Формат отображения UID</string>
+    <string name="pref_dynamic_colors">Динамические цвета</string>
+    <string name="pref_dynamic_colors_desc">Использовать цветовую палитру обоев (Android 12+)</string>
     <string name="pref_uid_format_dialog_title">Выберите формат отображения UID</string>
     <string name="pref_theme_dialog_title">Выберите тему</string>
     <string name="pref_language_dialog_title">Выберите язык приложения</string>

@@ -41,6 +41,7 @@ import de.syss.MifareClassicTool.ui.components.MctSettingGroup
 import de.syss.MifareClassicTool.ui.components.MctSettingItem
 import de.syss.MifareClassicTool.ui.components.MctSwitchItem
 import de.syss.MifareClassicTool.ui.components.MctTopAppBar
+import de.syss.MifareClassicTool.ui.theme.isDynamicColorAvailable
 
 data class PreferencesUiState(
     val autoReconnect: Boolean = false,
@@ -54,6 +55,7 @@ data class PreferencesUiState(
     val autostartIfCardDetected: Boolean = true,
     val customAppLanguage: Int = 0,
     val customAppTheme: Int = 2,
+    val useDynamicColors: Boolean = false,
     val languageOptions: List<String> = emptyList(),
     val themeOptions: List<String> = emptyList()
 )
@@ -230,6 +232,20 @@ fun PreferencesScreen(
                     valueText = currentThemeText,
                     onClick = { themeDialogOpen = true },
                     testTag = "dropdown_theme"
+                )
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 14.dp),
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                )
+
+                MctSwitchItem(
+                    title = stringResource(R.string.pref_dynamic_colors),
+                    description = stringResource(R.string.pref_dynamic_colors_desc),
+                    checked = state.useDynamicColors && isDynamicColorAvailable,
+                    onCheckedChange = { onStateChange(state.copy(useDynamicColors = it)) },
+                    enabled = isDynamicColorAvailable,
+                    testTag = "cb_dynamic_colors"
                 )
 
                 HorizontalDivider(

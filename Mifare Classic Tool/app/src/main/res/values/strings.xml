@@ -731,6 +731,8 @@
     <string name="pref_custom_sector_count_label">Sector Count (1-40)</string>
     <string name="pref_retry_auth_count_label">Retry Count (1-1000)</string>
     <string name="pref_uid_format_title">UID Display Format</string>
+    <string name="pref_dynamic_colors">Dynamic colors</string>
+    <string name="pref_dynamic_colors_desc">Use the color palette of your wallpaper (Android 12+)</string>
     <string name="pref_uid_format_dialog_title">Select UID Display Format</string>
     <string name="pref_theme_dialog_title">Select Theme</string>
     <string name="pref_language_dialog_title">Select App Language</string>

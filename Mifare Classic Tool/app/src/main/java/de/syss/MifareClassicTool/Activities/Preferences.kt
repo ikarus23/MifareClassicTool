@@ -35,6 +35,7 @@ import de.syss.MifareClassicTool.ui.main.MctMessageDialog
 import de.syss.MifareClassicTool.ui.preferences.PreferencesScreen
 import de.syss.MifareClassicTool.ui.preferences.PreferencesUiState
 import de.syss.MifareClassicTool.ui.theme.MctTheme
+import de.syss.MifareClassicTool.ui.theme.MctThemeSettings
 import java.util.Arrays
 
 /**
@@ -54,7 +55,8 @@ class Preferences : BasicActivity() {
         UseRetryAuthentication("use_retry_authentication"),
         RetryAuthenticationCount("retry_authentication_count"),
         CustomAppLanguage("custom_app_language"),
-        CustomAppTheme("custom_app_theme");
+        CustomAppTheme("custom_app_theme"),
+        UseDynamicColors("use_dynamic_colors");
 
         override fun toString(): String = text
     }
@@ -158,6 +160,7 @@ class Preferences : BasicActivity() {
             autostartIfCardDetected = autostartIfCardDetected,
             customAppLanguage = langID,
             customAppTheme = themeID,
+            useDynamicColors = MctThemeSettings.dynamicColor,
             languageOptions = langList,
             themeOptions = themeArrayList
         )
@@ -212,7 +215,9 @@ class Preferences : BasicActivity() {
 
             putInt(Preference.CustomAppLanguage.toString(), state.customAppLanguage)
             putInt(Preference.CustomAppTheme.toString(), state.customAppTheme)
+            putBoolean(Preference.UseDynamicColors.toString(), state.useDynamicColors)
         }
+        MctThemeSettings.dynamicColor = state.useDynamicColors
 
         val newState = if (state.autostartIfCardDetected) {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED

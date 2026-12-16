@@ -28,6 +28,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import de.syss.MifareClassicTool.Activities.Preferences
@@ -106,38 +107,53 @@ fun isMctDarkTheme(): Boolean {
 }
 
 /**
- * Material 3 theme of MCT. On Android 12+ the accent colors follow the
- * system (dynamic colors), while background, surfaces and outlines stay
- * fixed so that the app keeps its look.
+ * True if the device supports dynamic colors (Android 12+).
+ */
+val isDynamicColorAvailable: Boolean
+    get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+/**
+ * Theme settings that can be changed while activities are running.
+ * Changing them recomposes all themed content.
+ */
+object MctThemeSettings {
+
+    private val mDynamicColor by lazy {
+        mutableStateOf(Common.getPreferences().getBoolean(
+            Preferences.Preference.UseDynamicColors.toString(), false))
+    }
+
+    /**
+     * Use the color palette of the wallpaper (Android 12+) instead of
+     * the MCT colors.
+     */
+    var dynamicColor: Boolean
+        get() = mDynamicColor.value
+        set(value) {
+            mDynamicColor.value = value
+        }
+}
+
+/**
+ * Material 3 theme of MCT. Uses the MCT colors or, if the user enabled
+ * dynamic colors on Android 12+, the color palette of the wallpaper.
  * @param darkTheme Use the dark color scheme.
- * @param dynamicColor Use dynamic accent colors (Android 12+).
+ * @param dynamicColor Use the dynamic color scheme of the system (Android 12+).
  * @param content The content to theme.
  */
 @Composable
 fun MctTheme(
     darkTheme: Boolean = isMctDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = MctThemeSettings.dynamicColor,
     content: @Composable () -> Unit
 ) {
     val colorScheme: ColorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+        dynamicColor && isDynamicColorAvailable -> {
             val context = LocalContext.current
             if (darkTheme) {
-                dynamicDarkColorScheme(context).copy(
-                    background = MctBackgroundDark,
-                    surface = MctSurfaceDark,
-                    surfaceVariant = MctSurfaceVariantDark,
-                    outline = MctOutlineDark,
-                    outlineVariant = MctOutlineDark.copy(alpha = 0.5f)
-                )
+                dynamicDarkColorScheme(context)
             } else {
-                dynamicLightColorScheme(context).copy(
-                    background = MctBackgroundLight,
-                    surface = MctSurfaceLight,
-                    surfaceVariant = MctSurfaceVariantLight,
-                    outline = MctOutlineLight,
-                    outlineVariant = MctOutlineLight.copy(alpha = 0.5f)
-                )
+                dynamicLightColorScheme(context)
             }
         }
         darkTheme -> DarkColorScheme

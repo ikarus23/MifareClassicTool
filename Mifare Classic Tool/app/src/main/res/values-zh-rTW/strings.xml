@@ -692,6 +692,8 @@
     <string name="pref_custom_sector_count_label">磁區數量（1-40）</string>
     <string name="pref_retry_auth_count_label">重試次數（1-1000）</string>
     <string name="pref_uid_format_title">UID 顯示格式</string>
+    <string name="pref_dynamic_colors">動態色彩</string>
+    <string name="pref_dynamic_colors_desc">使用桌布的配色（Android 12 以上）</string>
     <string name="pref_uid_format_dialog_title">選擇 UID 顯示格式</string>
     <string name="pref_theme_dialog_title">選擇主題</string>
     <string name="pref_language_dialog_title">選擇應用程式語言</string>
