@@ -1,5 +1,7 @@
 package de.syss.MifareClassicTool.ui.cloneuid
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.painterResource
 import androidx.compose.animation.AnimatedVisibility
@@ -85,6 +87,7 @@ fun CloneUidScreen(
     var showSakAtqaInfoDialog by remember { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_clone_uid),
@@ -380,7 +383,7 @@ fun CloneUidScreen(
                                 color = MaterialTheme.colorScheme.outline
                             )
                         } else {
-                            state.statusLogs.forEach { logLine ->
+                            for (logLine in state.statusLogs) {
                                 Text(
                                     text = logLine,
                                     style = MaterialTheme.typography.bodySmall,

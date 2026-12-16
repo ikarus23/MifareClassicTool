@@ -1,5 +1,8 @@
 package de.syss.MifareClassicTool.ui.writetag
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import de.syss.MifareClassicTool.ui.components.MctSmoothProgressBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -179,6 +182,7 @@ fun WriteTagScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .testTag("write_tag_screen")
     ) {
         WriteTagShell(onBackClick = onBackClick)
@@ -824,7 +828,7 @@ private fun WriteTagDialogHost(
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
-                    dialog.issues.forEach { issue ->
+                    for (issue in dialog.issues) {
                         Column(modifier = Modifier.padding(vertical = 4.dp)) {
                             Text(
                                 text = issue.position,
@@ -890,7 +894,7 @@ private fun WriteTagDialogHost(
                             Text(stringResource(R.string.action_select_none))
                         }
                     }
-                    dialog.sectors.forEach { sector ->
+                    for (sector in dialog.sectors) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier

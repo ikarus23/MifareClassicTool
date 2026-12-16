@@ -1,17 +1,18 @@
 plugins {
     id 'com.android.application' version '9.2.0'
-    id 'org.jetbrains.kotlin.android' version '2.2.10'
-    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10'
+    id 'org.jetbrains.kotlin.android' version '2.5.0'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.5.0'
 }
 
 android {
-    compileSdk 35
+    compileSdk 37
+    compileSdkMinor 1
     namespace "de.syss.MifareClassicTool"
 
     defaultConfig {
         applicationId "de.syss.MifareClassicTool"
-        minSdk 21
-        targetSdk 35
+        minSdk 23
+        targetSdk 36
         versionCode 70
         versionName '4.3.1'
     }
@@ -44,17 +45,15 @@ kotlin {
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
-}
-
 dependencies {
-    implementation "androidx.core:core:1.13.1"
+    // Compose 1.13+ requires API level 24.
+    def composeVersion = '1.12.1'
+    implementation "androidx.core:core-ktx:1.19.1"
     implementation "androidx.preference:preference:1.2.1"
-    implementation "androidx.appcompat:appcompat:1.6.1"
-    implementation platform('androidx.compose:compose-bom:2024.10.00')
-    implementation 'androidx.compose.ui:ui'
-    implementation 'androidx.compose.material3:material3'
-    implementation 'androidx.activity:activity-compose:1.9.3'
-    debugImplementation 'androidx.compose.ui:ui-tooling'
+    implementation "androidx.appcompat:appcompat:1.8.0"
+    implementation "androidx.activity:activity-compose:1.13.0"
+    implementation "androidx.compose.ui:ui:$composeVersion"
+    // Material 3 1.5+ requires API level 24.
+    implementation "androidx.compose.material3:material3:1.4.0"
+    debugImplementation "androidx.compose.ui:ui-tooling:$composeVersion"
 }

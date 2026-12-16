@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -31,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -52,6 +55,7 @@ fun ValueBlockScreen(
     onBackClick: () -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var vbText by remember { mutableStateOf("") }
     var vBasIntText by remember { mutableStateOf("") }
     var addrText by remember { mutableStateOf("") }
@@ -93,7 +97,7 @@ fun ValueBlockScreen(
                 ).uppercase(Locale.ROOT).substring(6, 8)
                 vbText = vb + vbInverted + vb + addrStr + addrInverted + addrStr + addrInverted
             } catch (e: NumberFormatException) {
-                val msg = context.getString(R.string.info_invalid_int) +
+                val msg = resources.getString(R.string.info_invalid_int) +
                         " (Max: ${Int.MAX_VALUE}, Min: ${Int.MIN_VALUE})"
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
             }
@@ -101,6 +105,7 @@ fun ValueBlockScreen(
     }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_value_block_tool),

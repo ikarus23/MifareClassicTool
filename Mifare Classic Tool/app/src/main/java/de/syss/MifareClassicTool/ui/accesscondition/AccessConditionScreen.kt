@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -40,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -60,6 +63,7 @@ fun AccessConditionScreen(
     onBackClick: () -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var acText by remember { mutableStateOf("") }
     var isKeyBReadable by remember { mutableStateOf(true) }
     var wasKeyBReadable by remember { mutableStateOf(false) }
@@ -76,7 +80,7 @@ fun AccessConditionScreen(
     }
 
     val getResourceForAccessCondition = { prefix: String, rowNr: Int ->
-        context.resources.getIdentifier(prefix + rowNr, "string", context.packageName)
+        resources.getIdentifier(prefix + rowNr, "string", context.packageName)
     }
 
     val getResourceForSectorTrailer = { rowNr: Int ->
@@ -144,10 +148,10 @@ fun AccessConditionScreen(
     var blockTexts by remember {
         mutableStateOf(
             listOf(
-                context.getString(getResourceForDataBlock(0, true)),
-                context.getString(getResourceForDataBlock(0, true)),
-                context.getString(getResourceForDataBlock(0, true)),
-                context.getString(getResourceForSectorTrailer(0))
+                resources.getString(getResourceForDataBlock(0, true)),
+                resources.getString(getResourceForDataBlock(0, true)),
+                resources.getString(getResourceForDataBlock(0, true)),
+                resources.getString(getResourceForSectorTrailer(0))
             )
         )
     }
@@ -179,11 +183,11 @@ fun AccessConditionScreen(
                             error = true
                             break
                         }
-                        newBlockTexts.add(context.getString(getResourceForDataBlock(dataRow, newKeyBReadable)))
+                        newBlockTexts.add(resources.getString(getResourceForDataBlock(dataRow, newKeyBReadable)))
                     }
 
                     if (!error) {
-                        newBlockTexts.add(context.getString(getResourceForSectorTrailer(trailerRow)))
+                        newBlockTexts.add(resources.getString(getResourceForSectorTrailer(trailerRow)))
                         blockTexts = newBlockTexts
                         acMatrix = decodedMatrix
                     } else {
@@ -206,6 +210,7 @@ fun AccessConditionScreen(
     }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_access_condition_tool),
@@ -411,9 +416,9 @@ fun AccessConditionScreen(
 
         val items = List(itemCount) { i ->
             if (isSectorTrailer) {
-                context.getString(getResourceForSectorTrailer(i))
+                resources.getString(getResourceForSectorTrailer(i))
             } else {
-                context.getString(getResourceForDataBlock(i, isKeyBReadable))
+                resources.getString(getResourceForDataBlock(i, isKeyBReadable))
             }
         }
 
@@ -458,7 +463,7 @@ fun AccessConditionScreen(
                                                 newMatrix[0][k] = 0
                                                 newMatrix[1][k] = 0
                                                 newMatrix[2][k] = 0
-                                                newTexts[k] = context.getString(getResourceForDataBlock(0, newKeyB))
+                                                newTexts[k] = resources.getString(getResourceForDataBlock(0, newKeyB))
                                             }
                                             val r = if (newKeyB) {
                                                 R.string.info_ac_reset_keyb_readable

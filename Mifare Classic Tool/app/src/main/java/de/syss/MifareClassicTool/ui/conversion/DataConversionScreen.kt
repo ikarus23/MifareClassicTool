@@ -1,5 +1,7 @@
 package de.syss.MifareClassicTool.ui.conversion
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Icon
 import android.content.Context
 import android.content.Intent
@@ -36,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -57,6 +60,7 @@ fun DataConversionScreen(
     onBackClick: () -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var asciiText by remember { mutableStateOf("") }
     var hexText by remember { mutableStateOf("") }
     var binText by remember { mutableStateOf("") }
@@ -69,7 +73,7 @@ fun DataConversionScreen(
         } else {
             hexText = hex.uppercase(Locale.ROOT)
             val ascii = Common.hex2Ascii(hex)
-            asciiText = ascii ?: context.getString(R.string.text_not_ascii)
+            asciiText = ascii ?: resources.getString(R.string.text_not_ascii)
             binText = Common.hex2Bin(hex) ?: ""
             decBEText = Common.hex2DecBE(hex) ?: ""
             decLEText = Common.hex2DecLE(hex) ?: ""
@@ -95,6 +99,7 @@ fun DataConversionScreen(
     }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_data_conversion_tool),

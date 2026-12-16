@@ -18,6 +18,8 @@
 package de.syss.MifareClassicTool.Activities
 
 import android.content.Intent
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import de.syss.MifareClassicTool.Common
 
@@ -30,6 +32,14 @@ import de.syss.MifareClassicTool.Common
  * @author Gerhard Klostermeier
  */
 abstract class BasicActivity : AppCompatActivity() {
+
+    /**
+     * Draw the activity edge-to-edge (behind the system bars).
+     */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+    }
 
     /**
      * Enable NFC foreground dispatch system.

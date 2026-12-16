@@ -1,5 +1,7 @@
 package de.syss.MifareClassicTool.ui.uidlog
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
@@ -56,6 +58,7 @@ fun UidLogScreen(
     var showClearConfirmDialog by remember { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_uid_log_tool),

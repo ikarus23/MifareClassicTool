@@ -44,6 +44,7 @@ import android.util.TypedValue
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.core.content.FileProvider
+import androidx.core.content.IntentCompat
 import androidx.preference.PreferenceManager
 import de.syss.MifareClassicTool.Activities.Preferences.Preference
 import java.io.BufferedReader
@@ -622,12 +623,7 @@ class Common : Application() {
                 return -4
             }
             val tag: Tag = try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    intent.getParcelableExtra(NfcAdapter.EXTRA_TAG, Tag::class.java)
-                } else {
-                    @Suppress("DEPRECATION")
-                    intent.getParcelableExtra(NfcAdapter.EXTRA_TAG)
-                }
+                IntentCompat.getParcelableExtra(intent, NfcAdapter.EXTRA_TAG, Tag::class.java)
             } catch (ex: RuntimeException) {
                 null
             } ?: return -3

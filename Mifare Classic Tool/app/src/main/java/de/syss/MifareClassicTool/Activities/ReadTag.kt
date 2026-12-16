@@ -25,6 +25,7 @@ import android.os.Looper
 import android.util.SparseArray
 import android.widget.Toast
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.util.isNotEmpty
@@ -60,6 +61,7 @@ class ReadTag : AppCompatActivity() {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         mUiState.value = ReadTagUiState(
             phase = ReadTagPhase.WAITING_FOR_KEY_MAP,
             message = getString(R.string.text_wait_read_tag)

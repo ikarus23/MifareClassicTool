@@ -1,5 +1,7 @@
 package de.syss.MifareClassicTool.ui.keymap
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import de.syss.MifareClassicTool.ui.components.MctSmoothProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -71,6 +73,7 @@ fun KeyMapCreatorScreen(
     onCancelClick: () -> Unit
 ) {
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = state.title.ifBlank { stringResource(R.string.action_create_key_map) },

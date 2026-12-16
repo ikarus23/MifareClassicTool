@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -99,6 +101,7 @@ fun DiffToolScreen(
     var expandedSectors by remember { mutableStateOf(setOf<Int>()) }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_diff_tool),
@@ -349,7 +352,7 @@ fun DiffToolScreen(
                                             .fillMaxWidth()
                                             .padding(top = 8.dp)
                                     ) {
-                                        sector.blocks.forEach { block ->
+                                        for (block in sector.blocks) {
                                             BlockDiffView(block = block)
                                             Spacer(modifier = Modifier.height(8.dp))
                                         }

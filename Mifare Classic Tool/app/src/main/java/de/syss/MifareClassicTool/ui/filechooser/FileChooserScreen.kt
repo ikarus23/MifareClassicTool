@@ -1,5 +1,7 @@
 package de.syss.MifareClassicTool.ui.filechooser
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
@@ -78,6 +80,7 @@ fun FileChooserScreen(
     var currentSelectedName by remember(state.selectedFileName) { mutableStateOf(state.selectedFileName) }
 
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = state.title,

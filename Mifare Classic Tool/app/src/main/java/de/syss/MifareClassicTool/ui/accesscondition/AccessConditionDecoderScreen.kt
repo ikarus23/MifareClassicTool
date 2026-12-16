@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -63,6 +65,7 @@ fun AccessConditionDecoderScreen(
     onBackClick: () -> Unit
 ) {
     Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             MctTopAppBar(
                 title = stringResource(R.string.title_activity_access_conditions),
@@ -176,7 +179,7 @@ fun AccessConditionDecoderScreen(
                                 )
                             }
 
-                            sector.blocks.forEach { block ->
+                            for (block in sector.blocks) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -238,7 +241,7 @@ fun AccessConditionDecoderScreen(
                                 )
                             }
 
-                            sector.trailer.forEach { trailerItem ->
+                            for (trailerItem in sector.trailer) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()

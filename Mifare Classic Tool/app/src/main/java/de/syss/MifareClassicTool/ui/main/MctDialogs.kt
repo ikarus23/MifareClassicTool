@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -257,7 +258,7 @@ fun MctMessageDialog(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                buttons.forEach { button ->
+                for (button in buttons) {
                     val label = stringResource(button.labelRes)
                     val buttonModifier = Modifier
                         .fillMaxWidth()
@@ -384,7 +385,7 @@ fun MctDonateDialog(
 ) {
     MctMessageDialog(
         title = stringResource(R.string.dialog_donate_title),
-        message = LocalContext.current.getText(R.string.dialog_donate),
+        message = LocalResources.current.getText(R.string.dialog_donate),
         buttons = listOf(
             MctDialogButton(R.string.action_ok, MctDialogButtonStyle.Primary, onDismissRequest)
         ),

@@ -21,7 +21,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.nfc.tech.MifareClassic
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -29,6 +28,7 @@ import android.util.SparseArray
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.os.BundleCompat
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.theme.MctTheme
@@ -40,7 +40,6 @@ import de.syss.MifareClassicTool.ui.writetag.WriteProgress
 import de.syss.MifareClassicTool.ui.writetag.WriteTagScreen
 import de.syss.MifareClassicTool.ui.writetag.WriteTagUiState
 import java.io.File
-import java.io.Serializable
 import java.nio.ByteBuffer
 import java.util.ArrayList
 import java.util.Arrays
@@ -111,12 +110,8 @@ class WriteTag : BasicActivity() {
 
         if (savedInstanceState != null) {
             restoreUiState(savedInstanceState)
-            val s: Serializable? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                savedInstanceState.getSerializable("dump_with_pos", HashMap::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                savedInstanceState.getSerializable("dump_with_pos")
-            }
+            val s = BundleCompat.getSerializable(
+                savedInstanceState, "dump_with_pos", HashMap::class.java)
             if (s is HashMap<*, *>) {
                 @Suppress("UNCHECKED_CAST")
                 mDumpWithPos = s as HashMap<Int, HashMap<Int, ByteArray>>

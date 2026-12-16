@@ -56,8 +56,7 @@
             android:targetActivity=".Activities.MainMenu"
             android:name=".MainMenuAlias"
             android:label="@string/title_activity_main"
-            android:exported="true"
-            android:launchMode="singleTop" >
+            android:exported="true" >
             <!-- NFC Tech Filter -->
             <intent-filter>
                 <action android:name="android.nfc.action.TECH_DISCOVERED" />

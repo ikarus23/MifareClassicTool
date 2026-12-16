@@ -46,6 +46,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.os.BundleCompat
 import androidx.core.text.HtmlCompat
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
@@ -136,12 +137,8 @@ class MainMenu : AppCompatActivity() {
             mInfoExternalNfcDialogWasShown = savedInstanceState.getBoolean(
                 "info_external_nfc_dialog_was_shown")
             mHasNoNfc = savedInstanceState.getBoolean("has_no_nfc")
-            mOldIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                savedInstanceState.getParcelable("old_intent", Intent::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                savedInstanceState.getParcelable("old_intent")
-            }
+            mOldIntent = BundleCompat.getParcelable(
+                savedInstanceState, "old_intent", Intent::class.java)
         }
 
         setContent {
