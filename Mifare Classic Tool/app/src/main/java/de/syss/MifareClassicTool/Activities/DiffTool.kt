@@ -221,7 +221,7 @@ class DiffTool : BasicActivity() {
             for (blockDiff in blocks) {
                 if (blockDiff.isNotEmpty()) {
                     isSectorIdentical = false
-                    sectorDiffCount += blockDiff.size
+                    sectorDiffCount++
                 }
             }
 
