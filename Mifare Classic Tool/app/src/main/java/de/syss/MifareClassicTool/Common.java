@@ -1927,11 +1927,13 @@ public class Common extends Application {
                 && bin.matches("[0-1]+"))) {
             return null;
         }
-        String hex = new BigInteger(bin, 2).toString(16);
-        if (hex.length() % 2 != 0) {
-            hex = "0" + hex;
+        StringBuilder hex = new StringBuilder(
+                new BigInteger(bin, 2).toString(16));
+        // Pad left with zeros to keep leading zero bytes.
+        while (hex.length() < bin.length() / 4) {
+            hex.insert(0, "0");
         }
-        return hex;
+        return hex.toString();
     }
 
     /**
