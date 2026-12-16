@@ -2,7 +2,6 @@ package de.syss.MifareClassicTool.ui.accesscondition
 
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -266,8 +266,8 @@ fun AccessConditionScreen(
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.paste),
+                        Icon(
+                            painter = painterResource(R.drawable.ic_content_paste),
                             contentDescription = stringResource(R.string.text_paste),
                             modifier = Modifier.size(24.dp)
                         )
@@ -288,8 +288,8 @@ fun AccessConditionScreen(
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.copy),
+                        Icon(
+                            painter = painterResource(R.drawable.ic_content_copy),
                             contentDescription = stringResource(R.string.text_copy),
                             modifier = Modifier.size(24.dp)
                         )
@@ -311,8 +311,8 @@ fun AccessConditionScreen(
                         .height(52.dp)
                         .testTag("decode_button")
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.arrow_down),
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_downward),
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -331,8 +331,8 @@ fun AccessConditionScreen(
                         .height(52.dp)
                         .testTag("encode_button")
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.arrow_up),
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_upward),
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )

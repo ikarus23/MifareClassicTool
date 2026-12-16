@@ -2,7 +2,6 @@ package de.syss.MifareClassicTool.ui.bcc
 
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -188,8 +187,8 @@ fun BccScreen(
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         ) {
-                            Image(
-                                painter = painterResource(R.drawable.paste),
+                            Icon(
+                                painter = painterResource(R.drawable.ic_content_paste),
                                 contentDescription = stringResource(R.string.text_paste),
                                 modifier = Modifier.size(24.dp)
                             )
@@ -208,8 +207,8 @@ fun BccScreen(
                     .height(52.dp)
                     .testTag("calc_button")
             ) {
-                Image(
-                    painter = painterResource(R.drawable.arrow_down),
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_downward),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp)
                 )
@@ -275,8 +274,8 @@ fun BccScreen(
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                         ) {
-                            Image(
-                                painter = painterResource(R.drawable.copy),
+                            Icon(
+                                painter = painterResource(R.drawable.ic_content_copy),
                                 contentDescription = stringResource(R.string.text_copy),
                                 modifier = Modifier.size(24.dp)
                             )
