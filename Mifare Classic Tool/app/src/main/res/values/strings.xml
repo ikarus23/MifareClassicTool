@@ -21,11 +21,6 @@
 
 <resources>
     <!-- TODO: this is uncategorized -->
-    <string name="hint_staging_block">Staging block</string>
-    <string name="hint_destination_block">Destination block</string>
-    <string name="hint_value_decimal">Value (32 bit integer)</string>
-    <string name="hint_address_hex">Address (in hexadecimal)</string>
-    <string name="btn_execute_transfer_restore">Execute transfer restore</string>
 
 
     <!-- Common stuff -->
@@ -80,8 +75,6 @@
     <string name="text_ac_pos">Location:</string>
     <string name="text_ac_error">Error: This configuration
         is not known</string>
-    <string name="text_vb_location">Location:</string>
-    <string name="text_vb_value">Value:</string>
     <string name="text_vb_orig">Original:</string>
     <string name="text_vb_as_int_decoded">As Integer:</string>
     <string name="text_sector_range">Create Map for Sectors:</string>
@@ -142,19 +135,12 @@
     <string name="text_option_info">Info to option</string>
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">No keys found (or dead sector)</string>
-    <string name="text_ac_label">ACs</string>
-    <string name="text_block_0">Block 0 (0-4):</string>
-    <string name="text_block_1">Block 1 (5-9):</string>
-    <string name="text_block_2">Block 2 (10-14):</string>
-    <string name="text_block_3">Block 3 (15) - Sector Trailer:</string>
     <string name="text_step_1_sector_trailer">Step 1:
         Choose ACs for Sector Trailer</string>
     <string name="text_step_2_data_blocks">Step 2:
         Choose ACs for Data Blocks</string>
     <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dump from Editor</string>
     <string name="text_incr_decr_value_block">Incr./Decr. Value Block</string>
     <string name="text_increment">Increment</string>
@@ -298,7 +284,6 @@
     <string name="action_append">Append</string>
     <string name="action_do_not_show_again">Do not show this message
         again</string>
-    <string name="action_chose_dump">Choose a Dump&#8230;</string>
     <string name="action_dont_save">Don\'t Save</string>
     <string name="action_save_as_default">Save as Default</string>
     <string name="action_save_keys">Save Keys</string>
@@ -384,9 +369,6 @@
     <string name="info_write_successful">Data successfully written</string>
     <string name="info_none_key_valid_for_reading">Error: None of the
         keys were valid for reading</string>
-    <string name="info_not_supported_now">This function is not
-        supported in this version.
-        (Maybe it will come in future versions&#8230;)</string>
     <string name="info_valid_keys_no_keys">Error: There must be at
         least one key</string>
     <string name="info_valid_keys_not_hex">Error: Some key(s) contain

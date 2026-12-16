@@ -25,6 +25,7 @@ import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
@@ -199,19 +200,19 @@ class Preferences : BasicActivity() {
             }
         }
 
-        val edit = Common.getPreferences().edit()
-        edit.putBoolean(Preference.AutoReconnect.toString(), state.autoReconnect)
-        edit.putBoolean(Preference.AutoCopyUID.toString(), state.autoCopyUid)
-        edit.putInt(Preference.UIDFormat.toString(), state.uidFormat)
-        edit.putBoolean(Preference.SaveLastUsedKeyFiles.toString(), state.saveLastUsedKeyFiles)
-        edit.putBoolean(Preference.UseCustomSectorCount.toString(), state.useCustomSectorCount)
-        edit.putBoolean(Preference.UseRetryAuthentication.toString(), state.useRetryAuthentication)
-        edit.putInt(Preference.CustomSectorCount.toString(), customSectorCount)
-        edit.putInt(Preference.RetryAuthenticationCount.toString(), retryAuthenticationCount)
+        Common.getPreferences().edit {
+            putBoolean(Preference.AutoReconnect.toString(), state.autoReconnect)
+            putBoolean(Preference.AutoCopyUID.toString(), state.autoCopyUid)
+            putInt(Preference.UIDFormat.toString(), state.uidFormat)
+            putBoolean(Preference.SaveLastUsedKeyFiles.toString(), state.saveLastUsedKeyFiles)
+            putBoolean(Preference.UseCustomSectorCount.toString(), state.useCustomSectorCount)
+            putBoolean(Preference.UseRetryAuthentication.toString(), state.useRetryAuthentication)
+            putInt(Preference.CustomSectorCount.toString(), customSectorCount)
+            putInt(Preference.RetryAuthenticationCount.toString(), retryAuthenticationCount)
 
-        edit.putInt(Preference.CustomAppLanguage.toString(), state.customAppLanguage)
-        edit.putInt(Preference.CustomAppTheme.toString(), state.customAppTheme)
-        edit.apply()
+            putInt(Preference.CustomAppLanguage.toString(), state.customAppLanguage)
+            putInt(Preference.CustomAppTheme.toString(), state.customAppTheme)
+        }
 
         val newState = if (state.autostartIfCardDetected) {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED

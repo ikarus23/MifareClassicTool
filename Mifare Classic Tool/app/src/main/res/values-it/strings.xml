@@ -71,8 +71,6 @@
     <string name="text_ac_pos">Posizione:</string>
     <string name="text_ac_error">Errore: Questa configurazione
         è sconosciuta</string>
-    <string name="text_vb_location">Posizione:</string>
-    <string name="text_vb_value">Valore:</string>
     <string name="text_vb_orig">Originale:</string>
     <string name="text_vb_as_int_decoded">Come intero:</string>
     <string name="text_sector_range">Crea mappa per i settori:</string>
@@ -133,19 +131,12 @@
     <string name="text_option_info">Informazioni sulle opzioni</string>
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">Nessuna chiave trovata (o settore morto)</string>
-    <string name="text_ac_label">AC</string>
-    <string name="text_block_0">Blocco 0 (0-4):</string>
-    <string name="text_block_1">Blocco 1 (5-9):</string>
-    <string name="text_block_2">Blocco 2 (10-14):</string>
-    <string name="text_block_3">Blocco 3 (15) - Fine del settore:</string>
     <string name="text_step_1_sector_trailer">Passo 1:
         Scegli le Condizioni di Accesso per la fine del settore</string>
     <string name="text_step_2_data_blocks">Passo 2:
         Scegli le Condizioni di Accesso per i valori dei blocchi</string>
     <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dump dall\'editor</string>
     <string name="text_incr_decr_value_block">Incr./Decr. Valore di un Blocco</string>
     <string name="text_increment">Incrementa</string>
@@ -285,7 +276,6 @@
     <string name="action_replace">Rimpiazza</string>
     <string name="action_append">Appendi</string>
     <string name="action_do_not_show_again">Non mostare questo messaggio di nuovo</string>
-    <string name="action_chose_dump">Scegli un Dump&#8230;</string>
     <string name="action_dont_save">Non salvare</string>
     <string name="action_save_as_default">Salva come Predefinito</string>
     <string name="action_save_keys">Salva Chiavi</string>
@@ -358,7 +348,6 @@
     <string name="info_error_writing_value_block">Errore: blocco senza valore, autorizzazioni insufficienti o valore errato</string>
     <string name="info_write_successful">Dati scritti con successo</string>
     <string name="info_none_key_valid_for_reading">Errore: Nessuna delle chiavi è valida per la lettura</string>
-    <string name="info_not_supported_now">Questa funzione non è supportata in questa versione (forse arriverà in futuro…).</string>
     <string name="info_valid_keys_no_keys">Errore: Ci dev\'essere almeno una chiave</string>
     <string name="info_valid_keys_not_hex">Errore: Alcune chiavi contengono dati non validi (non hex)</string>
     <string name="info_valid_keys_not_6_byte">Errore: Alcune chiavi non sono lunghe 6 byte (12 caratteri)</string>

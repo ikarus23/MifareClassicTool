@@ -19,6 +19,7 @@
 package de.syss.MifareClassicTool
 
 import android.util.SparseArray
+import androidx.core.util.size
 
 /**
  * Provides functions to compare two dumps.
@@ -44,7 +45,7 @@ object MCDiffUtils {
                     dump2: SparseArray<Array<String>>): SparseArray<Array<IntArray>> {
         val ret = SparseArray<Array<IntArray>>()
         // Walk through all sectors of dump1.
-        for (i in 0 until dump1.size()) {
+        for (i in 0 until dump1.size) {
             val sectorNr = dump1.keyAt(i)
             val sector1 = dump1.valueAt(i)
             val sector2 = dump2.get(sectorNr)
@@ -65,7 +66,7 @@ object MCDiffUtils {
         }
 
         // Are there sectors that occur only in dump2?
-        for (i in 0 until dump2.size()) {
+        for (i in 0 until dump2.size) {
             val sectorNr = dump2.keyAt(i)
             if (dump1.get(sectorNr) == null) {
                 // Sector only exists in dump2.

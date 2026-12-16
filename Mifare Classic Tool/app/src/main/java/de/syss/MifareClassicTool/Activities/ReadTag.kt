@@ -27,6 +27,7 @@ import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.util.isNotEmpty
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.readtag.ReadTagPhase
@@ -167,7 +168,7 @@ class ReadTag : AppCompatActivity() {
         }
         val tmpDump = ArrayList<String>()
         if (rawDump != null) {
-            if (rawDump.size() != 0) {
+            if (rawDump.isNotEmpty()) {
                 for (i in Common.getKeyMapRangeFrom()..Common.getKeyMapRangeTo()) {
                     val value = rawDump.get(i)
                     tmpDump.add("+Sector: $i")

@@ -71,8 +71,6 @@
     <string name="text_ac_pos">Position:</string>
     <string name="text_ac_error">Erreur: Cette configuration
         est inconnue</string>
-    <string name="text_vb_location">Position:</string>
-    <string name="text_vb_value">Valeur:</string>
     <string name="text_vb_orig">Original:</string>
     <string name="text_vb_as_int_decoded">Valeur numérique:</string>
     <string name="text_sector_range">Secteurs à rechercher:</string>
@@ -133,19 +131,12 @@
     <string name="text_option_info">Informations sur les options</string>
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">Aucune clé trouvée (ou secteur mort)</string>
-    <string name="text_ac_label">CAs</string>
-    <string name="text_block_0">Bloc 0 (0-4):</string>
-    <string name="text_block_1">Bloc 1 (5-9):</string>
-    <string name="text_block_2">Bloc 2 (10-14):</string>
-    <string name="text_block_3">Bloc 3 (15) - Fin du Secteur:</string>
     <string name="text_step_1_sector_trailer">Étape 1:
         Choisissez les Conditions d\'Accès pour la Fin du Secteur</string>
     <string name="text_step_2_data_blocks">Étape 2:
         Choisissez les Conditions d\'Accès pour les Blocs de Données</string>
     <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dump depuis l\'éditeur</string>
     <string name="text_incr_decr_value_block">Incr./Decr. un Value Block</string>
     <string name="text_increment">Incrémenter</string>
@@ -277,7 +268,6 @@
     <string name="action_replace">Remplacer</string>
     <string name="action_append">Ajouter</string>
     <string name="action_do_not_show_again">Ne plus afficher ce message à nouveau</string>
-    <string name="action_chose_dump">Choisir un Dump&#8230;</string>
     <string name="action_dont_save">Ne pas enregistrer</string>
     <string name="action_save_as_default">Enregistrer par défaut</string>
     <string name="action_save_keys">Enregistrer les clés</string>
@@ -350,9 +340,6 @@
     <string name="info_write_successful">Données écrites avec succès</string>
     <string name="info_none_key_valid_for_reading">Erreur: Aucune
 		clé n\'est valide pour la lecture</string>
-    <string name="info_not_supported_now">Cette fonctionnalité n\'est pas
-		supportée dans cette version.
-		(Ce sera peut-être le cas dans le futur&#8230;).</string>
     <string name="info_valid_keys_no_keys">Erreur: Il doit y avoir au
 		moins une clé</string>
     <string name="info_valid_keys_not_hex">Erreur: Une ou plusieurs clés contiennent

@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.res.painterResource
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.text.HtmlCompat
@@ -193,7 +194,6 @@ class MainMenu : AppCompatActivity() {
      */
     private fun runStartUpNode(startUpNode: StartUpNode) {
         val sharedPref = getPreferences(Context.MODE_PRIVATE)
-        val sharedEditor = sharedPref.edit()
         when (startUpNode) {
             StartUpNode.FirstUseDialog -> {
                 val isFirstRun = sharedPref.getBoolean("is_first_run", true)
@@ -295,9 +295,10 @@ class MainMenu : AppCompatActivity() {
                     // wants to see the donate dialog.
                     if (lastVersion < currentVersion) {
                         // Update the version.
-                        sharedEditor.putInt("mct_version", currentVersion)
-                        sharedEditor.putBoolean("show_donate_dialog", true)
-                        sharedEditor.apply()
+                        sharedPref.edit {
+                            putInt("mct_version", currentVersion)
+                            putBoolean("show_donate_dialog", true)
+                        }
                     }
                     mDonateDontShowAgain.value = false
                     mStartUpDialog.value = StartUpDialog.Donate
@@ -407,8 +408,9 @@ class MainMenu : AppCompatActivity() {
             StartUpDialog.FirstUse -> {
                 val onCancel = {
                     closeStartUpDialog()
-                    getPreferences(Context.MODE_PRIVATE).edit()
-                        .putBoolean("is_first_run", false).apply()
+                    getPreferences(Context.MODE_PRIVATE).edit {
+                        putBoolean("is_first_run", false)
+                    }
                     // Continue with "has NFC" check.
                     runStartUpNode(StartUpNode.HasNfc)
                 }
@@ -512,8 +514,9 @@ class MainMenu : AppCompatActivity() {
                     closeStartUpDialog()
                     if (mDonateDontShowAgain.value) {
                         // Do not show the donate dialog again.
-                        getPreferences(Context.MODE_PRIVATE).edit()
-                            .putBoolean("show_donate_dialog", false).apply()
+                        getPreferences(Context.MODE_PRIVATE).edit {
+                            putBoolean("show_donate_dialog", false)
+                        }
                     }
                     runStartUpNode(StartUpNode.HandleNewIntent)
                 }

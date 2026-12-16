@@ -25,6 +25,7 @@ import android.nfc.tech.MifareClassic
 import android.util.Log
 import android.util.SparseArray
 import android.widget.Toast
+import androidx.core.util.isEmpty
 import de.syss.MifareClassicTool.Activities.Preferences.Preference
 import de.syss.MifareClassicTool.Common.Operation
 import java.io.File
@@ -72,7 +73,7 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
      */
     fun readAsMuchAsPossible(
             keyMap: SparseArray<Array<ByteArray?>>?): SparseArray<Array<String>>? {
-        if (keyMap == null || keyMap.size() == 0) {
+        if (keyMap == null || keyMap.isEmpty()) {
             return null
         }
         val result = SparseArray<Array<String>>(keyMap.size())

@@ -72,8 +72,6 @@
     <string name="text_ac_decr">Decr./Trans./Rest.:</string>
     <string name="text_ac_pos">Localização:</string>
     <string name="text_ac_error">Erro: Esta configuração é desconhecida</string>
-    <string name="text_vb_location">Localização:</string>
-    <string name="text_vb_value">Valor:</string>
     <string name="text_vb_orig">Original:</string>
     <string name="text_vb_as_int_decoded">Como inteiro:</string>
     <string name="text_sector_range">Criar mapa para sectores:</string>
@@ -134,11 +132,6 @@
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">Não se encontraram chaves
         (ou sector morto)</string>
-    <string name="text_ac_label">ACs:</string>
-    <string name="text_block_0">Bloco 0 (0-4):</string>
-    <string name="text_block_1">Bloco 1 (5-9):</string>
-    <string name="text_block_2">Bloco 2 (10-14):</string>
-    <string name="text_block_3">Bloco 3 (15) - Sector final:</string>
     <string name="text_step_1_sector_trailer">Passo 1:
        Selecciona ACs para o sector final</string>
     <string name="text_step_2_data_blocks">Passo 2:
@@ -148,8 +141,6 @@
 
      <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dump desde o editor</string>
     <string name="text_incr_decr_value_block">Incr./Decr. Bloco de Valor</string>
     <string name="text_increment">Incremento</string>
@@ -286,7 +277,6 @@
     <string name="action_replace">Substituir</string>
     <string name="action_append">Combinar</string>
     <string name="action_do_not_show_again">Não mostrar esta mensagem de novo</string>
-    <string name="action_chose_dump">Escolhe um dump&#8230;</string>
     <string name="action_dont_save">Não guardar</string>
     <string name="action_save_as_default">Guardar como pré-definido</string>
     <string name="action_save_keys">Guardar chaves</string>
@@ -360,8 +350,6 @@
     <string name="info_write_successful">Dados escritos com sucesso</string>
     <string name="info_none_key_valid_for_reading">Erro: Nenhuma das
         chaves é válida para leitura</string>
-    <string name="info_not_supported_now">Esta função não está suportada
-        nesta versão (Talvez em versões futuras&#8230;)</string>
     <string name="info_valid_keys_no_keys">Erro: Deve haver pelo menos
         uma chave</string>
     <string name="info_valid_keys_not_hex">Erro: Algunas chaves contêm

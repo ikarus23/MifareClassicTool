@@ -71,8 +71,6 @@
     <string name="text_ac_decr">Decr./Trans./Rest.:</string>
     <string name="text_ac_pos">Localización:</string>
     <string name="text_ac_error">Error: Esta configuración es desconocida</string>
-    <string name="text_vb_location">Ubicación:</string>
-    <string name="text_vb_value">Valor:</string>
     <string name="text_vb_orig">Original:</string>
     <string name="text_vb_as_int_decoded">Como entero:</string>
     <string name="text_sector_range">Crear mapa para sectores:</string>
@@ -132,11 +130,6 @@
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">No se encontraron claves
         (o sector muerto)</string>
-    <string name="text_ac_label">ACs:</string>
-    <string name="text_block_0">Bloque 0 (0-4):</string>
-    <string name="text_block_1">Bloque 1 (5-9):</string>
-    <string name="text_block_2">Bloque 2 (10-14):</string>
-    <string name="text_block_3">Bloque 3 (15) - Sector trailer:</string>
     <string name="text_step_1_sector_trailer">Paso 1:
        Selecciona ACs para el sector trailer</string>
     <string name="text_step_2_data_blocks">Paso 2:
@@ -146,8 +139,6 @@
 
      <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dumpear desde el editor</string>
     <string name="text_incr_decr_value_block">Incr./Decr. Value Block</string>
     <string name="text_increment">Incremento</string>
@@ -257,7 +248,6 @@
     <string name="action_replace">Reemplazar</string>
     <string name="action_append">Combinar</string>
     <string name="action_do_not_show_again">No mostrar este mensaje de nuevo</string>
-    <string name="action_chose_dump">Elige un dump&#8230;</string>
     <string name="action_dont_save">No guardar</string>
     <string name="action_save_as_default">Guardar como Predeterminado</string>
     <string name="action_save_keys">Guardar claves</string>
@@ -318,8 +308,6 @@
     <string name="info_write_successful">Datos escritos con éxito</string>
     <string name="info_none_key_valid_for_reading">Error: Ninguna de las
         claves es válida para lectura</string>
-    <string name="info_not_supported_now">Esta función no está soportada
-        en esta versión (Quizás en versiones futuras&#8230;)</string>
     <string name="info_valid_keys_no_keys">Error: Debe haber al menos
         una clave</string>
     <string name="info_valid_keys_not_hex">Error: Algunas claves contienen

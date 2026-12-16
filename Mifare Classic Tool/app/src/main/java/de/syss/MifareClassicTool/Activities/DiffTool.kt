@@ -24,6 +24,7 @@ import android.util.SparseArray
 import android.view.View
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.util.size
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.MCDiffUtils
 import de.syss.MifareClassicTool.R
@@ -85,7 +86,7 @@ class DiffTool : BasicActivity() {
         @JvmStatic
         fun sparseToRaw(dump: SparseArray<Array<String>>): Array<String> {
             val out = mutableListOf<String>()
-            for (i in 0 until dump.size()) {
+            for (i in 0 until dump.size) {
                 val sector = dump.keyAt(i)
                 out.add("+Sector: $sector")
                 out.addAll(dump.valueAt(i))

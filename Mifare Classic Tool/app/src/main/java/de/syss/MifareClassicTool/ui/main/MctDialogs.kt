@@ -21,7 +21,6 @@ package de.syss.MifareClassicTool.ui.main
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Typeface
-import android.net.Uri
 import android.text.Spanned
 import android.text.style.StyleSpan
 import android.text.style.URLSpan
@@ -75,6 +74,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import de.syss.MifareClassicTool.R
 
@@ -119,7 +119,7 @@ private fun LinkText(text: AnnotatedString) {
                 val url = text.getStringAnnotations(URL_TAG, offset, offset)
                     .firstOrNull()?.item ?: return@detectTapGestures
                 try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                 } catch (e: ActivityNotFoundException) {
                     Log.w(LOG_TAG, "No app found to open $url")
                 }

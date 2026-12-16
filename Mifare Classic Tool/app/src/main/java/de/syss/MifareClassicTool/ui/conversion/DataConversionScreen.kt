@@ -3,7 +3,6 @@ package de.syss.MifareClassicTool.ui.conversion
 import androidx.compose.material3.Icon
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.util.Base64
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -46,6 +45,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.components.MctSectionCard
@@ -202,7 +202,7 @@ fun DataConversionScreen(
                         val hex = hexText.trim()
                         if (hex.isEmpty() || Common.isHex(hex, context)) {
                             val url = "https://hexconverter.scadacore.com/?HexString=$hex"
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                         }
                     },
                     modifier = Modifier
@@ -217,7 +217,7 @@ fun DataConversionScreen(
                 OutlinedButton(
                     onClick = {
                         val url = "https://cryptii.com/pipes/integer-encoder"
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                     },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -235,7 +235,7 @@ fun DataConversionScreen(
                             var base64 = Base64.encodeToString(hex.toByteArray(), Base64.DEFAULT)
                             base64 = base64.trim().replace("=", "")
                             val url = "https://gchq.github.io/CyberChef/#recipe=From_Hex('Auto')&input=$base64"
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                         }
                     },
                     modifier = Modifier

@@ -29,6 +29,8 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.edit
+import androidx.core.util.isEmpty
 import de.syss.MifareClassicTool.Activities.Preferences.Preference
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.MCReader
@@ -291,13 +293,12 @@ class KeyMapCreator : BasicActivity() {
             }
             if (keyFiles.isNotEmpty()) {
                 if (saveLastUsedKeyFiles) {
-                    val sharedPref = getPreferences(Context.MODE_PRIVATE)
-                    val e = sharedPref.edit()
-                    e.putString(
-                        "last_used_key_files",
-                        lastSelectedKeyFiles.substring(0, lastSelectedKeyFiles.length - 1)
-                    )
-                    e.apply()
+                    getPreferences(Context.MODE_PRIVATE).edit {
+                        putString(
+                            "last_used_key_files",
+                            lastSelectedKeyFiles.substring(0, lastSelectedKeyFiles.length - 1)
+                        )
+                    }
                 }
 
                 val reader = Common.checkForTagAndCreateReader(this)
@@ -413,7 +414,7 @@ class KeyMapCreator : BasicActivity() {
 
     private fun keyMapCreated(reader: MCReader) {
         val keyMap = reader.getKeyMap()
-        if (keyMap == null || keyMap.size() == 0) {
+        if (keyMap == null || keyMap.isEmpty()) {
             Common.setKeyMap(null)
             Toast.makeText(this, R.string.info_no_key_found, Toast.LENGTH_LONG).show()
         } else {
@@ -482,10 +483,9 @@ class KeyMapCreator : BasicActivity() {
     }
 
     private fun saveMappingRange(from: String, to: String) {
-        val sharedPref = getPreferences(Context.MODE_PRIVATE)
-        val sharedEditor = sharedPref.edit()
-        sharedEditor.putString("default_mapping_range_from", from)
-        sharedEditor.putString("default_mapping_range_to", to)
-        sharedEditor.apply()
+        getPreferences(Context.MODE_PRIVATE).edit {
+            putString("default_mapping_range_from", from)
+            putString("default_mapping_range_to", to)
+        }
     }
 }
