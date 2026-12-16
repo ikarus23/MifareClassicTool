@@ -1649,7 +1649,7 @@ public class Common extends Application {
         }
         if (valid && (uidLen == 7 || uidLen == 10)) {
             // First byte of double/triple sized UID shall not be 0x81-0xFE.
-            byte firstByte = hex2Bytes(byte0)[0];
+            int firstByte = hex2Bytes(byte0)[0] & 0xFF;
             valid = (firstByte < 0x81 || firstByte > 0xFE);
         }
         if (valid && (uidLen == 7 || uidLen == 10)) {
