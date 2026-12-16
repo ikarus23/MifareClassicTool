@@ -554,6 +554,7 @@ public class Common extends Application {
             // Append to a existing file.
             String[] newLines = new String[lines.length + 4];
             System.arraycopy(lines, 0, newLines, 4, lines.length);
+            newLines[0] = "";
             newLines[1] = "";
             newLines[2] = "# Append #######################";
             newLines[3] = "";
