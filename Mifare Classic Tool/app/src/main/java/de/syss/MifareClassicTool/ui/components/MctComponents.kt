@@ -756,38 +756,6 @@ fun MctSelectionDialog(
         }
     )
 }
-/**
- * Placeholder for empty lists / states.
- */
-@Composable
-fun MctEmptyState(
-    message: String,
-    iconPainter: Painter? = null,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        if (iconPainter != null) {
-            Image(
-                painter = iconPainter,
-                contentDescription = null,
-                modifier = Modifier.size(48.dp),
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-        )
-    }
-}
 
 /**
  * Determinate progress bar that moves smoothly instead of jumping from
