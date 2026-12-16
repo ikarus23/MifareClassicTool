@@ -46,6 +46,10 @@ import java.util.Collections
  */
 class ReadTag : AppCompatActivity() {
 
+    private val mActivityResults = registerActivityResults(
+        KEY_MAP_CREATOR
+    ) { requestCode, resultCode, data -> onResult(requestCode, resultCode, data) }
+
     companion object {
         private const val KEY_MAP_CREATOR = 1
     }
@@ -86,17 +90,14 @@ class ReadTag : AppCompatActivity() {
             val intent = Intent(this, KeyMapCreator::class.java)
             intent.putExtra(KeyMapCreator.EXTRA_KEYS_DIR, Common.getFile(Common.KEYS_DIR).absolutePath)
             intent.putExtra(KeyMapCreator.EXTRA_BUTTON_TEXT, getString(R.string.action_create_key_map_and_read))
-            @Suppress("DEPRECATION")
-            startActivityForResult(intent, KEY_MAP_CREATOR)
+            mActivityResults.launch(intent, KEY_MAP_CREATOR)
         }
     }
 
     /**
      * Checks the result code of the key mapping process.
      */
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+    private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
 
         if (requestCode == KEY_MAP_CREATOR) {
             if (resultCode != Activity.RESULT_OK) {

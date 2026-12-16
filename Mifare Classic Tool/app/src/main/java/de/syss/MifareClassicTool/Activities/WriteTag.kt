@@ -57,6 +57,15 @@ import java.util.HashSet
  */
 class WriteTag : BasicActivity() {
 
+    private val mActivityResults = registerActivityResults(
+        FC_WRITE_DUMP,
+        CKM_WRITE_DUMP,
+        CKM_WRITE_BLOCK,
+        CKM_FACTORY_FORMAT,
+        CKM_WRITE_NEW_VALUE,
+        CKM_VALUE_TRANSFER_RESTORE
+    ) { requestCode, resultCode, data -> onResult(requestCode, resultCode, data) }
+
     companion object {
         const val EXTRA_DUMP: String = "de.syss.MifareClassicTool.Activity.DUMP"
 
@@ -291,9 +300,7 @@ class WriteTag : BasicActivity() {
     // Activity results (unchanged flow, only entry points renamed)
     // ---------------------------------------------------------------------
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+    private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
         var ckmError = -1
 
         when (requestCode) {
@@ -501,15 +508,13 @@ class WriteTag : BasicActivity() {
                 KeyMapCreator.EXTRA_BUTTON_TEXT,
                 getString(R.string.action_create_key_map_and_write_value_block)
             )
-            @Suppress("DEPRECATION")
-            startActivityForResult(intent, CKM_WRITE_NEW_VALUE)
+            mActivityResults.launch(intent, CKM_WRITE_NEW_VALUE)
         } else {
             intent.putExtra(
                 KeyMapCreator.EXTRA_BUTTON_TEXT,
                 getString(R.string.action_create_key_map_and_write_block)
             )
-            @Suppress("DEPRECATION")
-            startActivityForResult(intent, CKM_WRITE_BLOCK)
+            mActivityResults.launch(intent, CKM_WRITE_BLOCK)
         }
     }
 
@@ -523,8 +528,7 @@ class WriteTag : BasicActivity() {
         intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER_FROM, Math.min(fromSector, toSector))
         intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER_TO, Math.max(fromSector, toSector))
         intent.putExtra(KeyMapCreator.EXTRA_BUTTON_TEXT, buttonText)
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, requestCode)
+        mActivityResults.launch(intent, requestCode)
     }
 
     private fun writeBlock() {
@@ -613,8 +617,7 @@ class WriteTag : BasicActivity() {
             intent.putExtra(FileChooser.EXTRA_TITLE, getString(R.string.text_open_dump_title))
             intent.putExtra(FileChooser.EXTRA_CHOOSER_TEXT, getString(R.string.text_choose_dump_to_write))
             intent.putExtra(FileChooser.EXTRA_BUTTON_TEXT, getString(R.string.action_write_full_dump))
-            @Suppress("DEPRECATION")
-            startActivityForResult(intent, FC_WRITE_DUMP)
+            mActivityResults.launch(intent, FC_WRITE_DUMP)
         }
     }
 
@@ -766,8 +769,7 @@ class WriteTag : BasicActivity() {
         )
         saveKeysFromDumpToTempKeyFile()
         intent.putExtra(KeyMapCreator.EXTRA_USE_KEYS_FROM_DUMP, true)
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, CKM_WRITE_DUMP)
+        mActivityResults.launch(intent, CKM_WRITE_DUMP)
     }
 
     private fun saveKeysFromDumpToTempKeyFile() {
@@ -1130,8 +1132,7 @@ class WriteTag : BasicActivity() {
             KeyMapCreator.EXTRA_BUTTON_TEXT,
             getString(R.string.action_create_key_map_and_factory_format)
         )
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, CKM_FACTORY_FORMAT)
+        mActivityResults.launch(intent, CKM_FACTORY_FORMAT)
     }
 
     private fun createFactoryFormattedDump() {

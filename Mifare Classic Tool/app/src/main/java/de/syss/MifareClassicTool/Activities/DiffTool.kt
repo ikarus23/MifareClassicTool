@@ -44,6 +44,11 @@ import java.util.Locale
  */
 class DiffTool : BasicActivity() {
 
+    private val mActivityResults = registerActivityResults(
+        FILE_CHOOSER_DUMP_FILE_1,
+        FILE_CHOOSER_DUMP_FILE_2
+    ) { requestCode, resultCode, data -> onResult(requestCode, resultCode, data) }
+
     companion object {
         const val EXTRA_DUMP: String = "de.syss.MifareClassicTool.Activity.DUMP"
         private const val FILE_CHOOSER_DUMP_FILE_1: Int = 1
@@ -139,9 +144,7 @@ class DiffTool : BasicActivity() {
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+    private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             FILE_CHOOSER_DUMP_FILE_1 -> {
                 if (resultCode == Activity.RESULT_OK && data != null) {
@@ -291,15 +294,13 @@ class DiffTool : BasicActivity() {
     @Suppress("UNUSED_PARAMETER")
     fun onChooseDump1(view: View? = null) {
         val intent = prepareFileChooserForDump()
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, FILE_CHOOSER_DUMP_FILE_1)
+        mActivityResults.launch(intent, FILE_CHOOSER_DUMP_FILE_1)
     }
 
     @Suppress("UNUSED_PARAMETER")
     fun onChooseDump2(view: View? = null) {
         val intent = prepareFileChooserForDump()
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, FILE_CHOOSER_DUMP_FILE_2)
+        mActivityResults.launch(intent, FILE_CHOOSER_DUMP_FILE_2)
     }
 
     @Suppress("UNUSED_PARAMETER")

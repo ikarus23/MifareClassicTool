@@ -57,6 +57,13 @@ import java.util.zip.ZipOutputStream
  */
 class ImportExportTool : BasicActivity() {
 
+    private val mActivityResults = registerActivityResults(
+        IMPORT_FILE_CHOSEN,
+        EXPORT_FILE_CHOSEN,
+        EXPORT_LOCATION_CHOSEN,
+        BACKUP_LOCATION_CHOSEN
+    ) { requestCode, resultCode, data -> onResult(requestCode, resultCode, data) }
+
     companion object {
         /**
          * Boolean value to tell whether the file to export is a key file or a dump file.
@@ -218,9 +225,7 @@ class ImportExportTool : BasicActivity() {
     /**
      * Get the file chooser result and continue.
      */
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+    private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             IMPORT_FILE_CHOSEN -> {
                 if (resultCode == RESULT_OK && data != null) {
@@ -284,8 +289,7 @@ class ImportExportTool : BasicActivity() {
             FileChooser.EXTRA_BUTTON_TEXT,
             getString(if (isDump) R.string.action_export_dump else R.string.action_export_keys)
         )
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, EXPORT_FILE_CHOSEN)
+        mActivityResults.launch(intent, EXPORT_FILE_CHOSEN)
     }
 
     /**
@@ -674,8 +678,7 @@ class ImportExportTool : BasicActivity() {
         exportIntent.addCategory(Intent.CATEGORY_OPENABLE)
         exportIntent.type = "*/*"
         exportIntent.putExtra(Intent.EXTRA_TITLE, fileName)
-        @Suppress("DEPRECATION")
-        startActivityForResult(exportIntent, context)
+        mActivityResults.launch(exportIntent, context)
     }
 
     private fun showImportFileChooser() {
@@ -684,8 +687,7 @@ class ImportExportTool : BasicActivity() {
         importIntent.action = Intent.ACTION_GET_CONTENT
         importIntent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         val title = getString(R.string.text_select_file)
-        @Suppress("DEPRECATION")
-        startActivityForResult(Intent.createChooser(importIntent, title), IMPORT_FILE_CHOSEN)
+        mActivityResults.launch(Intent.createChooser(importIntent, title), IMPORT_FILE_CHOSEN)
     }
 
     /**
