@@ -1,5 +1,6 @@
 package de.syss.MifareClassicTool.ui.keymap
 
+import de.syss.MifareClassicTool.ui.components.MctSmoothProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -153,8 +153,8 @@ fun KeyMapCreatorScreen(
             }
 
             MctSectionCard(title = stringResource(R.string.text_key_map_progress)) {
-                LinearProgressIndicator(
-                    progress = { if (state.progressMax <= 0) 0f else state.progress.toFloat() / state.progressMax },
+                MctSmoothProgressBar(
+                    progress = if (state.progressMax <= 0) 0f else state.progress.toFloat() / state.progressMax,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("progress_key_map")

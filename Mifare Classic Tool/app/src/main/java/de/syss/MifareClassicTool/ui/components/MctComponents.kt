@@ -18,6 +18,13 @@
 
 package de.syss.MifareClassicTool.ui.components
 
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Animatable
+import android.os.SystemClock
 import androidx.compose.material3.Icon
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
@@ -780,4 +787,42 @@ fun MctEmptyState(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
         )
     }
+}
+
+/**
+ * Determinate progress bar that moves smoothly instead of jumping from
+ * step to step. Each step is animated over the time the previous step
+ * took, so the bar keeps moving while the next step is running. It never
+ * goes beyond the real progress.
+ * @param progress The real progress (0.0 to 1.0).
+ * @param modifier Modifier of the progress bar.
+ */
+@Composable
+fun MctSmoothProgressBar(
+    progress: Float,
+    modifier: Modifier = Modifier
+) {
+    val target = progress.coerceIn(0f, 1f)
+    val animated = remember { Animatable(target) }
+    val lastUpdate = remember { longArrayOf(0L) }
+    LaunchedEffect(target) {
+        val now = SystemClock.elapsedRealtime()
+        val stepTime = if (lastUpdate[0] == 0L) 300L else now - lastUpdate[0]
+        lastUpdate[0] = if (target == 0f) 0L else now
+        if (target < animated.value) {
+            animated.snapTo(target)
+        } else {
+            animated.animateTo(
+                targetValue = target,
+                animationSpec = tween(
+                    durationMillis = stepTime.coerceIn(150L, 4000L).toInt(),
+                    easing = LinearEasing
+                )
+            )
+        }
+    }
+    LinearProgressIndicator(
+        progress = { animated.value },
+        modifier = modifier
+    )
 }

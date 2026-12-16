@@ -1,5 +1,6 @@
 package de.syss.MifareClassicTool.ui.writetag
 
+import de.syss.MifareClassicTool.ui.components.MctSmoothProgressBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -702,10 +703,8 @@ private fun WriteProgressDialog(progress: WriteProgress) {
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 if (progress.determinate) {
-                    LinearProgressIndicator(
-                        progress = {
-                            progress.current.toFloat() / progress.total.coerceAtLeast(1)
-                        },
+                    MctSmoothProgressBar(
+                        progress = progress.current.toFloat() / progress.total.coerceAtLeast(1),
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("write_tag_progress")
