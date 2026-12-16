@@ -732,4 +732,42 @@
     <string name="home_group_files">Dump and key files</string>
     <string name="home_group_tools">Tools and help</string>
 
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">Writing may overwrite existing data. Use a dedicated test tag and back up first.</string>
+    <string name="diff_expand_all">Expand all</string>
+    <string name="diff_collapse_all">Collapse all</string>
+    <string name="diff_empty_none">No different sectors (or identical sectors are hidden)</string>
+    <string name="diff_empty_select">Choose two dump files to compare</string>
+    <string name="diff_empty_hint">Choose dump 1 and dump 2 above. They will be compared sector by sector and byte by byte.</string>
+    <string name="diff_only_in_dump1">Only in Dump 1</string>
+    <string name="diff_only_in_dump2">Only in Dump 2</string>
+    <string name="diff_identical">Identical</string>
+    <string name="diff_n_changes">%1$d differing blocks</string>
+    <string name="pref_group_rf_and_auth">RF Communication &amp; Authentication</string>
+    <string name="pref_group_daily_and_keys">General &amp; Key Files</string>
+    <string name="pref_group_display_and_ui">Display &amp; Language</string>
+    <string name="pref_custom_sector_count_label">Sector Count (1-40)</string>
+    <string name="pref_retry_auth_count_label">Retry Count (1-1000)</string>
+    <string name="pref_uid_format_title">UID Display Format</string>
+    <string name="pref_uid_format_dialog_title">Select UID Display Format</string>
+    <string name="pref_theme_dialog_title">Select Theme</string>
+    <string name="pref_language_dialog_title">Select App Language</string>
+    <string name="home_action_uid_log_desc">Historical scanned UID records</string>
+    <string name="dialog_clear_uid_log">Are you sure you want to clear all UID logs? This cannot be undone.</string>
+    <string name="dialog_delete_file">Are you sure you want to delete \"%1$s\"? This cannot be undone.</string>
+    <string name="text_file_chooser_empty">Click the + button to create a new file</string>
+    <string name="text_dump_files">Dump Files</string>
+    <string name="text_key_files">Key Files</string>
+    <string name="text_choose_file_type">Choose File Format</string>
+    <string name="text_no_ac">No access conditions</string>
+    <string name="text_data_blocks">Data blocks</string>
+    <string name="text_sector_trailer">Sector trailer</string>
+    <string name="text_new_key_file">New key file</string>
+    <string name="text_unsaved">Unsaved</string>
+    <string name="text_key_file_stats">%1$d lines · %2$d keys</string>
+    <string name="text_uid_log_count">Entries: %1$d (newest first)</string>
+    <string name="action_copy_all">Copy all</string>
+    <string name="action_back">Back</string>
+    <string name="action_more_options">More options</string>
+
 </resources>

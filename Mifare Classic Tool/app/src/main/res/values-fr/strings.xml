@@ -675,4 +675,42 @@
     <string name="home_group_files">Fichiers dump et de clés</string>
     <string name="home_group_tools">Outils et aide</string>
 
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">L\'écriture peut écraser des données existantes. Utilisez un tag de test et faites une sauvegarde avant.</string>
+    <string name="diff_expand_all">Tout déplier</string>
+    <string name="diff_collapse_all">Tout replier</string>
+    <string name="diff_empty_none">Aucun secteur différent (ou les secteurs identiques sont masqués)</string>
+    <string name="diff_empty_select">Choisissez deux fichiers dump à comparer</string>
+    <string name="diff_empty_hint">Choisissez le dump 1 et le dump 2 ci-dessus. Ils seront comparés secteur par secteur et octet par octet.</string>
+    <string name="diff_only_in_dump1">Uniquement dans le dump 1</string>
+    <string name="diff_only_in_dump2">Uniquement dans le dump 2</string>
+    <string name="diff_identical">Identique</string>
+    <string name="diff_n_changes">%1$d blocs différents</string>
+    <string name="pref_group_rf_and_auth">Communication RF et authentification</string>
+    <string name="pref_group_daily_and_keys">Général et fichiers de clés</string>
+    <string name="pref_group_display_and_ui">Affichage et langue</string>
+    <string name="pref_custom_sector_count_label">Nombre de secteurs (1-40)</string>
+    <string name="pref_retry_auth_count_label">Nombre d\'essais (1-1000)</string>
+    <string name="pref_uid_format_title">Format d\'affichage de l\'UID</string>
+    <string name="pref_uid_format_dialog_title">Choisir le format d\'affichage de l\'UID</string>
+    <string name="pref_theme_dialog_title">Choisir le thème</string>
+    <string name="pref_language_dialog_title">Choisir la langue de l\'appli</string>
+    <string name="home_action_uid_log_desc">Historique des UID scannés</string>
+    <string name="dialog_clear_uid_log">Voulez-vous vraiment effacer tout l\'historique des UID ? Cette action est irréversible.</string>
+    <string name="dialog_delete_file">Voulez-vous vraiment supprimer \"%1$s\" ? Cette action est irréversible.</string>
+    <string name="text_file_chooser_empty">Appuyez sur le bouton + pour créer un nouveau fichier</string>
+    <string name="text_dump_files">Fichiers dump</string>
+    <string name="text_key_files">Fichiers de clés</string>
+    <string name="text_choose_file_type">Choisir le format du fichier</string>
+    <string name="text_no_ac">Aucune condition d\'accès</string>
+    <string name="text_data_blocks">Blocs de données</string>
+    <string name="text_sector_trailer">Trailer du secteur</string>
+    <string name="text_new_key_file">Nouveau fichier de clés</string>
+    <string name="text_unsaved">Non enregistré</string>
+    <string name="text_key_file_stats">%1$d lignes · %2$d clés</string>
+    <string name="text_uid_log_count">Entrées : %1$d (plus récentes en premier)</string>
+    <string name="action_copy_all">Tout copier</string>
+    <string name="action_back">Retour</string>
+    <string name="action_more_options">Plus d\'options</string>
+
 </resources>

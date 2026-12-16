@@ -693,4 +693,42 @@
     <string name="home_group_files">傾印檔和金鑰檔案</string>
     <string name="home_group_tools">工具與說明</string>
 
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">寫入可能覆寫現有資料。請使用專用測試標籤，並先做好備份。</string>
+    <string name="diff_expand_all">全部展開</string>
+    <string name="diff_collapse_all">全部收合</string>
+    <string name="diff_empty_none">沒有不同的磁區（或相同的磁區已隱藏）</string>
+    <string name="diff_empty_select">請選擇兩個要比較的傾印檔</string>
+    <string name="diff_empty_hint">請在上方選擇傾印檔 1 和傾印檔 2，將逐磁區、逐位元組進行比較。</string>
+    <string name="diff_only_in_dump1">僅在傾印檔 1 中</string>
+    <string name="diff_only_in_dump2">僅在傾印檔 2 中</string>
+    <string name="diff_identical">相同</string>
+    <string name="diff_n_changes">%1$d 個不同的區塊</string>
+    <string name="pref_group_rf_and_auth">射頻通訊與驗證</string>
+    <string name="pref_group_daily_and_keys">一般與金鑰檔案</string>
+    <string name="pref_group_display_and_ui">外觀與語言</string>
+    <string name="pref_custom_sector_count_label">磁區數量（1-40）</string>
+    <string name="pref_retry_auth_count_label">重試次數（1-1000）</string>
+    <string name="pref_uid_format_title">UID 顯示格式</string>
+    <string name="pref_uid_format_dialog_title">選擇 UID 顯示格式</string>
+    <string name="pref_theme_dialog_title">選擇主題</string>
+    <string name="pref_language_dialog_title">選擇應用程式語言</string>
+    <string name="home_action_uid_log_desc">已掃描的 UID 記錄</string>
+    <string name="dialog_clear_uid_log">確定要清除所有 UID 記錄嗎？此操作無法復原。</string>
+    <string name="dialog_delete_file">確定要刪除「%1$s」嗎？此操作無法復原。</string>
+    <string name="text_file_chooser_empty">點選 + 按鈕建立新檔案</string>
+    <string name="text_dump_files">傾印檔</string>
+    <string name="text_key_files">金鑰檔案</string>
+    <string name="text_choose_file_type">選擇檔案格式</string>
+    <string name="text_no_ac">沒有存取條件</string>
+    <string name="text_data_blocks">資料區塊</string>
+    <string name="text_sector_trailer">磁區尾塊</string>
+    <string name="text_new_key_file">新增金鑰檔案</string>
+    <string name="text_unsaved">未儲存</string>
+    <string name="text_key_file_stats">%1$d 行 · %2$d 個金鑰</string>
+    <string name="text_uid_log_count">共 %1$d 筆記錄（最新的在前）</string>
+    <string name="action_copy_all">全部複製</string>
+    <string name="action_back">返回</string>
+    <string name="action_more_options">更多選項</string>
+
 </resources>

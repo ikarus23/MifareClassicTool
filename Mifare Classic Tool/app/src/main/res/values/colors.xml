@@ -30,4 +30,7 @@
     <color name="middle_gray">#444444</color>
     <color name="dark_gray">#222222</color>
     <color name="white">#FFFFFF</color>
+
+    <color name="window_background">#F6F8FA</color>
+    <color name="window_primary">#0284C7</color>
 </resources>

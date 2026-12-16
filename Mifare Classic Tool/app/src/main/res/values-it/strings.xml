@@ -640,4 +640,42 @@
     <string name="home_group_files">File dump e file con le chiavi</string>
     <string name="home_group_tools">Strumenti e aiuto</string>
 
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">La scrittura può sovrascrivere i dati esistenti. Usa un tag di prova e fai prima un backup.</string>
+    <string name="diff_expand_all">Espandi tutto</string>
+    <string name="diff_collapse_all">Comprimi tutto</string>
+    <string name="diff_empty_none">Nessun settore diverso (o i settori identici sono nascosti)</string>
+    <string name="diff_empty_select">Scegli due file dump da confrontare</string>
+    <string name="diff_empty_hint">Scegli il dump 1 e il dump 2 qui sopra. Verranno confrontati settore per settore e byte per byte.</string>
+    <string name="diff_only_in_dump1">Solo nel dump 1</string>
+    <string name="diff_only_in_dump2">Solo nel dump 2</string>
+    <string name="diff_identical">Identico</string>
+    <string name="diff_n_changes">%1$d blocchi diversi</string>
+    <string name="pref_group_rf_and_auth">Comunicazione RF e autenticazione</string>
+    <string name="pref_group_daily_and_keys">Generale e file con le chiavi</string>
+    <string name="pref_group_display_and_ui">Aspetto e lingua</string>
+    <string name="pref_custom_sector_count_label">Numero di settori (1-40)</string>
+    <string name="pref_retry_auth_count_label">Numero di tentativi (1-1000)</string>
+    <string name="pref_uid_format_title">Formato di visualizzazione dell\'UID</string>
+    <string name="pref_uid_format_dialog_title">Scegli il formato di visualizzazione dell\'UID</string>
+    <string name="pref_theme_dialog_title">Scegli il tema</string>
+    <string name="pref_language_dialog_title">Scegli la lingua dell\'app</string>
+    <string name="home_action_uid_log_desc">Cronologia degli UID scansionati</string>
+    <string name="dialog_clear_uid_log">Vuoi davvero cancellare tutta la cronologia degli UID? L\'operazione non può essere annullata.</string>
+    <string name="dialog_delete_file">Vuoi davvero eliminare \"%1$s\"? L\'operazione non può essere annullata.</string>
+    <string name="text_file_chooser_empty">Premi il pulsante + per creare un nuovo file</string>
+    <string name="text_dump_files">File dump</string>
+    <string name="text_key_files">File con le chiavi</string>
+    <string name="text_choose_file_type">Scegli il formato del file</string>
+    <string name="text_no_ac">Nessuna condizione di accesso</string>
+    <string name="text_data_blocks">Blocchi di dati</string>
+    <string name="text_sector_trailer">Trailer del settore</string>
+    <string name="text_new_key_file">Nuovo file con le chiavi</string>
+    <string name="text_unsaved">Non salvato</string>
+    <string name="text_key_file_stats">%1$d righe · %2$d chiavi</string>
+    <string name="text_uid_log_count">Voci: %1$d (le più recenti prima)</string>
+    <string name="action_copy_all">Copia tutto</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_more_options">Altre opzioni</string>
+
 </resources>

@@ -676,4 +676,42 @@
     <string name="home_group_files">Dumps e ficheiros de chaves</string>
     <string name="home_group_tools">Ferramentas e ajuda</string>
 
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">A gravação pode substituir dados existentes. Use uma etiqueta de teste e faça uma cópia de segurança antes.</string>
+    <string name="diff_expand_all">Expandir tudo</string>
+    <string name="diff_collapse_all">Recolher tudo</string>
+    <string name="diff_empty_none">Nenhum setor diferente (ou os setores idênticos estão ocultos)</string>
+    <string name="diff_empty_select">Escolha dois dumps para comparar</string>
+    <string name="diff_empty_hint">Escolha o dump 1 e o dump 2 acima. Serão comparados setor a setor e byte a byte.</string>
+    <string name="diff_only_in_dump1">Apenas no dump 1</string>
+    <string name="diff_only_in_dump2">Apenas no dump 2</string>
+    <string name="diff_identical">Idêntico</string>
+    <string name="diff_n_changes">%1$d blocos diferentes</string>
+    <string name="pref_group_rf_and_auth">Comunicação RF e autenticação</string>
+    <string name="pref_group_daily_and_keys">Geral e ficheiros de chaves</string>
+    <string name="pref_group_display_and_ui">Aparência e idioma</string>
+    <string name="pref_custom_sector_count_label">Número de setores (1-40)</string>
+    <string name="pref_retry_auth_count_label">Número de tentativas (1-1000)</string>
+    <string name="pref_uid_format_title">Formato de apresentação do UID</string>
+    <string name="pref_uid_format_dialog_title">Escolher o formato de apresentação do UID</string>
+    <string name="pref_theme_dialog_title">Escolher o tema</string>
+    <string name="pref_language_dialog_title">Escolher o idioma da aplicação</string>
+    <string name="home_action_uid_log_desc">Histórico de UID lidos</string>
+    <string name="dialog_clear_uid_log">Tem a certeza de que quer apagar todo o histórico de UID? Esta ação não pode ser anulada.</string>
+    <string name="dialog_delete_file">Tem a certeza de que quer eliminar \"%1$s\"? Esta ação não pode ser anulada.</string>
+    <string name="text_file_chooser_empty">Toque no botão + para criar um novo ficheiro</string>
+    <string name="text_dump_files">Dumps</string>
+    <string name="text_key_files">Ficheiros de chaves</string>
+    <string name="text_choose_file_type">Escolher o formato do ficheiro</string>
+    <string name="text_no_ac">Sem condições de acesso</string>
+    <string name="text_data_blocks">Blocos de dados</string>
+    <string name="text_sector_trailer">Trailer do setor</string>
+    <string name="text_new_key_file">Novo ficheiro de chaves</string>
+    <string name="text_unsaved">Não guardado</string>
+    <string name="text_key_file_stats">%1$d linhas · %2$d chaves</string>
+    <string name="text_uid_log_count">Entradas: %1$d (as mais recentes primeiro)</string>
+    <string name="action_copy_all">Copiar tudo</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_more_options">Mais opções</string>
+
 </resources>

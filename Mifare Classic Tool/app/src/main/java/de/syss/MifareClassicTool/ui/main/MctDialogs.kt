@@ -27,6 +27,7 @@ import android.text.style.StyleSpan
 import android.text.style.URLSpan
 import android.text.style.UnderlineSpan
 import android.util.Log
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -61,6 +62,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
@@ -177,6 +179,22 @@ private fun rememberStyledText(message: CharSequence): AnnotatedString {
 }
 
 /**
+ * Scrollable text for dialogs. Styled string resources and HTML strings
+ * keep their formatting and their links are clickable.
+ * @param message The message (styled text or HTML).
+ */
+@Composable
+fun MctDialogText(message: CharSequence) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+    ) {
+        LinkText(text = rememberStyledText(message))
+    }
+}
+
+/**
  * Material 3 message dialog with an HTML message (links are clickable)
  * and one or more vertically stacked buttons, so that long translated
  * labels always fit.
@@ -289,6 +307,34 @@ fun MctMessageDialog(
             }
         },
         dismissButton = null
+    )
+}
+
+/**
+ * Variant of [MctMessageDialog] using resources for the title and the icon.
+ * @param titleRes Title of the dialog.
+ * @param messageHtml Message, may contain HTML markup.
+ * @param buttons The buttons of the dialog.
+ * @param onDismissRequest Invoked on back press or outside tap.
+ * @param testTag Test tag of the dialog.
+ * @param iconRes Optional icon.
+ */
+@Composable
+fun MctMessageDialog(
+    @StringRes titleRes: Int,
+    messageHtml: CharSequence,
+    buttons: List<MctDialogButton>,
+    onDismissRequest: () -> Unit,
+    testTag: String,
+    @DrawableRes iconRes: Int? = null
+) {
+    MctMessageDialog(
+        title = stringResource(titleRes),
+        message = messageHtml,
+        buttons = buttons,
+        onDismissRequest = onDismissRequest,
+        testTag = testTag,
+        icon = iconRes?.let { painterResource(it) }
     )
 }
 

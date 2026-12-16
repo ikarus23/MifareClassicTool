@@ -604,4 +604,42 @@
     <string name="home_group_files">Файлы дампов и ключей</string>
     <string name="home_group_tools">Инструменты и справка</string>
 
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">Запись может перезаписать существующие данные. Используйте тестовую метку и заранее сделайте резервную копию.</string>
+    <string name="diff_expand_all">Развернуть все</string>
+    <string name="diff_collapse_all">Свернуть все</string>
+    <string name="diff_empty_none">Нет различающихся секторов (или одинаковые секторы скрыты)</string>
+    <string name="diff_empty_select">Выберите два файла дампа для сравнения</string>
+    <string name="diff_empty_hint">Выберите дамп 1 и дамп 2 выше. Они будут сравнены посекторно и побайтно.</string>
+    <string name="diff_only_in_dump1">Только в дампе 1</string>
+    <string name="diff_only_in_dump2">Только в дампе 2</string>
+    <string name="diff_identical">Идентично</string>
+    <string name="diff_n_changes">Различающихся блоков: %1$d</string>
+    <string name="pref_group_rf_and_auth">Радиосвязь и аутентификация</string>
+    <string name="pref_group_daily_and_keys">Общие и файлы ключей</string>
+    <string name="pref_group_display_and_ui">Внешний вид и язык</string>
+    <string name="pref_custom_sector_count_label">Количество секторов (1-40)</string>
+    <string name="pref_retry_auth_count_label">Количество попыток (1-1000)</string>
+    <string name="pref_uid_format_title">Формат отображения UID</string>
+    <string name="pref_uid_format_dialog_title">Выберите формат отображения UID</string>
+    <string name="pref_theme_dialog_title">Выберите тему</string>
+    <string name="pref_language_dialog_title">Выберите язык приложения</string>
+    <string name="home_action_uid_log_desc">История отсканированных UID</string>
+    <string name="dialog_clear_uid_log">Очистить всю историю UID? Это действие нельзя отменить.</string>
+    <string name="dialog_delete_file">Удалить «%1$s»? Это действие нельзя отменить.</string>
+    <string name="text_file_chooser_empty">Нажмите +, чтобы создать новый файл</string>
+    <string name="text_dump_files">Файлы дампов</string>
+    <string name="text_key_files">Файлы ключей</string>
+    <string name="text_choose_file_type">Выберите формат файла</string>
+    <string name="text_no_ac">Нет условий доступа</string>
+    <string name="text_data_blocks">Блоки данных</string>
+    <string name="text_sector_trailer">Трейлер сектора</string>
+    <string name="text_new_key_file">Новый файл ключей</string>
+    <string name="text_unsaved">Не сохранено</string>
+    <string name="text_key_file_stats">Строк: %1$d · ключей: %2$d</string>
+    <string name="text_uid_log_count">Записей: %1$d (сначала новые)</string>
+    <string name="action_copy_all">Копировать все</string>
+    <string name="action_back">Назад</string>
+    <string name="action_more_options">Ещё</string>
+
 </resources>
