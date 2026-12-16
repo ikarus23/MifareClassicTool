@@ -428,7 +428,7 @@ public class Common extends Application {
             }
         } catch (IOException ex) {
             Log.e(LOG_TAG, "Error while reading from file.", ex);
-            ret = null;
+            return null;
         }
         if (!linesArray.isEmpty()) {
             ret = linesArray.toArray(new String[0]);
@@ -1118,7 +1118,7 @@ public class Common extends Application {
                     && op != Operation.WriteKeyB
                     && op != Operation.WriteAC) {
                 // Error. Sector Trailer but no Sector Trailer permissions.
-                return 4;
+                return -1;
             }
             if          (c1 == 0 && c2 == 0 && c3 == 0) {
                 if (op == Operation.WriteKeyA
