@@ -223,7 +223,7 @@ class MainMenu : AppCompatActivity() {
             }
             StartUpNode.HasNfcEnabled -> {
                 Common.setNfcAdapter(NfcAdapter.getDefaultAdapter(this))
-                if (!Common.getNfcAdapter().isEnabled) {
+                if (Common.getNfcAdapter()?.isEnabled != true) {
                     if (!Common.useAsEditorOnly()) {
                         mStartUpDialog.value = StartUpDialog.NfcNotEnabled
                     } else {
@@ -745,7 +745,7 @@ class MainMenu : AppCompatActivity() {
                 val filePath = Common.KEYS_DIR + "/" + file
                 assets.open(filePath).use { input ->
                     FileOutputStream(Common.getFile(filePath)).use { output ->
-                        Common.copyFile(input, output)
+                        input.copyTo(output)
                         output.flush()
                     }
                 }
