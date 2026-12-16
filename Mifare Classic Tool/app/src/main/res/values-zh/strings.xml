@@ -488,4 +488,23 @@
     <string name="hint_custom_retry_authentication_count">重试次数</string>
     <string name="hint_key">HEX, 每行 6 字节</string>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC 已就绪</string>
+    <string name="home_status_ready_desc">可以读写 MIFARE Classic 标签。</string>
+    <string name="home_status_disabled_title">NFC 已关闭</string>
+    <string name="home_status_disabled_desc">请在系统设置中开启 NFC 以读写标签。</string>
+    <string name="home_status_editor_title">离线模式</string>
+    <string name="home_status_editor_desc">读写标签功能已禁用，仍可编辑转储文件和密钥文件。</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">通过 \"External NFC\" 应用使用外部读卡器访问标签。</string>
+    <string name="home_status_no_mfc_title">不支持 MIFARE Classic</string>
+    <string name="home_status_no_mfc_desc">此设备的 NFC 控制器不支持 MIFARE Classic。</string>
+    <string name="home_status_no_nfc_title">不支持 NFC</string>
+    <string name="home_status_no_nfc_desc">此设备没有 NFC 读卡器。</string>
+    <string name="home_group_tag">标签</string>
+    <string name="home_read_tag_desc">映射密钥并读取</string>
+    <string name="home_write_tag_desc">写入、克隆或格式化</string>
+    <string name="home_group_files">转储文件和密钥文件</string>
+    <string name="home_group_tools">工具和帮助</string>
+
 </resources>

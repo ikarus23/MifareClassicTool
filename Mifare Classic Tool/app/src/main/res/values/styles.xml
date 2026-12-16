@@ -21,4 +21,5 @@
 
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.DayNight" />
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar" />
 </resources>

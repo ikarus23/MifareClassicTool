@@ -713,4 +713,23 @@
         <item>正體中文 (zh-TW)</item>
     </string-array>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC ready</string>
+    <string name="home_status_ready_desc">Ready to read and write MIFARE Classic tags.</string>
+    <string name="home_status_disabled_title">NFC disabled</string>
+    <string name="home_status_disabled_desc">Enable NFC in the system settings to read and write tags.</string>
+    <string name="home_status_editor_title">\"Offline\" mode</string>
+    <string name="home_status_editor_desc">Reading and writing tags is disabled. Dump and key files can still be edited.</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">Tags are accessed with an external reader through the \"External NFC\" app.</string>
+    <string name="home_status_no_mfc_title">No MIFARE Classic support</string>
+    <string name="home_status_no_mfc_desc">The NFC controller of this device does not support MIFARE Classic.</string>
+    <string name="home_status_no_nfc_title">No NFC support</string>
+    <string name="home_status_no_nfc_desc">This device does not have an NFC reader.</string>
+    <string name="home_group_tag">Tag</string>
+    <string name="home_read_tag_desc">Map keys and read</string>
+    <string name="home_write_tag_desc">Write, clone or format</string>
+    <string name="home_group_files">Dump and key files</string>
+    <string name="home_group_tools">Tools and help</string>
+
 </resources>

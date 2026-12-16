@@ -621,4 +621,23 @@
     <string name="hint_custom_retry_authentication_count">Numero di tentativi</string>
     <string name="hint_key">Esadecimale, 6 byte per riga</string>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC pronto</string>
+    <string name="home_status_ready_desc">Pronto per leggere e scrivere tag MIFARE Classic.</string>
+    <string name="home_status_disabled_title">NFC disattivato</string>
+    <string name="home_status_disabled_desc">Attiva l\'NFC nelle impostazioni di sistema per leggere e scrivere i tag.</string>
+    <string name="home_status_editor_title">Modalità \"solo editor\"</string>
+    <string name="home_status_editor_desc">La lettura e la scrittura dei tag sono disattivate. I file dump e i file con le chiavi possono comunque essere modificati.</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">I tag vengono letti con un lettore esterno tramite l\'app \"External NFC\".</string>
+    <string name="home_status_no_mfc_title">MIFARE Classic non supportato</string>
+    <string name="home_status_no_mfc_desc">Il controller NFC di questo dispositivo non supporta i tag MIFARE Classic.</string>
+    <string name="home_status_no_nfc_title">NFC non supportato</string>
+    <string name="home_status_no_nfc_desc">Questo dispositivo non ha un lettore NFC.</string>
+    <string name="home_group_tag">Tag</string>
+    <string name="home_read_tag_desc">Trova le chiavi e leggi</string>
+    <string name="home_write_tag_desc">Scrivi, clona o formatta</string>
+    <string name="home_group_files">File dump e file con le chiavi</string>
+    <string name="home_group_tools">Strumenti e aiuto</string>
+
 </resources>

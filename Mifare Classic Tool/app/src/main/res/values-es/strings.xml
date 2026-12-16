@@ -577,4 +577,23 @@
     <string name="hint_custom_sector_count">e.g. 16 para 1K</string>
     <string name="hint_custom_retry_authentication_count">Número de reintentos</string>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC listo</string>
+    <string name="home_status_ready_desc">Listo para leer y escribir etiquetas MIFARE Classic.</string>
+    <string name="home_status_disabled_title">NFC desactivado</string>
+    <string name="home_status_disabled_desc">Active el NFC en los ajustes del sistema para leer y escribir etiquetas.</string>
+    <string name="home_status_editor_title">Modo solo editor</string>
+    <string name="home_status_editor_desc">La lectura y escritura de etiquetas está desactivada. Los dumpeos y archivos de claves se pueden seguir editando.</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">Las etiquetas se leen con un lector externo mediante la aplicación \"External NFC\".</string>
+    <string name="home_status_no_mfc_title">Sin soporte para MIFARE Classic</string>
+    <string name="home_status_no_mfc_desc">El controlador NFC de este dispositivo no es compatible con MIFARE Classic.</string>
+    <string name="home_status_no_nfc_title">Sin soporte para NFC</string>
+    <string name="home_status_no_nfc_desc">Este dispositivo no tiene lector NFC.</string>
+    <string name="home_group_tag">Etiqueta</string>
+    <string name="home_read_tag_desc">Mapear claves y leer</string>
+    <string name="home_write_tag_desc">Escribir, clonar o formatear</string>
+    <string name="home_group_files">Dumpeos y archivos de claves</string>
+    <string name="home_group_tools">Herramientas y ayuda</string>
+
 </resources>

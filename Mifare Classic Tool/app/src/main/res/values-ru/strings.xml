@@ -585,4 +585,23 @@
     <string name="hint_custom_retry_authentication_count">Количество повторов</string>
     <string name="hint_key">HEX, 6 байт в строке</string>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC готов</string>
+    <string name="home_status_ready_desc">Можно читать и записывать метки MIFARE Classic.</string>
+    <string name="home_status_disabled_title">NFC выключен</string>
+    <string name="home_status_disabled_desc">Включите NFC в настройках системы, чтобы читать и записывать метки.</string>
+    <string name="home_status_editor_title">Режим «Оффлайн»</string>
+    <string name="home_status_editor_desc">Чтение и запись меток отключены. Файлы дампов и ключей по-прежнему можно редактировать.</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">Метки считываются внешним считывателем через приложение «External NFC».</string>
+    <string name="home_status_no_mfc_title">MIFARE Classic не поддерживается</string>
+    <string name="home_status_no_mfc_desc">NFC-контроллер этого устройства не поддерживает MIFARE Classic.</string>
+    <string name="home_status_no_nfc_title">NFC не поддерживается</string>
+    <string name="home_status_no_nfc_desc">На этом устройстве нет NFC-считывателя.</string>
+    <string name="home_group_tag">Метка</string>
+    <string name="home_read_tag_desc">Подбор ключей и чтение</string>
+    <string name="home_write_tag_desc">Запись, клонирование или форматирование</string>
+    <string name="home_group_files">Файлы дампов и ключей</string>
+    <string name="home_group_tools">Инструменты и справка</string>
+
 </resources>

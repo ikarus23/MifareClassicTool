@@ -674,4 +674,23 @@
     <string name="hint_custom_retry_authentication_count">重試次數</string>
     <string name="hint_key">十六進位，每行 6 位元組</string>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC 已就緒</string>
+    <string name="home_status_ready_desc">可以讀寫 MIFARE Classic 標籤。</string>
+    <string name="home_status_disabled_title">NFC 已關閉</string>
+    <string name="home_status_disabled_desc">請在系統設定中開啟 NFC 以讀寫標籤。</string>
+    <string name="home_status_editor_title">「離線」模式</string>
+    <string name="home_status_editor_desc">讀寫標籤功能已停用，仍可編輯傾印檔和金鑰檔案。</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">透過「External NFC」應用程式使用外部讀卡機存取標籤。</string>
+    <string name="home_status_no_mfc_title">不支援 MIFARE Classic</string>
+    <string name="home_status_no_mfc_desc">此裝置的 NFC 控制器不支援 MIFARE Classic。</string>
+    <string name="home_status_no_nfc_title">不支援 NFC</string>
+    <string name="home_status_no_nfc_desc">此裝置沒有 NFC 讀卡機。</string>
+    <string name="home_group_tag">標籤</string>
+    <string name="home_read_tag_desc">對應金鑰並讀取</string>
+    <string name="home_write_tag_desc">寫入、複製或格式化</string>
+    <string name="home_group_files">傾印檔和金鑰檔案</string>
+    <string name="home_group_tools">工具與說明</string>
+
 </resources>
