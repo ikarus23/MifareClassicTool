@@ -642,4 +642,24 @@
     <string name="action_back">Назад</string>
     <string name="action_more_options">Ещё</string>
 
+    <!-- Previously untranslated -->
+    <string name="action_clear_logs">Очистить журнал</string>
+    <string name="action_copy_all_sectors">Скопировать все секторы в буфер обмена</string>
+    <string name="action_import_export_file">Импорт/экспорт файлов</string>
+    <string name="action_write_value_block_transfer_restore">Записать блок значений с Transfer &amp; Restore</string>
+    <string name="info_destination_sector_trailer_block0">Ошибка: блок назначения не может быть трейлером сектора или блоком производителя.</string>
+    <string name="info_no_key_for_destination">Ошибка: не найден ключ для блока назначения.</string>
+    <string name="info_no_key_for_staging">Ошибка: не найден ключ для промежуточного блока.</string>
+    <string name="info_no_restore_staging">Ошибка: нет прав на восстановление промежуточного блока.</string>
+    <string name="info_no_write_key_for_staging">Ошибка: не найден ключ с правами записи для промежуточного блока.</string>
+    <string name="info_not_dec_data">Ошибка: данные должны быть в десятичном формате (0–9).</string>
+    <string name="info_staging_equal_destination">Ошибка: промежуточный блок и блок назначения не могут совпадать.</string>
+    <string name="info_staging_sector_trailer_block0">Ошибка: промежуточный блок не может быть трейлером сектора или блоком производителя.</string>
+    <string name="info_value_too_small">Ошибка: значение слишком мало.</string>
+    <string name="text_destination">Назначение</string>
+    <string name="text_staging">Промежуточный</string>
+    <string name="text_transfer_restore_value_block">Transfer &amp; Restore блока значений</string>
+    <string name="text_transfer_restore_value_block_info">Задать значение блока значений, даже если есть только права на уменьшение/перенос/восстановление</string>
+    <string name="text_value_and_address">Значение и адрес</string>
+
 </resources>

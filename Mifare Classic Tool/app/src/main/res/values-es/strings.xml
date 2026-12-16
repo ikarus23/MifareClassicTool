@@ -634,4 +634,84 @@
     <string name="action_back">Atrás</string>
     <string name="action_more_options">Más opciones</string>
 
+    <!-- Previously untranslated -->
+    <string name="action_autostart_if_tag_detected">Iniciar la aplicación automáticamente al detectar una etiqueta</string>
+    <string name="action_backup_all">Copia de seguridad / Exportar todo</string>
+    <string name="action_calc_sak_atqa">Calcular automáticamente los valores SAK y ATQA</string>
+    <string name="action_clear_logs">Borrar el historial</string>
+    <string name="action_compare_dump">Comparar dumpeo</string>
+    <string name="action_copy_all_sectors">Copiar todos los sectores al portapapeles</string>
+    <string name="action_create_key_map_and_write_value_block">Mapear claves y escribir el Value Block</string>
+    <string name="action_cyber_chef">Cyber Chef</string>
+    <string name="action_generic_converter">Conversor de tipos genérico</string>
+    <string name="action_hide_identical_sectors">Ocultar los sectores idénticos</string>
+    <string name="action_import_export_file">Importar/Exportar archivos</string>
+    <string name="action_multi_purpose_converter">Conversor multiuso</string>
+    <string name="action_open_clone_uid_tool">Abrir la herramienta para clonar el UID</string>
+    <string name="action_retry_authentication">Reintentar la autenticación si falla</string>
+    <string name="action_show_bcc_tool">Calculadora de BCC</string>
+    <string name="action_show_clone_uid">Clonar UID</string>
+    <string name="action_show_data_conversion_tool">Convertir datos</string>
+    <string name="action_show_diff_tool">Herramienta de comparación (comparar dumpeos)</string>
+    <string name="action_show_import_export_tool">Importar/Exportar/Convertir archivos</string>
+    <string name="action_show_uid_log_tool">Historial de UID</string>
+    <string-array name="action_themes">
+        <item>Oscuro</item>
+        <item>Claro</item>
+        <item>Seguir el sistema (Android 10+)</item>
+    </string-array>
+    <string name="action_use_custom_sector_count">Usar un número de sectores personalizado</string>
+    <string name="action_write_dump_clone">Escribir dumpeo (clonar)</string>
+    <string name="action_write_value_block">Escribir Value Block</string>
+    <string name="action_write_value_block_transfer_restore">Escribir Value Block con Transfer &amp; Restore</string>
+    <string name="dialog_auto_calc_sak_atqa">En algunas etiquetas mágicas de 2.ª generación, los valores que siguen al UID (y posiblemente al BCC) en el bloque 0 representan SAK y ATQA.\n\nSi se usa esta opción, los valores se generarán automáticamente. Si no, se usarán los valores codificados en \"el resto del bloque 0\".</string>
+    <string name="dialog_auto_calc_sak_atqa_title">Calcular SAK y ATQA</string>
+    <string name="dialog_block0_data_warning">Está a punto de escribir datos en el bloque 0, pero parece que sus datos podrían no ser válidos.\n\nEn algunas etiquetas de 2.ª generación, valores como SAK y ATQA se controlan con bytes del bloque 0. Si establece valores incorrectos, la etiqueta puede quedar inutilizable (soft-brick). Pero también hay etiquetas que ignoran los valores incorrectos. En cualquier caso, un UID debe cumplir la especificación ISO 14443.\n\nEsta comprobación del bloque 0 intenta asegurar que los datos que escribe cumplen las especificaciones de NXP.\n\n¡Continúe bajo su propia responsabilidad!</string>
+    <string name="dialog_block0_data_warning_title">Comprobación de los datos del bloque 0</string>
+    <string name="dialog_custom_sector_count">Forzar un número de sectores personalizado e ignorar el número de sectores detectado por Android. Puede ser útil para etiquetas con 2K de memoria.</string>
+    <string name="dialog_custom_sector_count_title">Número de sectores personalizado</string>
+    <string name="dialog_retry_authentication">Reintentar la autenticación (para acceder a un sector/bloque) X veces si falla.\n\nAlgunas etiquetas lo necesitan para funcionar bien (p. ej. algunas etiquetas con bloque 0 escribible y UID de 7 bytes). También puede ayudar a que algunos dispositivos funcionen de forma más estable (p. ej. el Google Nexus 5X o el Huawei P10).\n\nTenga en cuenta que esto puede ralentizar la lectura, la escritura e incluso el mapeo de claves. En la mayoría de los casos debería dejar esta opción desactivada.</string>
+    <string name="dialog_retry_authentication_title">Reintentar la autenticación</string>
+    <string name="dialog_write_issues">Se detectaron problemas que afectan a la escritura en la etiqueta. ¡Revise TODA la lista!</string>
+    <string name="dialog_write_issues_title">Problemas de escritura</string>
+    <string name="hint_hex_4_7_10_byte">HEX, 4/7/10 bytes</string>
+    <string name="hint_hex_4_byte">HEX, 4 bytes</string>
+    <string name="hint_key">HEX, 6 bytes por línea</string>
+    <string name="info_backup_created">Copia de seguridad creada</string>
+    <string name="info_backup_error">Error al crear la copia de seguridad completa</string>
+    <string name="info_destination_sector_trailer_block0">Error: El bloque de destino no puede ser el tráiler del sector ni el bloque del fabricante</string>
+    <string name="info_error_writing_value_block">Error: No es un Value Block, permisos insuficientes o valor incorrecto</string>
+    <string name="info_invalid_file_name">Error: El nombre del archivo no es válido</string>
+    <string name="info_irreversible_acs">Advertencia: Las condiciones de acceso serán irreversibles</string>
+    <string name="info_keys_loaded_please_wait">claves cargadas. Creando el mapa de claves&#8230; Esto puede tardar un poco&#8230;</string>
+    <string name="info_no_key_for_destination">Error: No se encontró ninguna clave para el bloque de destino</string>
+    <string name="info_no_key_for_staging">Error: No se encontró ninguna clave para el bloque intermedio</string>
+    <string name="info_no_restore_staging">Error: Sin permiso de restauración en el bloque intermedio</string>
+    <string name="info_no_write_key_for_staging">Error: No se encontró ninguna clave con permiso de escritura para el bloque intermedio</string>
+    <string name="info_not_bin_data">Error: Los datos deben estar en binario (0/1, múltiplo de 8)</string>
+    <string name="info_not_dec_data">Error: Los datos deben estar en decimal (0-9)</string>
+    <string name="info_staging_equal_destination">Error: El bloque intermedio y el de destino no pueden ser el mismo</string>
+    <string name="info_staging_sector_trailer_block0">Error: El bloque intermedio no puede ser el tráiler del sector ni el bloque del fabricante</string>
+    <string name="info_std_key_overwrite">Error: Los archivos de claves estándar no se pueden sobrescribir</string>
+    <string name="info_tag_lost_check_dump">Error: Se perdió la etiqueta al comprobar el dumpeo</string>
+    <string name="info_value_too_small">Error: El valor es demasiado pequeño</string>
+    <string name="text_block0_warning">Advertencia: El bloque 0 puede contener datos no válidos (BCC/SAK/ATQA/UID0)</string>
+    <string name="text_choose_key_files">Elija uno o varios archivos de claves:</string>
+    <string name="text_choose_language">Elegir el idioma de la aplicación</string>
+    <string name="text_choose_theme">Elegir el tema</string>
+    <string name="text_data_to_write">Datos a escribir:</string>
+    <string name="text_destination">Destino</string>
+    <string name="text_difference_between_dumps">Diferencia entre los dumpeos</string>
+    <string name="text_enter_file_name">Introduzca un nombre de archivo</string>
+    <string name="text_incr_decr_value_block_info">Incrementar o decrementar y luego transferir un Value Block. (Si no sabe qué son los Value Blocks, consulte \"Ayuda e info\".)</string>
+    <string name="text_invalid_ac">Las condiciones de acceso no son válidas</string>
+    <string name="text_missing_files_update">¿Faltan archivos después de actualizar desde una versión anterior a la 4.0.0? Lea la sección \"1.2 Data Storage\" de \"Ayuda e info\".</string>
+    <string name="text_more_converter">Más conversores (en línea)</string>
+    <string name="text_reset_clone_process">Reiniciando el proceso de clonación</string>
+    <string name="text_sak_atqa_calc_warning">Advertencia: No se pudo calcular SAK/ATQA, se usan los valores por defecto</string>
+    <string name="text_staging">Intermedio</string>
+    <string name="text_transfer_restore_value_block">Transfer &amp; Restore de un Value Block</string>
+    <string name="text_transfer_restore_value_block_info">Establecer el valor de un Value Block aunque solo haya permisos de decremento/transferencia/restauración</string>
+    <string name="text_value_and_address">Valor y dirección</string>
+
 </resources>

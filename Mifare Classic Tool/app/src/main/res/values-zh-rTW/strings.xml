@@ -731,4 +731,8 @@
     <string name="action_back">返回</string>
     <string name="action_more_options">更多選項</string>
 
+    <!-- Previously untranslated -->
+    <string name="action_copy_all_sectors">將所有磁區複製到剪貼簿</string>
+    <string name="info_not_dec_data">錯誤：資料必須為十進位 (0-9)</string>
+
 </resources>

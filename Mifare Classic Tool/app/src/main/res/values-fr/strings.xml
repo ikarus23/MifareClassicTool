@@ -713,4 +713,31 @@
     <string name="action_back">Retour</string>
     <string name="action_more_options">Plus d\'options</string>
 
+    <!-- Previously untranslated -->
+    <string name="action_clear_logs">Effacer l\'historique</string>
+    <string name="action_copy_all_sectors">Copier tous les secteurs dans le presse-papier</string>
+    <string name="action_import_export_file">Importer/Exporter des fichiers</string>
+    <string-array name="action_themes">
+        <item>Sombre</item>
+        <item>Clair</item>
+        <item>Suivre le système (Android 10+)</item>
+    </string-array>
+    <string name="action_write_value_block_transfer_restore">Écrire le Value Block avec Transfer &amp; Restore</string>
+    <string name="info_destination_sector_trailer_block0">Erreur: Le bloc de destination ne peut pas être un trailer de secteur ou le bloc du fabricant</string>
+    <string name="info_no_key_for_destination">Erreur: Aucune clé trouvée pour le bloc de destination</string>
+    <string name="info_no_key_for_staging">Erreur: Aucune clé trouvée pour le bloc intermédiaire</string>
+    <string name="info_no_restore_staging">Erreur: Pas de droit de restauration sur le bloc intermédiaire</string>
+    <string name="info_no_write_key_for_staging">Erreur: Aucune clé avec droit d\'écriture trouvée pour le bloc intermédiaire</string>
+    <string name="info_not_dec_data">Erreur: La donnée doit être au format décimal (0-9)</string>
+    <string name="info_staging_equal_destination">Erreur: Le bloc intermédiaire et le bloc de destination ne peuvent pas être identiques</string>
+    <string name="info_staging_sector_trailer_block0">Erreur: Le bloc intermédiaire ne peut pas être un trailer de secteur ou le bloc du fabricant</string>
+    <string name="info_value_too_small">Erreur: La valeur est trop petite</string>
+    <string name="text_choose_language">Choisir la langue de l\'appli</string>
+    <string name="text_choose_theme">Choisir le thème</string>
+    <string name="text_destination">Destination</string>
+    <string name="text_staging">Intermédiaire</string>
+    <string name="text_transfer_restore_value_block">Transfer &amp; Restore d\'un Value Block</string>
+    <string name="text_transfer_restore_value_block_info">Définir la valeur d\'un Value Block même si seuls les droits de décrémentation/transfert/restauration sont disponibles</string>
+    <string name="text_value_and_address">Valeur et adresse</string>
+
 </resources>

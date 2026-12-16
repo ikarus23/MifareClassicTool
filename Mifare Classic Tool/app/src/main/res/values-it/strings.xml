@@ -678,4 +678,7 @@
     <string name="action_back">Indietro</string>
     <string name="action_more_options">Altre opzioni</string>
 
+    <!-- Previously untranslated -->
+    <string name="info_value_too_small">Errore: Il valore è troppo piccolo</string>
+
 </resources>

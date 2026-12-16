@@ -714,4 +714,29 @@
     <string name="action_back">Voltar</string>
     <string name="action_more_options">Mais opções</string>
 
+    <!-- Previously untranslated -->
+    <string name="action_clear_logs">Limpar histórico</string>
+    <string name="action_copy_all_sectors">Copiar todos os setores para a área de transferência</string>
+    <string name="action_import_export_file">Importar/Exportar ficheiros</string>
+    <string-array name="action_themes">
+        <item>Escuro</item>
+        <item>Claro</item>
+        <item>Seguir o sistema (Android 10+)</item>
+    </string-array>
+    <string name="action_write_value_block_transfer_restore">Gravar Bloco de Valor com Transfer &amp; Restore</string>
+    <string name="info_destination_sector_trailer_block0">Erro: O bloco de destino não pode ser o trailer do setor nem o bloco do fabricante</string>
+    <string name="info_no_key_for_destination">Erro: Nenhuma chave encontrada para o bloco de destino</string>
+    <string name="info_no_key_for_staging">Erro: Nenhuma chave encontrada para o bloco intermédio</string>
+    <string name="info_no_restore_staging">Erro: Sem permissão de restauro no bloco intermédio</string>
+    <string name="info_no_write_key_for_staging">Erro: Nenhuma chave com permissão de escrita encontrada para o bloco intermédio</string>
+    <string name="info_not_dec_data">Erro: Os dados devem estar em decimal (0-9)</string>
+    <string name="info_staging_equal_destination">Erro: O bloco intermédio e o bloco de destino não podem ser iguais</string>
+    <string name="info_staging_sector_trailer_block0">Erro: O bloco intermédio não pode ser o trailer do setor nem o bloco do fabricante</string>
+    <string name="info_value_too_small">Erro: O valor é demasiado pequeno</string>
+    <string name="text_destination">Destino</string>
+    <string name="text_staging">Intermédio</string>
+    <string name="text_transfer_restore_value_block">Transfer &amp; Restore de Bloco de Valor</string>
+    <string name="text_transfer_restore_value_block_info">Definir o valor de um Bloco de Valor mesmo que só existam permissões de decremento/transferência/restauro</string>
+    <string name="text_value_and_address">Valor e endereço</string>
+
 </resources>
