@@ -26,6 +26,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.NameNotFoundException
 import android.nfc.NfcAdapter
+import android.nfc.Tag
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.res.painterResource
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
@@ -621,9 +623,26 @@ class MainMenu : AppCompatActivity() {
      */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (Common.getPendingComponentName() != null) {
-            intent.component = Common.getPendingComponentName()
-            startActivity(intent)
+        val pendingComponent = Common.getPendingComponentName()
+        if (pendingComponent != null) {
+            // Do not forward the received Intent itself (it may come from
+            // another app). Only forward the tag to the pending activity.
+            val tag = try {
+                IntentCompat.getParcelableExtra(
+                    intent, NfcAdapter.EXTRA_TAG, Tag::class.java)
+            } catch (ex: RuntimeException) {
+                null
+            }
+            if (pendingComponent.packageName == packageName && tag != null) {
+                val uriGrantFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                        Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                        Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or
+                        Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+                startActivity(Intent(NfcAdapter.ACTION_TECH_DISCOVERED)
+                    .setComponent(pendingComponent)
+                    .addFlags(intent.flags and uriGrantFlags.inv())
+                    .putExtra(NfcAdapter.EXTRA_TAG, tag))
+            }
         } else {
             val typeCheck = Common.treatAsNewTag(intent, this)
             if (typeCheck == -1 || typeCheck == -2) {
