@@ -134,7 +134,6 @@ class DumpEditor : BasicActivity() {
                     state = mUiState.value,
                     onSectorTextChanged = { index, text -> onSectorTextChanged(index, text) },
                     onAction = { action -> handleAction(action) },
-                    onUpdateColors = { onUpdateColors() },
                     onSaveDialogConfirm = { fileName -> onSaveDialogConfirm(fileName) },
                     onSaveDialogCancel = { onSaveDialogCancel() },
                     onSaveConflictAction = { action -> onSaveConflictAction(action) },
@@ -266,18 +265,6 @@ class DumpEditor : BasicActivity() {
         }
         mUiState.value = mUiState.value.copy(sectors = updated, hasChanges = true)
         mDumpChanged = true
-    }
-
-    /**
-     * Update coloring if all data are valid.
-     */
-    private fun onUpdateColors() {
-        val err = checkDumpAndUpdateLines()
-        if (err != 0) {
-            Common.isValidDumpErrorToast(err, this)
-            return
-        }
-        mLines?.let { initEditor(it) }
     }
 
     /**

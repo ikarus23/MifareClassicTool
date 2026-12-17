@@ -146,7 +146,6 @@ fun DumpEditorScreen(
     state: DumpEditorUiState,
     onSectorTextChanged: (sectorIndex: Int, text: String) -> Unit,
     onAction: (DumpEditorAction) -> Unit,
-    onUpdateColors: () -> Unit,
     onSaveDialogConfirm: (String) -> Unit,
     onSaveDialogCancel: () -> Unit,
     onSaveConflictAction: (SaveConflictAction) -> Unit,
@@ -233,11 +232,7 @@ fun DumpEditorScreen(
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
-            CaptionFooter(
-                legend = state.legend,
-                accentColor = state.accentColor,
-                onUpdateColors = onUpdateColors
-            )
+            CaptionFooter(legend = state.legend)
         }
     }
 
@@ -457,36 +452,17 @@ private class SectorVisualTransformation(
 }
 
 @Composable
-private fun CaptionFooter(
-    legend: List<DumpLegendEntry>,
-    accentColor: Color,
-    onUpdateColors: () -> Unit
-) {
+private fun CaptionFooter(legend: List<DumpLegendEntry>) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 2.dp
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 5.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(R.string.text_caption_title) + ": (",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = stringResource(R.string.text_update_colors),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accentColor,
-                    modifier = Modifier
-                        .clickable { onUpdateColors() }
-                        .testTag("btn_update_colors")
-                )
-                Text(
-                    text = ")",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Text(
+                text = stringResource(R.string.text_caption_title) + ":",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -75,7 +75,6 @@
     <string name="text_vb_as_int_decoded">Valeur numérique:</string>
     <string name="text_sector_range">Secteurs à rechercher:</string>
     <string name="text_sector_range_all">Tout</string>
-    <string name="text_update_colors">Mettre à jour les couleurs</string>
     <string name="text_data">Données</string>
     <string name="text_value">Valeurs</string>
     <string name="text_write_dump_info">Écrire un dump (ou seulement quelques secteurs de

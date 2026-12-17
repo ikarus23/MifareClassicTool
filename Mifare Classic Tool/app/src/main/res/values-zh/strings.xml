@@ -82,7 +82,6 @@
     <string name="text_vb_as_int_decoded">整数形式</string>
     <string name="text_sector_range">创建扇区映射</string>
     <string name="text_sector_range_all">全部</string>
-    <string name="text_update_colors">更新配色</string>
     <string name="text_data">数据</string>
     <string name="text_value">值</string>
     <string name="text_write_dump_info">将转储文件（或其部分扇区）写入标签。\n包含未知数据 (---) 的块将被跳过！</string>

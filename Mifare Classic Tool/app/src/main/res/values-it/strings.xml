@@ -75,7 +75,6 @@
     <string name="text_vb_as_int_decoded">Come intero:</string>
     <string name="text_sector_range">Crea mappa per i settori:</string>
     <string name="text_sector_range_all">Tutti</string>
-    <string name="text_update_colors">Aggiorna i colori</string>
     <string name="text_data">Dati</string>
     <string name="text_value">Valore</string>
     <string name="text_write_dump_info">Scrivi un dump (o solo alcuni settori di esso) su

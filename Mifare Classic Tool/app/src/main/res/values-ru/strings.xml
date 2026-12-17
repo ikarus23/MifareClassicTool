@@ -74,7 +74,6 @@
     <string name="text_vb_as_int_decoded">Как целое число:</string>
     <string name="text_sector_range">Создание карты для секторов:</string>
     <string name="text_sector_range_all">Все</string>
-    <string name="text_update_colors">Обновить цвета</string>
     <string name="text_data">Данные</string>
     <string name="text_value">Значение</string>
     <string name="text_write_dump_info">Запишите дамп (или некоторые его сектора) в тег.

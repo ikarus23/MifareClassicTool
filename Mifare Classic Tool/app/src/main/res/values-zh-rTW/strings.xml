@@ -78,7 +78,6 @@
     <string name="text_vb_as_int_decoded">整數值：</string>
     <string name="text_sector_range">請選擇要對應的磁區範圍：</string>
     <string name="text_sector_range_all">全部</string>
-    <string name="text_update_colors">更新顏色</string>
     <string name="text_data">資料</string>
     <string name="text_value">數值</string>
     <string name="text_write_dump_info">將傾印檔 (或其中部分磁區) 寫入標籤。

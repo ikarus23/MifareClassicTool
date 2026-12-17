@@ -79,7 +79,6 @@
     <string name="text_vb_as_int_decoded">As Integer:</string>
     <string name="text_sector_range">Create Map for Sectors:</string>
     <string name="text_sector_range_all">All</string>
-    <string name="text_update_colors">Update Colors</string>
     <string name="text_data">Data</string>
     <string name="text_value">Value</string>
     <string name="text_write_dump_info">Write a dump (or some sectors of it) to

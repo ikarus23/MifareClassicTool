@@ -76,7 +76,6 @@
     <string name="text_vb_as_int_decoded">Como inteiro:</string>
     <string name="text_sector_range">Criar mapa para sectores:</string>
     <string name="text_sector_range_all">Todos</string>
-    <string name="text_update_colors">Actualizar cores</string>
     <string name="text_data">Dados:</string>
     <string name="text_value">Valor</string>
     <string name="text_write_dump_info">Gravar um dump (ou alguns sectores
