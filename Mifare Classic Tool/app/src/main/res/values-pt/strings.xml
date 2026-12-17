@@ -72,13 +72,10 @@
     <string name="text_ac_decr">Decr./Trans./Rest.:</string>
     <string name="text_ac_pos">Localização:</string>
     <string name="text_ac_error">Erro: Esta configuração é desconhecida</string>
-    <string name="text_vb_location">Localização:</string>
-    <string name="text_vb_value">Valor:</string>
     <string name="text_vb_orig">Original:</string>
     <string name="text_vb_as_int_decoded">Como inteiro:</string>
     <string name="text_sector_range">Criar mapa para sectores:</string>
     <string name="text_sector_range_all">Todos</string>
-    <string name="text_update_colors">Actualizar cores</string>
     <string name="text_data">Dados:</string>
     <string name="text_value">Valor</string>
     <string name="text_write_dump_info">Gravar um dump (ou alguns sectores
@@ -134,11 +131,6 @@
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">Não se encontraram chaves
         (ou sector morto)</string>
-    <string name="text_ac_label">ACs:</string>
-    <string name="text_block_0">Bloco 0 (0-4):</string>
-    <string name="text_block_1">Bloco 1 (5-9):</string>
-    <string name="text_block_2">Bloco 2 (10-14):</string>
-    <string name="text_block_3">Bloco 3 (15) - Sector final:</string>
     <string name="text_step_1_sector_trailer">Passo 1:
        Selecciona ACs para o sector final</string>
     <string name="text_step_2_data_blocks">Passo 2:
@@ -148,8 +140,6 @@
 
      <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dump desde o editor</string>
     <string name="text_incr_decr_value_block">Incr./Decr. Bloco de Valor</string>
     <string name="text_increment">Incremento</string>
@@ -286,12 +276,10 @@
     <string name="action_replace">Substituir</string>
     <string name="action_append">Combinar</string>
     <string name="action_do_not_show_again">Não mostrar esta mensagem de novo</string>
-    <string name="action_chose_dump">Escolhe um dump&#8230;</string>
     <string name="action_dont_save">Não guardar</string>
     <string name="action_save_as_default">Guardar como pré-definido</string>
     <string name="action_save_keys">Guardar chaves</string>
     <string name="action_calc_bcc">Calcular BCC</string>
-    <string name="action_install_external_nfc">Instala \"External NFC\"</string>
     <string name="action_start_external_nfc">Ir para \"External NFC\"</string>
     <string name="action_external_nfc_is_running">\"External NFC\" está em execução</string>
     <string name="action_clone_uid">Calcular o bloco 0 e clonar UID</string>
@@ -361,8 +349,6 @@
     <string name="info_write_successful">Dados escritos com sucesso</string>
     <string name="info_none_key_valid_for_reading">Erro: Nenhuma das
         chaves é válida para leitura</string>
-    <string name="info_not_supported_now">Esta função não está suportada
-        nesta versão (Talvez em versões futuras&#8230;)</string>
     <string name="info_valid_keys_no_keys">Erro: Deve haver pelo menos
         uma chave</string>
     <string name="info_valid_keys_not_hex">Erro: Algunas chaves contêm
@@ -436,24 +422,21 @@
     <string name="dialog_nfc_not_enabled_title">NFC não habilitado</string>
     <string name="dialog_no_mfc_support_device_title">Não há suporte para
         MIFARE Classic</string>
-    <string name="dialog_no_mfc_support_device">O teu dispositivo
-        (por razões de hardware) não suporta MIFARE Classic! O único que
-        pode fazer é mostrar o UID e alguma informação geral extra.
-        As operações de I/O não são permitidas.
-        \n\n<b>Esta aplicacion carece de uso neste dispositivo.</b>
-        \n\nDispositivos conhecidos SEM compatibilidade com MIFARE Classic:\n
-        &#8226; Google Nexus 4\n
-        &#8226; Google Nexus 5\n
-        &#8226; Google Nexus 7 (2013)\n
-        &#8226; Google Nexus 10\n
-        &#8226; Samsung Galaxy S4\n
-        &#8226; Samsung Galaxy Ace 3\n
-        &#8226; Samsung Galaxy Express 2\n
-        &#8226; Samsung Galaxy Mega\n
-        &#8226; Samsung Galaxy Note 3\n
-        &#8226; Samsung Galaxy Note 4\n
-        &#8226; LG G2\n
-        &#8226; LG Optimus L7 II</string>
+    <string name="dialog_no_mfc_support_device">
+        <![CDATA[
+        O teu dispositivo (por razões de hardware) não suporta MIFARE Classic! A única
+        coisa possível é mostrar o UID e alguma outra informação geral.
+        Outras operações de leitura/escrita não são possíveis.
+        <br /><br />Podes consultar uma lista de dispositivos conhecidos sem suporte
+        para MIFARE Classic no <a href="https://github.com/ikarus23/MifareClassicTool/blob/master/INCOMPATIBLE_DEVICES.md">GitHub</a>.
+        Se o teu dispositivo não estiver nessa lista, envia um
+        <a href="mailto:fooblubb@gmail.com">email ao programador</a>.
+        <br /><br />Se o teu dispositivo suporta USB-OTG, podes conseguir ligar um
+        leitor NFC externo ao teu dispositivo Android. O MIFARE Classic Tool deverá
+        funcionar em conjunto com a app <i>External NFC</i>, que suporta vários
+        leitores NFC USB. No entanto, podem existir algumas limitações.
+        ]]>
+        </string>
     <string name="dialog_no_mfc_support_tag_title">Não é uma etiqueta MIFARE Classic</string>
     <string name="dialog_no_mfc_support_tag">Esta etiqueta não é compatível com a
         tecnologia MIFARE Classic! Esta aplicação está desenhada apenas para MIFARE Classic!
@@ -517,27 +500,26 @@
     <string name="dialog_write_sectors">Selecciona os sectores
         que queres gravar:</string>
     <string name="dialog_about_mct_title">Acerca de MCT</string>
-    <!--
-      A work around is needed for styled resources that use format strings.
-      Notice that the opening bracket is HTML-escaped, using the &lt; notation.
-      See: https://developer.android.com/guide/topics/resources/string-resource.html
-    -->
-    <string name="dialog_about_mct">&lt;b>MIFARE Classic Tool (MCT)&lt;br />&lt;br />
-        &#8226; Versão: %1$s&lt;br />
+    <string name="dialog_about_mct">
+        <![CDATA[
+        <b>MIFARE Classic Tool (MCT)<br /><br />
+        &#8226; Versão: %1$s<br />
         &#8226; Licença:
-        &lt;a href="https://www.gnu.org/licenses/gpl-3.0.txt">GPLv3&lt;/a>&lt;br />
-        &#8226; Página do projecto:
-        &lt;a href="https://github.com/ikarus23/MifareClassicTool">MCT
-        en GitHub&lt;/a>&lt;/b>&lt;br />&lt;br />
-        Informação útil:&lt;br />
-        &#8226; &lt;a href="https://github.com/ikarus23/MifareClassicTool/issues">Bug
-        Tracker&lt;/a>&lt;br />
-        &#8226; &lt;a href="https://raw2.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">
-        / Histórico de alterações da versão&lt;/a>&lt;br />
-        &#8226; &lt;a href="http://publications.icaria.de/mct/">Documentação,
-        APKs, etc.&lt;/a>&lt;br />
-        &#8226; &lt;a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Artigo
-        no fórum do Proxmark&lt;/a></string>
+        <a href="https://www.gnu.org/licenses/gpl-3.0.txt">GPLv3</a><br />
+        &#8226; Página do projeto:
+        <a href="https://github.com/ikarus23/MifareClassicTool">MCT no GitHub</a><br />
+        &#8226; Avalia esta app:
+        <a href="market://details?id=de.syss.MifareClassicTool">no Google Play</a><br />
+        &#8226; Doar:
+        <a href="market://details?id=de.syss.MifareClassicToolDonate">Google Play</a></b><br /><br />
+        Informação útil:<br />
+        &#8226; <a href="https://github.com/ikarus23/MifareClassicTool/issues">Bug Tracker</a><br />
+        &#8226; <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Registo de alterações / Histórico de versões</a><br />
+        &#8226; <a href="https://www.icaria.de/mct/">Documentação, APKs, etc.</a><br />
+        &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Tópico no fórum do Proxmark</a><br /><br />
+        MIFARE&reg; é uma marca registada da NXP Semiconductors.
+        ]]>
+    </string>
     <string name="dialog_auto_reconnect_title">Auto-reconectar</string>
     <string name="dialog_auto_reconnect">Si a coneión com a etiqueta se pierde durante
         o processo de mapeamento de chaves (problemas de antena, timeout, etc.),
@@ -656,5 +638,89 @@
     <string name="hint_custom_sector_count">e.g. 16 para 1K</string>
     <string name="hint_custom_retry_authentication_count">Número de tentativas</string>
     <string name="hint_key">HEX, 6 bytes por linha</string>
+
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC pronto</string>
+    <string name="home_status_ready_desc">Pronto para ler e gravar etiquetas MIFARE Classic.</string>
+    <string name="home_status_disabled_title">NFC desativado</string>
+    <string name="home_status_disabled_desc">Ative o NFC nas definições do sistema para ler e gravar etiquetas.</string>
+    <string name="home_status_editor_title">Modo só editor</string>
+    <string name="home_status_editor_desc">A leitura e gravação de etiquetas estão desativadas. Os dumps e ficheiros de chaves podem continuar a ser editados.</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">As etiquetas são lidas com um leitor externo através da aplicação \"External NFC\".</string>
+    <string name="home_status_no_mfc_title">Sem suporte para MIFARE Classic</string>
+    <string name="home_status_no_mfc_desc">O controlador NFC deste dispositivo não suporta MIFARE Classic.</string>
+    <string name="home_status_no_nfc_title">Sem suporte para NFC</string>
+    <string name="home_status_no_nfc_desc">Este dispositivo não tem leitor NFC.</string>
+    <string name="home_group_tag">Etiqueta</string>
+    <string name="home_read_tag_desc">Mapear chaves e ler</string>
+    <string name="home_write_tag_desc">Gravar, clonar ou formatar</string>
+    <string name="home_group_files">Dumps e ficheiros de chaves</string>
+    <string name="home_group_tools">Ferramentas e ajuda</string>
+
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">A gravação pode substituir dados existentes. Use uma etiqueta de teste e faça uma cópia de segurança antes.</string>
+    <string name="diff_expand_all">Expandir tudo</string>
+    <string name="diff_collapse_all">Recolher tudo</string>
+    <string name="diff_empty_none">Nenhum setor diferente (ou os setores idênticos estão ocultos)</string>
+    <string name="diff_empty_select">Escolha dois dumps para comparar</string>
+    <string name="diff_empty_hint">Escolha o dump 1 e o dump 2 acima. Serão comparados setor a setor e byte a byte.</string>
+    <string name="diff_only_in_dump1">Apenas no dump 1</string>
+    <string name="diff_only_in_dump2">Apenas no dump 2</string>
+    <string name="diff_identical">Idêntico</string>
+    <string name="diff_n_changes">%1$d blocos diferentes</string>
+    <string name="pref_group_rf_and_auth">Comunicação RF e autenticação</string>
+    <string name="pref_group_daily_and_keys">Geral e ficheiros de chaves</string>
+    <string name="pref_group_display_and_ui">Aparência e idioma</string>
+    <string name="pref_custom_sector_count_label">Número de setores (1-40)</string>
+    <string name="pref_retry_auth_count_label">Número de tentativas (1-1000)</string>
+    <string name="pref_uid_format_title">Formato de apresentação do UID</string>
+    <string name="pref_dynamic_colors">Cores dinâmicas</string>
+    <string name="pref_dynamic_colors_desc">Usar a paleta de cores do teu fundo do ecrã (Android 12+)</string>
+    <string name="pref_uid_format_dialog_title">Escolher o formato de apresentação do UID</string>
+    <string name="pref_theme_dialog_title">Escolher o tema</string>
+    <string name="pref_language_dialog_title">Escolher o idioma da aplicação</string>
+    <string name="home_action_uid_log_desc">Histórico de UID lidos</string>
+    <string name="dialog_clear_uid_log">Tem a certeza de que quer apagar todo o histórico de UID? Esta ação não pode ser anulada.</string>
+    <string name="dialog_delete_file">Tem a certeza de que quer eliminar \"%1$s\"? Esta ação não pode ser anulada.</string>
+    <string name="text_file_chooser_empty">Toque no botão + para criar um novo ficheiro</string>
+    <string name="text_dump_files">Dumps</string>
+    <string name="text_key_files">Ficheiros de chaves</string>
+    <string name="text_choose_file_type">Escolher o formato do ficheiro</string>
+    <string name="text_no_ac">Sem condições de acesso</string>
+    <string name="text_data_blocks">Blocos de dados</string>
+    <string name="text_sector_trailer">Trailer do setor</string>
+    <string name="text_new_key_file">Novo ficheiro de chaves</string>
+    <string name="text_unsaved">Não guardado</string>
+    <string name="text_key_file_stats">%1$d linhas · %2$d chaves</string>
+    <string name="text_uid_log_count">Entradas: %1$d (as mais recentes primeiro)</string>
+    <string name="action_copy_all">Copiar tudo</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_more_options">Mais opções</string>
+
+    <!-- Previously untranslated -->
+    <string name="action_clear_logs">Limpar histórico</string>
+    <string name="action_copy_all_sectors">Copiar todos os setores para a área de transferência</string>
+    <string name="action_import_export_file">Importar/Exportar ficheiros</string>
+    <string-array name="action_themes">
+        <item>Escuro</item>
+        <item>Claro</item>
+        <item>Seguir o sistema (Android 10+)</item>
+    </string-array>
+    <string name="action_write_value_block_transfer_restore">Gravar Bloco de Valor com Transfer &amp; Restore</string>
+    <string name="info_destination_sector_trailer_block0">Erro: O bloco de destino não pode ser o trailer do setor nem o bloco do fabricante</string>
+    <string name="info_no_key_for_destination">Erro: Nenhuma chave encontrada para o bloco de destino</string>
+    <string name="info_no_key_for_staging">Erro: Nenhuma chave encontrada para o bloco intermédio</string>
+    <string name="info_no_restore_staging">Erro: Sem permissão de restauro no bloco intermédio</string>
+    <string name="info_no_write_key_for_staging">Erro: Nenhuma chave com permissão de escrita encontrada para o bloco intermédio</string>
+    <string name="info_not_dec_data">Erro: Os dados devem estar em decimal (0-9)</string>
+    <string name="info_staging_equal_destination">Erro: O bloco intermédio e o bloco de destino não podem ser iguais</string>
+    <string name="info_staging_sector_trailer_block0">Erro: O bloco intermédio não pode ser o trailer do setor nem o bloco do fabricante</string>
+    <string name="info_value_too_small">Erro: O valor é demasiado pequeno</string>
+    <string name="text_destination">Destino</string>
+    <string name="text_staging">Intermédio</string>
+    <string name="text_transfer_restore_value_block">Transfer &amp; Restore de Bloco de Valor</string>
+    <string name="text_transfer_restore_value_block_info">Definir o valor de um Bloco de Valor mesmo que só existam permissões de decremento/transferência/restauro</string>
+    <string name="text_value_and_address">Valor e endereço</string>
 
 </resources>
