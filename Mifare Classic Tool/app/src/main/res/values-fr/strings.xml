@@ -689,6 +689,14 @@
     <string name="home_action_uid_log_desc">Historique des UID scannés</string>
     <string name="dialog_clear_uid_log">Voulez-vous vraiment effacer tout l\'historique des UID ? Cette action est irréversible.</string>
     <string name="dialog_delete_file">Voulez-vous vraiment supprimer \"%1$s\" ? Cette action est irréversible.</string>
+    <string name="action_rename_file">Renommer le Fichier</string>
+    <string name="action_restore_std_keys">Restaurer les fichiers de clés standards</string>
+    <string name="action_rename_and_restore">Renommer et restaurer</string>
+    <string name="info_rename_error">Erreur: Le fichier n\'a pas pu être renommé</string>
+    <string name="info_std_keys_restored">Restauré: %1$s</string>
+    <string name="dialog_rename_file">Entrer un nouveau nom pour \"%1$s\":</string>
+    <string name="dialog_restore_std_keys">\"%1$s\" a été modifié et ne correspond plus au fichier de clés standard. Choisissez un nouveau nom pour votre version afin de pouvoir restaurer le fichier standard. Vos clés seront conservées.</string>
+    <string name="dialog_delete_std_key_file">Voulez-vous vraiment supprimer \"%1$s\" ? Vous pourrez restaurer ce fichier de clés standard plus tard.</string>
     <string name="text_file_chooser_empty">Appuyez sur le bouton + pour créer un nouveau fichier</string>
     <string name="text_dump_files">Fichiers dump</string>
     <string name="text_key_files">Fichiers de clés</string>

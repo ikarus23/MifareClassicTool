@@ -656,6 +656,14 @@
     <string name="home_action_uid_log_desc">Cronologia degli UID scansionati</string>
     <string name="dialog_clear_uid_log">Vuoi davvero cancellare tutta la cronologia degli UID? L\'operazione non può essere annullata.</string>
     <string name="dialog_delete_file">Vuoi davvero eliminare \"%1$s\"? L\'operazione non può essere annullata.</string>
+    <string name="action_rename_file">Rinomina il File</string>
+    <string name="action_restore_std_keys">Ripristina i file delle chiavi standard</string>
+    <string name="action_rename_and_restore">Rinomina e ripristina</string>
+    <string name="info_rename_error">Errore: Impossibile rinominare il file</string>
+    <string name="info_std_keys_restored">Ripristinato: %1$s</string>
+    <string name="dialog_rename_file">Inserisci un nuovo nome per \"%1$s\":</string>
+    <string name="dialog_restore_std_keys">\"%1$s\" è stato modificato e non corrisponde più al file delle chiavi standard. Scegli un nuovo nome per la tua versione per poter ripristinare il file standard. Le tue chiavi verranno conservate.</string>
+    <string name="dialog_delete_std_key_file">Vuoi davvero eliminare \"%1$s\"? Potrai ripristinare questo file delle chiavi standard in seguito.</string>
     <string name="text_file_chooser_empty">Premi il pulsante + per creare un nuovo file</string>
     <string name="text_dump_files">File dump</string>
     <string name="text_key_files">File con le chiavi</string>

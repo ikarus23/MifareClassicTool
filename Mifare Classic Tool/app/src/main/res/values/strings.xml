@@ -741,6 +741,14 @@
     <string name="home_action_uid_log_desc">Historical scanned UID records</string>
     <string name="dialog_clear_uid_log">Are you sure you want to clear all UID logs? This cannot be undone.</string>
     <string name="dialog_delete_file">Are you sure you want to delete \"%1$s\"? This cannot be undone.</string>
+    <string name="action_rename_file">Rename File</string>
+    <string name="action_restore_std_keys">Restore Standard Key Files</string>
+    <string name="action_rename_and_restore">Rename and Restore</string>
+    <string name="info_rename_error">Error: File could not be renamed</string>
+    <string name="info_std_keys_restored">Restored: %1$s</string>
+    <string name="dialog_rename_file">Enter a new name for \"%1$s\":</string>
+    <string name="dialog_restore_std_keys">\"%1$s\" was changed and differs from the standard key file. Choose a new name for your version, so that the standard key file can be restored. Your keys will be kept.</string>
+    <string name="dialog_delete_std_key_file">Are you sure you want to delete \"%1$s\"? You can restore this standard key file later.</string>
     <string name="text_file_chooser_empty">Click the + button to create a new file</string>
     <string name="text_dump_files">Dump Files</string>
     <string name="text_key_files">Key Files</string>

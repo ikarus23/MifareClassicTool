@@ -52,6 +52,7 @@ import androidx.core.os.BundleCompat
 import androidx.core.text.HtmlCompat
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
+import de.syss.MifareClassicTool.StdKeyFiles
 import de.syss.MifareClassicTool.ui.main.MainMenuScreen
 import de.syss.MifareClassicTool.ui.main.MainMenuTool
 import de.syss.MifareClassicTool.ui.main.MctDialogButton
@@ -60,8 +61,6 @@ import de.syss.MifareClassicTool.ui.main.MctDonateDialog
 import de.syss.MifareClassicTool.ui.main.MctMessageDialog
 import de.syss.MifareClassicTool.ui.main.NfcHardwareState
 import de.syss.MifareClassicTool.ui.theme.MctTheme
-import java.io.FileOutputStream
-import java.io.IOException
 
 /**
  * Main App entry point showing the main menu.
@@ -131,7 +130,7 @@ class MainMenu : AppCompatActivity() {
      * The directory structure and the std. keys files will be created as well.
      * Also, at the first run of this App, a warning
      * notice and a donate message will be displayed.
-     * @see .copyStdKeysFiles
+     * @see StdKeyFiles.install
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme()
@@ -172,7 +171,7 @@ class MainMenu : AppCompatActivity() {
         }
 
         initFolders()
-        copyStdKeysFiles()
+        StdKeyFiles.install(this)
     }
 
     /**
@@ -718,26 +717,5 @@ class MainMenu : AppCompatActivity() {
         intent.putExtra(FileChooser.EXTRA_CHOSEN_FILE,
             data.getStringExtra(FileChooser.EXTRA_CHOSEN_FILE))
         startActivity(intent)
-    }
-
-    /**
-     * Copy the standard key files ([Common.STD_KEYS],
-     * [Common.STD_KEYS_EXTENDED] and [Common.STD_HOTEL_KEYS])
-     * form assets to [Common.KEYS_DIR].
-     */
-    private fun copyStdKeysFiles() {
-        try {
-            for (file in assets.list(Common.KEYS_DIR) ?: return) {
-                val filePath = Common.KEYS_DIR + "/" + file
-                assets.open(filePath).use { input ->
-                    FileOutputStream(Common.getFile(filePath)).use { output ->
-                        input.copyTo(output)
-                        output.flush()
-                    }
-                }
-            }
-        } catch (e: IOException) {
-            Log.e(LOG_TAG, "Error while copying files from assets.")
-        }
     }
 }

@@ -720,6 +720,14 @@
     <string name="home_action_uid_log_desc">Historial de UID escaneados</string>
     <string name="dialog_clear_uid_log">¿Seguro que quiere borrar todo el historial de UID? Esta acción no se puede deshacer.</string>
     <string name="dialog_delete_file">¿Seguro que quiere eliminar \"%1$s\"? Esta acción no se puede deshacer.</string>
+    <string name="action_rename_file">Renombrar archivo</string>
+    <string name="action_restore_std_keys">Restaurar los archivos de claves estándar</string>
+    <string name="action_rename_and_restore">Renombrar y restaurar</string>
+    <string name="info_rename_error">Error: No se ha podido renombrar el archivo</string>
+    <string name="info_std_keys_restored">Restaurado: %1$s</string>
+    <string name="dialog_rename_file">Introduce un nuevo nombre para \"%1$s\":</string>
+    <string name="dialog_restore_std_keys">\"%1$s\" se ha modificado y ya no coincide con el archivo de claves estándar. Elige un nuevo nombre para tu versión para poder restaurar el archivo estándar. Tus claves se conservarán.</string>
+    <string name="dialog_delete_std_key_file">¿Seguro que quieres eliminar \"%1$s\"? Podrás restaurar este archivo de claves estándar más tarde.</string>
     <string name="text_file_chooser_empty">Pulse el botón + para crear un archivo nuevo</string>
     <string name="text_dump_files">Dumpeos</string>
     <string name="text_key_files">Archivos de claves</string>

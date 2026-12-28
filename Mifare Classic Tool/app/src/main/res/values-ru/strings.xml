@@ -635,6 +635,14 @@
     <string name="home_action_uid_log_desc">История отсканированных UID</string>
     <string name="dialog_clear_uid_log">Очистить всю историю UID? Это действие нельзя отменить.</string>
     <string name="dialog_delete_file">Удалить «%1$s»? Это действие нельзя отменить.</string>
+    <string name="action_rename_file">Переименовать файл</string>
+    <string name="action_restore_std_keys">Восстановить стандартные файлы ключей</string>
+    <string name="action_rename_and_restore">Переименовать и восстановить</string>
+    <string name="info_rename_error">Ошибка: не удалось переименовать файл</string>
+    <string name="info_std_keys_restored">Восстановлено: %1$s</string>
+    <string name="dialog_rename_file">Введите новое имя для «%1$s»:</string>
+    <string name="dialog_restore_std_keys">Файл «%1$s» был изменён и отличается от стандартного файла ключей. Выберите новое имя для вашей версии, чтобы можно было восстановить стандартный файл. Ваши ключи сохранятся.</string>
+    <string name="dialog_delete_std_key_file">Удалить «%1$s»? Этот стандартный файл ключей можно будет восстановить позже.</string>
     <string name="text_file_chooser_empty">Нажмите +, чтобы создать новый файл</string>
     <string name="text_dump_files">Файлы дампов</string>
     <string name="text_key_files">Файлы ключей</string>

@@ -533,6 +533,14 @@
     <string name="home_action_uid_log_desc">已扫描的 UID 历史记录</string>
     <string name="dialog_clear_uid_log">确定要清除所有 UID 记录吗？此操作无法撤销。</string>
     <string name="dialog_delete_file">确定要删除“%1$s”吗？此操作无法撤销。</string>
+    <string name="action_rename_file">重命名文件</string>
+    <string name="action_restore_std_keys">恢复标准密钥文件</string>
+    <string name="action_rename_and_restore">重命名并恢复</string>
+    <string name="info_rename_error">错误：无法重命名文件</string>
+    <string name="info_std_keys_restored">已恢复：%1$s</string>
+    <string name="dialog_rename_file">请输入“%1$s”的新名称：</string>
+    <string name="dialog_restore_std_keys">“%1$s”已被修改，与标准密钥文件不一致。请为您的版本选择一个新名称，以便恢复标准密钥文件。您的密钥将会保留。</string>
+    <string name="dialog_delete_std_key_file">确定要删除“%1$s”吗？之后可以恢复此标准密钥文件。</string>
     <string name="text_file_chooser_empty">点击 + 按钮新建文件</string>
     <string name="text_dump_files">转储文件</string>
     <string name="text_key_files">密钥文件</string>

@@ -701,6 +701,14 @@
     <string name="home_action_uid_log_desc">已掃描的 UID 記錄</string>
     <string name="dialog_clear_uid_log">確定要清除所有 UID 記錄嗎？此操作無法復原。</string>
     <string name="dialog_delete_file">確定要刪除「%1$s」嗎？此操作無法復原。</string>
+    <string name="action_rename_file">重新命名檔案</string>
+    <string name="action_restore_std_keys">還原標準金鑰檔案</string>
+    <string name="action_rename_and_restore">重新命名並還原</string>
+    <string name="info_rename_error">錯誤：無法重新命名檔案</string>
+    <string name="info_std_keys_restored">已還原：%1$s</string>
+    <string name="dialog_rename_file">請輸入「%1$s」的新名稱：</string>
+    <string name="dialog_restore_std_keys">「%1$s」已被修改，與標準金鑰檔案不一致。請為您的版本選擇一個新名稱，以便還原標準金鑰檔案。您的金鑰將會保留。</string>
+    <string name="dialog_delete_std_key_file">確定要刪除「%1$s」嗎？之後可以還原此標準金鑰檔案。</string>
     <string name="text_file_chooser_empty">點選 + 按鈕建立新檔案</string>
     <string name="text_dump_files">傾印檔</string>
     <string name="text_key_files">金鑰檔案</string>

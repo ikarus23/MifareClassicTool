@@ -26,9 +26,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.mutableStateOf
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
+import de.syss.MifareClassicTool.StdKeyFiles
 import de.syss.MifareClassicTool.ui.filechooser.FileChooserItem
 import de.syss.MifareClassicTool.ui.filechooser.FileChooserScreen
 import de.syss.MifareClassicTool.ui.filechooser.FileChooserUiState
+import de.syss.MifareClassicTool.ui.filechooser.ModifiedStdKeyFile
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 import java.io.File
 import java.text.SimpleDateFormat
@@ -38,8 +40,8 @@ import java.util.Locale
 
 /**
  * A simple generic file chooser that lets the user choose a file from
- * a given directory. Optionally, it is also possible to delete files or to
- * create new ones. This Activity should be called via startActivityForResult()
+ * a given directory. Optionally, it is also possible to delete files, to
+ * rename them or to create new ones. This Activity should be called via startActivityForResult()
  * with an Intent containing the [EXTRA_DIR].
  * The result codes are:
  * <ul>
@@ -70,6 +72,8 @@ class FileChooser : BasicActivity() {
 
     private var mDir: File? = null
     private var mIsAllowNewFile: Boolean = false
+    private var mIsKeysDir: Boolean = false
+    private val mModifiedStdKeyFiles = ArrayDeque<String>()
     private val mUiState = mutableStateOf(
         FileChooserUiState(
             title = "",
@@ -95,6 +99,7 @@ class FileChooser : BasicActivity() {
                     return
                 }
                 mDir = path
+                mIsKeysDir = path == Common.getFile(Common.KEYS_DIR)
             } else {
                 Log.e(LOG_TAG, "Directory for FileChooser does not exist.")
                 setResult(1)
@@ -127,7 +132,11 @@ class FileChooser : BasicActivity() {
                     onCancel = { finish() },
                     onCreateNewFile = { newName -> createNewFile(newName) },
                     onDeleteSelectedFile = { deleteSelectedFile() },
+                    onRenameSelectedFile = { newName -> renameSelectedFile(newName) },
                     onImportExportClick = { onImportExportFiles() },
+                    onRestoreStdKeysClick = { restoreStdKeyFiles() },
+                    onRenameAndRestore = { newName -> renameAndRestoreStdKeyFile(newName) },
+                    onSkipRestore = { showNextModifiedStdKeyFile() },
                     prefillExtension = prefill
                 )
             }
@@ -219,7 +228,12 @@ class FileChooser : BasicActivity() {
             buttonText = buttonText,
             allowNewFile = mIsAllowNewFile,
             files = itemList,
-            selectedFileName = newSelected
+            selectedFileName = newSelected,
+            stdKeyFileNames = if (mIsKeysDir) StdKeyFiles.getNames(this) else emptyList(),
+            isRestoreNeeded = mIsKeysDir && StdKeyFiles.getNames(this).any {
+                StdKeyFiles.getState(this, it) != StdKeyFiles.State.Ok
+            },
+            modifiedStdKeyFile = mUiState.value.modifiedStdKeyFile
         )
     }
 
@@ -250,7 +264,7 @@ class FileChooser : BasicActivity() {
      */
     private fun createNewFile(fileName: String) {
         val currentDir = mDir ?: return
-        if (fileName.isEmpty() || fileName.contains("/")) {
+        if (!isValidFileName(fileName)) {
             Toast.makeText(this, R.string.info_invalid_file_name, Toast.LENGTH_LONG).show()
             return
         }
@@ -278,6 +292,124 @@ class FileChooser : BasicActivity() {
         val file = File(currentDir.path, selectedName)
         file.delete()
         refreshFiles()
+    }
+
+    /**
+     * Rename the selected file and update the file list.
+     * The content and the date of the file do not change.
+     * @param newName The new name of the file.
+     * @return True if the file was renamed. False otherwise.
+     * @see renameFile
+     */
+    private fun renameSelectedFile(newName: String): Boolean {
+        val selectedName = mUiState.value.selectedFileName ?: return false
+        if (newName != selectedName && !renameFile(selectedName, newName)) {
+            return false
+        }
+        mUiState.value = mUiState.value.copy(selectedFileName = newName)
+        refreshFiles()
+        return true
+    }
+
+    /**
+     * Rename a file of the current directory. Existing files are never
+     * replaced and the names of the standard key files can not be used.
+     * An error message will be shown if the file can not be renamed.
+     * @param oldName The current name of the file.
+     * @param newName The new name of the file.
+     * @return True if the file was renamed. False otherwise.
+     */
+    private fun renameFile(oldName: String, newName: String): Boolean {
+        val currentDir = mDir ?: return false
+        val newFile = File(currentDir.path, newName)
+        val error = when {
+            !isValidFileName(newName) -> R.string.info_invalid_file_name
+            mIsKeysDir && newName in StdKeyFiles.getNames(this) -> R.string.info_std_key_overwrite
+            newFile.exists() -> R.string.info_file_already_exists
+            !File(currentDir.path, oldName).renameTo(newFile) -> R.string.info_rename_error
+            else -> return true
+        }
+        Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+        return false
+    }
+
+    /**
+     * Check if a file name can be used for a file in the current directory.
+     * @param fileName The file name to check.
+     * @return True if the file name is valid. False otherwise.
+     */
+    private fun isValidFileName(fileName: String): Boolean {
+        return fileName.isNotEmpty() && !fileName.contains("/") &&
+                fileName != "." && fileName != ".."
+    }
+
+    /**
+     * Restore all missing standard key files. Files that still exist are
+     * not touched. If the user has changed a standard key file, ask for a
+     * new name for it before restoring the original one.
+     * @see StdKeyFiles
+     * @see showNextModifiedStdKeyFile
+     */
+    private fun restoreStdKeyFiles() {
+        val states = StdKeyFiles.getNames(this).associateWith { StdKeyFiles.getState(this, it) }
+        restoreMissing(states.filterValues { it == StdKeyFiles.State.Missing }.keys)
+        mModifiedStdKeyFiles.clear()
+        mModifiedStdKeyFiles.addAll(states.filterValues { it == StdKeyFiles.State.Modified }.keys)
+        showNextModifiedStdKeyFile()
+    }
+
+    /**
+     * Restore standard key files, show the result and update the file list.
+     * @param names The names of the missing standard key files.
+     */
+    private fun restoreMissing(names: Collection<String>) {
+        val restored = names.filter { StdKeyFiles.restore(this, it) }
+        if (restored.size < names.size) {
+            Toast.makeText(this, R.string.info_save_error, Toast.LENGTH_LONG).show()
+        } else if (restored.isNotEmpty()) {
+            Toast.makeText(this, getString(R.string.info_std_keys_restored,
+                restored.joinToString(", ")), Toast.LENGTH_LONG).show()
+        }
+        refreshFiles()
+    }
+
+    /**
+     * Show the rename dialog for the next standard key file the user has
+     * changed or close the dialog if there is none left.
+     */
+    private fun showNextModifiedStdKeyFile() {
+        val next = mModifiedStdKeyFiles.removeFirstOrNull()
+        mUiState.value = mUiState.value.copy(
+            modifiedStdKeyFile = next?.let { ModifiedStdKeyFile(it, getFreeFileName(it)) }
+        )
+    }
+
+    /**
+     * Rename the standard key file the user has changed and restore the
+     * original one.
+     * @param newName The new name for the changed file.
+     * @see showNextModifiedStdKeyFile
+     */
+    private fun renameAndRestoreStdKeyFile(newName: String) {
+        val stdName = mUiState.value.modifiedStdKeyFile?.name ?: return
+        if (renameFile(stdName, newName)) {
+            restoreMissing(listOf(stdName))
+            showNextModifiedStdKeyFile()
+        }
+    }
+
+    /**
+     * Suggest a name for a changed standard key file that is not in use
+     * (e.g. "std-custom.keys" for "std.keys").
+     * @param fileName The current file name.
+     * @return The suggested file name.
+     */
+    private fun getFreeFileName(fileName: String): String {
+        val name = fileName.substringBeforeLast('.')
+        val extension = fileName.substringAfterLast('.')
+        return generateSequence(1) { it + 1 }
+            .map { if (it == 1) "$name-custom.$extension" else "$name-custom-$it.$extension" }
+            .first { !File(mDir, it).exists() }
     }
 
     /**

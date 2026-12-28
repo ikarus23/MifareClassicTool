@@ -687,6 +687,14 @@
     <string name="home_action_uid_log_desc">Histórico de UID lidos</string>
     <string name="dialog_clear_uid_log">Tem a certeza de que quer apagar todo o histórico de UID? Esta ação não pode ser anulada.</string>
     <string name="dialog_delete_file">Tem a certeza de que quer eliminar \"%1$s\"? Esta ação não pode ser anulada.</string>
+    <string name="action_rename_file">Renomear ficheiro</string>
+    <string name="action_restore_std_keys">Restaurar os ficheiros de chaves padrão</string>
+    <string name="action_rename_and_restore">Renomear e restaurar</string>
+    <string name="info_rename_error">Erro: Não foi possível renomear o ficheiro</string>
+    <string name="info_std_keys_restored">Restaurado: %1$s</string>
+    <string name="dialog_rename_file">Introduza um novo nome para \"%1$s\":</string>
+    <string name="dialog_restore_std_keys">\"%1$s\" foi modificado e já não corresponde ao ficheiro de chaves padrão. Escolha um novo nome para a sua versão para poder restaurar o ficheiro padrão. As suas chaves serão mantidas.</string>
+    <string name="dialog_delete_std_key_file">Tem a certeza de que quer eliminar \"%1$s\"? Poderá restaurar este ficheiro de chaves padrão mais tarde.</string>
     <string name="text_file_chooser_empty">Toque no botão + para criar um novo ficheiro</string>
     <string name="text_dump_files">Dumps</string>
     <string name="text_key_files">Ficheiros de chaves</string>
