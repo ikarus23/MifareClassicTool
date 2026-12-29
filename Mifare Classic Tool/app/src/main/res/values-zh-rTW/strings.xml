@@ -133,6 +133,9 @@
     <string name="text_block_size">區塊大小</string>
     <string name="text_sector_count">磁區數量</string>
     <string name="text_block_count">區塊數量</string>
+    <string name="text_signature">EV1 簽名</string>
+    <string name="text_signature_valid">NXP 原廠驗證通過</string>
+    <string name="text_signature_invalid">NXP 原廠驗證失敗</string>
     <string name="text_vb">數值區塊</string>
     <string name="text_vb_as_int">數值區塊 (整數)</string>
     <string name="text_addr">位址</string>

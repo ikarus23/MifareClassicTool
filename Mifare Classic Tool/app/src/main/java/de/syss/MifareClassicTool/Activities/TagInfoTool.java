@@ -38,7 +38,10 @@ import android.widget.Toast;
 import androidx.core.text.HtmlCompat;
 import androidx.core.widget.TextViewCompat;
 
+import java.io.IOException;
+
 import de.syss.MifareClassicTool.Common;
+import de.syss.MifareClassicTool.MCOriginality;
 import de.syss.MifareClassicTool.R;
 
 /**
@@ -52,6 +55,12 @@ public class TagInfoTool extends BasicActivity {
     private LinearLayout mLayout;
     private TextView mErrorMessage;
     private int mMFCSupport;
+
+    // The signature of the last successfully read tag. The tag is usually
+    // out of range when this screen is opened again, so it can't be re-read.
+    // Every new scan creates a new Tag object and therefore a new read.
+    private static Tag sSignatureTag;
+    private static String sSignatureText;
 
     /**
      * Calls {@link #updateTagInfo(Tag)} (and initialize some member
@@ -124,6 +133,9 @@ public class TagInfoTool extends BasicActivity {
      */
     @SuppressLint("SetTextI18n")
     private void updateTagInfo(Tag tag) {
+
+        // A pending signature read of a previous tag may have hidden it.
+        mLayout.setVisibility(View.VISIBLE);
 
         if (tag != null) {
             NfcA nfca = NfcA.get(tag);
@@ -258,6 +270,7 @@ public class TagInfoTool extends BasicActivity {
                                 R.string.text_block_count) + ":", hc),
                         "\n", blockCount));
                 layout.setVisibility(View.GONE);
+                showSignature(tag);
             } else if (mMFCSupport == -1) {
                 // No MIFARE Classic Support (due to the device hardware).
                 // Set error message.
@@ -280,6 +293,90 @@ public class TagInfoTool extends BasicActivity {
             mLayout.addView(text);
             Toast.makeText(this, R.string.info_no_tag_found,
                     Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Read the MIFARE Classic EV1 signature in the background and add it
+     * (and the result of its verification) to the layout. The layout is
+     * hidden until the result is known.
+     * @param tag A MIFARE Classic tag.
+     */
+    private void showSignature(Tag tag) {
+        int pad = Common.dpToPx(5);
+        TextView view = new TextView(this);
+        view.setPadding(pad, 0, pad, pad);
+        TextViewCompat.setTextAppearance(view,
+                android.R.style.TextAppearance_Medium);
+        view.setTextIsSelectable(true);
+        // Stays hidden if there is no signature to show.
+        view.setVisibility(View.GONE);
+        mLayout.addView(view);
+        CharSequence label = Common.colorString(
+                getString(R.string.text_signature) + ":",
+                Common.getThemeAccentColor(this));
+
+        if (tag == sSignatureTag) {
+            view.setText(TextUtils.concat(label, "\n", sSignatureText));
+            view.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        mLayout.setVisibility(View.INVISIBLE);
+        new Thread(() -> {
+            byte[] signature = readSignature(tag);
+            String text = signature == null
+                    ? null : describeSignature(tag, signature);
+            runOnUiThread(() -> {
+                // If a new tag was scanned, this view is no longer shown.
+                if (view.getParent() == null) {
+                    return;
+                }
+                if (text != null) {
+                    sSignatureTag = tag;
+                    sSignatureText = text;
+                    view.setText(TextUtils.concat(label, "\n", text));
+                    view.setVisibility(View.VISIBLE);
+                }
+                mLayout.setVisibility(View.VISIBLE);
+            });
+        }).start();
+    }
+
+    /**
+     * Format the signature and the result of its verification.
+     * @param tag The tag the signature was read from.
+     * @param signature The 32 byte signature.
+     * @return The text to display.
+     */
+    private String describeSignature(Tag tag, byte[] signature) {
+        String hex = Common.bytes2Hex(signature);
+        boolean valid = MCOriginality.verify(tag.getId(), signature) != null;
+        return hex.substring(0, 32) + "\n" + hex.substring(32) + "\n"
+                + getString(valid ? R.string.text_signature_valid
+                        : R.string.text_signature_invalid);
+    }
+
+    /**
+     * Read the signature (blocks 69 and 70) using the publicly known key B
+     * of sector 17.
+     * @param tag A MIFARE Classic tag.
+     * @return The 32 byte signature or null if it could not be read.
+     */
+    private static byte[] readSignature(Tag tag) {
+        try (MifareClassic mfc = MifareClassic.get(tag)) {
+            mfc.connect();
+            if (!mfc.authenticateSectorWithKeyB(
+                    17, Common.hex2Bytes("4B791BEA7BCC"))) {
+                return null;
+            }
+            byte[] signature = new byte[32];
+            System.arraycopy(mfc.readBlock(69), 0, signature, 0, 16);
+            System.arraycopy(mfc.readBlock(70), 0, signature, 16, 16);
+            return signature;
+        } catch (IOException | RuntimeException ex) {
+            // Tag lost, no such sector or stale tag object.
+            return null;
         }
     }
 
