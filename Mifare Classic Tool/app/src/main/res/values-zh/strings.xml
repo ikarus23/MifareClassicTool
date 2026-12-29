@@ -227,6 +227,8 @@
     <string name="action_write_value_block">写值块</string>
     <string name="action_write_mfid">高级：开启块 0 写入</string>
     <string name="action_show_options">显示选项</string>
+    <string name="action_batch_write">批量写入：将此转储写入多个标签（使用相同的密钥），直到停止</string>
+    <string name="action_stop_batch_write">停止</string>
     <string name="action_static_ac">应用这些访问条件到所有扇区</string>
     <string name="action_retry_authentication">验证失败时的重试次数</string>
     <string name="action_auto_reconnect">高级：在密钥映射时失去连接则自动重连</string>
@@ -379,6 +381,7 @@
     <string name="info_no_key_for_destination">错误：未找到目标块的密钥</string>
     <string name="info_no_write_key_for_staging">错误：未找到具有写入权限的暂存块密钥</string>
     <string name="info_no_restore_staging">错误：暂存块没有恢复权限</string>
+    <string name="info_batch_write_stopped">批量写入已停止</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">未启用 NFC，请到设置中启用。</string>
@@ -414,6 +417,8 @@
     <string name="dialog_tools_menu_title">可用的工具</string>
     <string name="dialog_wait_write_tag_title">写入中…</string>
     <string name="dialog_wait_write_tag">写标签…\n（不要移除标签）</string>
+    <string name="dialog_batch_write_title">批量写入</string>
+    <string name="dialog_batch_write">成功写入的标签数：%1$d\n\n移开当前标签并放上下一个标签，即可继续写入同一转储；或按“停止”结束批量写入。</string>
     <string name="dialog_share_title">发送转储文件到…</string>
     <string name="dialog_block0_writing_title">写厂商块（块 0）</string>
     <string name="dialog_block0_writing">MIFARE Classic 标签的扇区 0 首块是不可写入的。\n\n请确保您使用的是支持写入厂商块（块 0）的 2 代魔术卡。\n\n在某些标签的块 0 中，UID 后面的值表示 BCC、SAK 和 ATQA。请确保值是正确的。向块 0 写入错误数据可能会破坏标签。\n\n<b>查看“帮助信息” - “写标签”节获取更多信息。</b></string>

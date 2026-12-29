@@ -234,6 +234,8 @@
     <string name="action_write_value_block">Écrire Value Block</string>
     <string name="action_write_mfid">Avancé: Activer l\'écriture sur le bloc 0</string>
     <string name="action_show_options">Afficher les options</string>
+    <string name="action_batch_write">Écriture en série: Écrire ce dump sur plusieurs tags (avec les mêmes clés) jusqu\'à l\'arrêt</string>
+    <string name="action_stop_batch_write">Arrêter</string>
     <string name="action_static_ac">Appliquer ces Conditions d\'Accès à tous
         les secteurs:</string>
     <string name="action_retry_authentication">Réessayer l\'authentification si elle échoue</string>
@@ -465,6 +467,8 @@
     <string name="dialog_tools_menu_title">Outils disponibles</string>
     <string name="dialog_wait_write_tag_title">Écriture&#8230;</string>
     <string name="dialog_wait_write_tag">Écriture du tag&#8230;\n(Ne pas le retirer)</string>
+    <string name="dialog_batch_write_title">Écriture en série</string>
+    <string name="dialog_batch_write">Tags écrits avec succès: %1$d\n\nRetirez le tag actuel et posez le suivant pour continuer à écrire le même dump, ou appuyez sur Arrêter pour terminer.</string>
     <string name="dialog_share_title">Envoyer le fichier vers…</string>
     <string name="dialog_block0_writing_title">Écrire le bloc fabricant (bloc 0)</string>
     <string name="dialog_block0_writing">L\'écriture dans le premier bloc du secteur 0
@@ -735,6 +739,7 @@
     <string name="info_no_key_for_destination">Erreur: Aucune clé trouvée pour le bloc de destination</string>
     <string name="info_no_key_for_staging">Erreur: Aucune clé trouvée pour le bloc intermédiaire</string>
     <string name="info_no_restore_staging">Erreur: Pas de droit de restauration sur le bloc intermédiaire</string>
+    <string name="info_batch_write_stopped">Écriture en série arrêtée</string>
     <string name="info_no_write_key_for_staging">Erreur: Aucune clé avec droit d\'écriture trouvée pour le bloc intermédiaire</string>
     <string name="info_not_dec_data">Erreur: La donnée doit être au format décimal (0–9)</string>
     <string name="info_staging_equal_destination">Erreur: Le bloc intermédiaire et le bloc de destination ne peuvent pas être identiques</string>

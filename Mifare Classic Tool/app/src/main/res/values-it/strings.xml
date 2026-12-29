@@ -242,6 +242,8 @@
     <string name="action_write_value_block">Scrivi il Value Block</string>
     <string name="action_write_mfid">Avanzato: abilita la scrittura sul blocco 0</string>
     <string name="action_show_options">Mostra le opzioni</string>
+    <string name="action_batch_write">Scrittura in serie: scrivi questo dump su più tag (con le stesse chiavi) fino all\'interruzione</string>
+    <string name="action_stop_batch_write">Interrompi</string>
     <string name="action_static_ac">Applica queste condizioni di accesso a tutti
         i settori:</string>
     <string name="action_retry_authentication">Riprova l\'autenticazione se fallisce</string>
@@ -408,6 +410,7 @@
     <string name="info_no_write_key_for_staging">Errore: Non è stata trovata alcuna chiave con permessi
         di scrittura per il blocco sorgente</string>
     <string name="info_no_restore_staging">Errore: Nessun permesso di ripristino nel blocco sorgente</string>
+    <string name="info_batch_write_stopped">Scrittura in serie interrotta</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">Il lettore NFC non è abilitato.
@@ -462,6 +465,8 @@
     <string name="dialog_tools_menu_title">Strumenti disponibili</string>
     <string name="dialog_wait_write_tag_title">Scrivendo&#8230;</string>
     <string name="dialog_wait_write_tag">Scrivendo sul tag&#8230;\n(Non rimuoverlo)</string>
+    <string name="dialog_batch_write_title">Scrittura in serie</string>
+    <string name="dialog_batch_write">Tag scritti con successo: %1$d\n\nRimuovi il tag attuale e appoggia il successivo per continuare a scrivere lo stesso dump, oppure premi Interrompi per terminare.</string>
     <string name="dialog_share_title">Invia il file a…</string>
     <string name="dialog_block0_writing_title">Scrivi il blocco produttore (blocco 0)</string>
     <string name="dialog_block0_writing">Il primo blocco del settore 0 di un normale tag MIFARE Classic non è scrivibile.

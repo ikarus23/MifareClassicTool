@@ -244,6 +244,8 @@
     <string name="action_write_mfid">Avanzado: Habilitar escritura al bloque
         de fábrica</string>
     <string name="action_show_options">Mostrar opciones</string>
+    <string name="action_batch_write">Escritura en serie: Escribir este dump en varias etiquetas (con las mismas claves) hasta detenerla</string>
+    <string name="action_stop_batch_write">Detener</string>
     <string name="action_static_ac">Usar estas condiciones de acceso para
         todos los sectores:</string>
     <string name="action_retry_authentication">Reintentar la autenticación si falla</string>
@@ -442,6 +444,7 @@
     <string name="info_no_write_key_for_staging">Error: No se ha encontrado ninguna clave con permisos de escritura
         para el bloque intermedio</string>
     <string name="info_no_restore_staging">Error: No hay permisos de restauración en el bloque intermedio</string>
+    <string name="info_batch_write_stopped">Escritura en serie detenida</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">La antena NFC no está habilitada.
@@ -508,6 +511,8 @@
     <string name="dialog_wait_write_tag_title">Escribiendo…</string>
     <string name="dialog_wait_write_tag">Escribiendo etiqueta…\n(No quites
         la etiqueta)</string>
+    <string name="dialog_batch_write_title">Escritura en serie</string>
+    <string name="dialog_batch_write">Etiquetas escritas correctamente: %1$d\n\nRetira la etiqueta actual y coloca la siguiente para seguir escribiendo el mismo dump, o pulsa Detener para terminar.</string>
     <string name="dialog_share_title">Enviar archivo a…</string>
     <string name="dialog_block0_writing_title">Escribir bloque de fábrica</string>
     <string name="dialog_block0_writing">Escribir en el primer bloque del sector 0

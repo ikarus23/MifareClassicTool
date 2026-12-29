@@ -240,6 +240,8 @@
     <string name="action_write_mfid">Avançado: Habilitar escrita do bloco
         de fábrica</string>
     <string name="action_show_options">Mostrar opções</string>
+    <string name="action_batch_write">Escrita em série: Escrever este dump em várias etiquetas (com as mesmas chaves) até parar</string>
+    <string name="action_stop_batch_write">Parar</string>
     <string name="action_static_ac">Usar estas condições de acesso para
         todos os sectores:</string>
     <string name="action_retry_authentication">Tentar autenticar de novo se falhar</string>
@@ -476,6 +478,8 @@
     <string name="dialog_wait_write_tag_title">Gravando…</string>
     <string name="dialog_wait_write_tag">Gravando etiqueta…\n(Não removas
         a etiqueta)</string>
+    <string name="dialog_batch_write_title">Escrita em série</string>
+    <string name="dialog_batch_write">Etiquetas escritas com sucesso: %1$d\n\nRetire a etiqueta atual e coloque a seguinte para continuar a escrever o mesmo dump, ou prima Parar para terminar.</string>
     <string name="dialog_share_title">Enviar ficheiro de dump a…</string>
     <string name="dialog_block0_writing_title">Gravar bloco de fábrica</string>
     <string name="dialog_block0_writing"><b>Gravar o primeiro bloco do sector 0
@@ -733,6 +737,7 @@
     <string name="info_no_key_for_destination">Erro: Nenhuma chave encontrada para o bloco de destino</string>
     <string name="info_no_key_for_staging">Erro: Nenhuma chave encontrada para o bloco intermédio</string>
     <string name="info_no_restore_staging">Erro: Sem permissão de restauro no bloco intermédio</string>
+    <string name="info_batch_write_stopped">Escrita em série parada</string>
     <string name="info_no_write_key_for_staging">Erro: Nenhuma chave com permissão de escrita encontrada para o bloco intermédio</string>
     <string name="info_not_dec_data">Erro: Os dados devem estar em decimal (0–9)</string>
     <string name="info_staging_equal_destination">Erro: O bloco intermédio e o bloco de destino não podem ser iguais</string>

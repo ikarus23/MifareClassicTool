@@ -84,6 +84,7 @@ class WriteTag : BasicActivity() {
         private const val SIS_VB_INCREASE = "vb_increase"
         private const val SIS_STATIC_AC_ENABLED = "static_ac_enabled"
         private const val SIS_STATIC_AC = "static_ac"
+        private const val SIS_BATCH_WRITE = "batch_write"
         private const val SIS_DUMP_OPTIONS_VISIBLE = "dump_options_visible"
         private const val SIS_VTR_STAGING_SECTOR = "vtr_staging_sector"
         private const val SIS_VTR_STAGING_BLOCK = "vtr_staging_block"
@@ -109,6 +110,29 @@ class WriteTag : BasicActivity() {
 
     /** Pending state of the sector chooser dialog. */
     private var mChooserDump: Array<String>? = null
+
+    /**
+     * True from the moment a batch write session was started (first tag
+     * of the dump written with "batch write" checked) until the user
+     * presses "Stop". While active, touching a new tag ([onNewIntent])
+     * automatically writes the same dump ([mDumpWithPos]) again, reusing
+     * the key map that was mapped for the first tag.
+     */
+    private var mBatchWriteMode: Boolean = false
+
+    /**
+     * True while a batch write attempt (check + write) is currently
+     * running. Used to ignore tag events while a write is already
+     * in progress.
+     */
+    private var mBatchWriteBusy: Boolean = false
+
+    /**
+     * True as soon as the write issues of the first tag of the batch were
+     * accepted by the user (or if there were none).
+     */
+    private var mBatchWriteIssuesAccepted: Boolean = false
+    private var mBatchWriteSuccessCount: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -155,6 +179,9 @@ class WriteTag : BasicActivity() {
                     onWriteManufChange = {
                         mUiState.value = mUiState.value.copy(writeManufBlock = it)
                     },
+                    onBatchWriteChange = {
+                        mUiState.value = mUiState.value.copy(batchWrite = it)
+                    },
                     onStaticAcInfoClick = { showStaticAcInfo() },
                     onWriteManufInfoClick = { showWriteManufInfo(false) },
                     onCloneUidClick = { onCloneUidClick() },
@@ -164,6 +191,7 @@ class WriteTag : BasicActivity() {
                         mUiState.value = mUiState.value.copy(vbIncrease = it)
                     },
                     onTransferRestoreClick = { onValueBlockTransferRestoreClick() },
+                    onStopBatchWriteClick = { onStopBatchWriteClick() },
                     onDialogDismiss = { onDialogDismiss() },
                     onDialogConfirm = { onDialogConfirm() },
                     onSectorToggle = { sector, checked -> onSectorToggle(sector, checked) },
@@ -188,6 +216,7 @@ class WriteTag : BasicActivity() {
         outState.putBoolean(SIS_VB_INCREASE, s.vbIncrease)
         outState.putBoolean(SIS_STATIC_AC_ENABLED, s.staticAcEnabled)
         outState.putString(SIS_STATIC_AC, s.staticAc)
+        outState.putBoolean(SIS_BATCH_WRITE, s.batchWrite)
         outState.putBoolean(SIS_DUMP_OPTIONS_VISIBLE, s.dumpOptionsVisible)
         outState.putString(SIS_VTR_STAGING_SECTOR, s.vtrStagingSector)
         outState.putString(SIS_VTR_STAGING_BLOCK, s.vtrStagingBlock)
@@ -195,6 +224,23 @@ class WriteTag : BasicActivity() {
         outState.putString(SIS_VTR_DEST_BLOCK, s.vtrDestBlock)
         outState.putString(SIS_VTR_VALUE, s.vtrValue)
         outState.putString(SIS_VTR_ADDRESS, s.vtrAddress)
+    }
+
+    /**
+     * While a batch write session is active ([mBatchWriteMode]),
+     * treat every new tag as a request to write the same dump
+     * ([mDumpWithPos]) again, reusing the key map created for the
+     * first tag of the batch.
+     * @param intent The new Intent, e.g. containing a new tag.
+     * @see mBatchWriteMode
+     * @see checkDumpAgainstTag
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (mBatchWriteMode && !mBatchWriteBusy) {
+            mBatchWriteBusy = true
+            checkDumpAgainstTag()
+        }
     }
 
     /**
@@ -217,6 +263,7 @@ class WriteTag : BasicActivity() {
             staticAcEnabled = inState.getBoolean(SIS_STATIC_AC_ENABLED, false),
             staticAc = inState.getString(SIS_STATIC_AC)
                 ?: getString(R.string.text_static_ac_default),
+            batchWrite = inState.getBoolean(SIS_BATCH_WRITE, false),
             dumpOptionsVisible = inState.getBoolean(SIS_DUMP_OPTIONS_VISIBLE, false),
             writeManufBlock = inState.getBoolean("write_manuf_block", false),
             vtrStagingSector = inState.getString(SIS_VTR_STAGING_SECTOR) ?: "",
@@ -302,6 +349,7 @@ class WriteTag : BasicActivity() {
                 mPendingWriteSafe = null
                 mPendingKeyMap = null
                 if (safe != null && keyMap != null) {
+                    mBatchWriteIssuesAccepted = true
                     writeDump(safe, keyMap)
                 }
             }
@@ -317,6 +365,9 @@ class WriteTag : BasicActivity() {
      * Close the dialog currently shown and discard the pending action.
      */
     private fun onDialogDismiss() {
+        if (mUiState.value.dialog is WriteDialog.WriteIssues) {
+            resetBatchWrite()
+        }
         mPendingConfirm = null
         mPendingWriteSafe = null
         mPendingKeyMap = null
@@ -351,6 +402,8 @@ class WriteTag : BasicActivity() {
             }
             CKM_WRITE_DUMP -> {
                 if (resultCode != Activity.RESULT_OK) {
+                    // There is no key map. Don't stay in batch write mode.
+                    resetBatchWrite()
                     ckmError = resultCode
                 } else {
                     checkDumpAgainstTag()
@@ -722,6 +775,9 @@ class WriteTag : BasicActivity() {
      * @see onResult
      */
     private fun onWriteDumpClick() {
+        // Reset any leftover state from a previous batch write session.
+        resetBatchWrite()
+
         val s = mUiState.value
         if (s.staticAcEnabled) {
             val ac = s.staticAc
@@ -853,6 +909,12 @@ class WriteTag : BasicActivity() {
         if (!isSectorInRange(this, false)) {
             return
         }
+
+        // Remember whether this is a batch write session. From here on,
+        // mDumpWithPos won't change anymore, so subsequent tags of the
+        // batch can reuse it as-is.
+        mBatchWriteMode = mUiState.value.batchWrite
+        mBatchWriteBusy = mBatchWriteMode
 
         createKeyMapForDump()
     }
@@ -991,6 +1053,7 @@ class WriteTag : BasicActivity() {
         val reader = Common.checkForTagAndCreateReader(this)
         if (reader == null) {
             Toast.makeText(this, R.string.info_tag_lost_check_dump, Toast.LENGTH_LONG).show()
+            onBatchWriteAttemptFinished(false)
             return
         }
 
@@ -998,12 +1061,14 @@ class WriteTag : BasicActivity() {
         if (currentDump == null || reader.sectorCount - 1 < Collections.max(currentDump.keys)) {
             Toast.makeText(this, R.string.info_tag_too_small, Toast.LENGTH_LONG).show()
             reader.close()
+            onBatchWriteAttemptFinished(false)
             return
         }
 
         val keyMap = Common.getKeyMap()
         if (keyMap == null) {
             reader.close()
+            onBatchWriteAttemptFinished(false)
             return
         }
         val dataPos = HashMap<Int, IntArray>(currentDump.size)
@@ -1021,6 +1086,7 @@ class WriteTag : BasicActivity() {
 
         if (writeOnPos == null) {
             Toast.makeText(this, R.string.info_tag_lost_check_dump, Toast.LENGTH_LONG).show()
+            onBatchWriteAttemptFinished(false)
             return
         }
 
@@ -1065,10 +1131,12 @@ class WriteTag : BasicActivity() {
                         when (checkBlock0(block0, false)) {
                             1 -> {
                                 Toast.makeText(this, R.string.info_tag_lost_check_dump, Toast.LENGTH_LONG).show()
+                                onBatchWriteAttemptFinished(false)
                                 return
                             }
                             2 -> {
                                 Toast.makeText(this, R.string.info_bcc_not_valid, Toast.LENGTH_LONG).show()
+                                onBatchWriteAttemptFinished(false)
                                 return
                             }
                             3 -> addIssue(issues, position, getString(R.string.text_block0_warning))
@@ -1083,6 +1151,7 @@ class WriteTag : BasicActivity() {
                         when (checkAccessConditions(sectorTrailer, false)) {
                             1 -> {
                                 Toast.makeText(this, R.string.info_ac_format_error, Toast.LENGTH_LONG).show()
+                                onBatchWriteAttemptFinished(false)
                                 return
                             }
                             2 -> addIssue(issues, position, getString(R.string.info_irreversible_acs))
@@ -1152,7 +1221,11 @@ class WriteTag : BasicActivity() {
             }
         }
 
-        if (issues.isNotEmpty()) {
+        // In batch write mode, don't bother the user with this dialog for
+        // every single tag of the batch. The issues have to be accepted for
+        // the first tag. For all other tags, the blocks that can't be written
+        // are skipped, like the "write as much as possible" option.
+        if (issues.isNotEmpty() && !(mBatchWriteMode && mBatchWriteIssuesAccepted)) {
             mPendingWriteSafe = writeOnPosSafe
             mPendingKeyMap = keyMap
             mUiState.value = mUiState.value.copy(
@@ -1162,6 +1235,7 @@ class WriteTag : BasicActivity() {
                 )
             )
         } else {
+            mBatchWriteIssuesAccepted = true
             writeDump(writeOnPosSafe, keyMap)
         }
     }
@@ -1189,10 +1263,15 @@ class WriteTag : BasicActivity() {
     ) {
         if (writeOnPos.isEmpty()) {
             Toast.makeText(this, R.string.info_nothing_to_write, Toast.LENGTH_LONG).show()
+            onBatchWriteAttemptFinished(false)
             return
         }
 
-        val reader = Common.checkForTagAndCreateReader(this) ?: return
+        val reader = Common.checkForTagAndCreateReader(this)
+        if (reader == null) {
+            onBatchWriteAttemptFinished(false)
+            return
+        }
 
         var total = 0
         for (sector in writeOnPos.keys) {
@@ -1247,6 +1326,7 @@ class WriteTag : BasicActivity() {
                         reader.close()
                         handler.post {
                             mUiState.value = mUiState.value.copy(progress = null)
+                            onBatchWriteAttemptFinished(false)
                         }
                         return@Thread
                     }
@@ -1264,9 +1344,53 @@ class WriteTag : BasicActivity() {
             handler.post {
                 mUiState.value = mUiState.value.copy(progress = null)
                 Toast.makeText(a, R.string.info_write_successful, Toast.LENGTH_LONG).show()
-                a.finish()
+                if (mBatchWriteMode) {
+                    onBatchWriteAttemptFinished(true)
+                } else {
+                    a.finish()
+                }
             }
         }.start()
+    }
+
+    /**
+     * Called after one batch write attempt (a check + write cycle triggered
+     * either by the initial write or by [onNewIntent]) finished, be it
+     * successfully or not. Unblocks the batch loop for the next tag and
+     * shows the "waiting for next tag" dialog. Does nothing if there is no
+     * batch write session.
+     * @param success True if the tag that was just processed was written
+     * successfully.
+     */
+    private fun onBatchWriteAttemptFinished(success: Boolean) {
+        if (!mBatchWriteMode) {
+            return
+        }
+        mBatchWriteBusy = false
+        if (success) {
+            mBatchWriteSuccessCount++
+        }
+        mUiState.value = mUiState.value.copy(batchWriteCount = mBatchWriteSuccessCount)
+    }
+
+    /**
+     * Stop the batch write session.
+     * @see mBatchWriteMode
+     */
+    private fun onStopBatchWriteClick() {
+        resetBatchWrite()
+        Toast.makeText(this, R.string.info_batch_write_stopped, Toast.LENGTH_SHORT).show()
+    }
+
+    /**
+     * Reset the state of the batch write session and close its dialog.
+     */
+    private fun resetBatchWrite() {
+        mBatchWriteMode = false
+        mBatchWriteBusy = false
+        mBatchWriteIssuesAccepted = false
+        mBatchWriteSuccessCount = 0
+        mUiState.value = mUiState.value.copy(batchWriteCount = null)
     }
 
     // ---------------------------------------------------------------------

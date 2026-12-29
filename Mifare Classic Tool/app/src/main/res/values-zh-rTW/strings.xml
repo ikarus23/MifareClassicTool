@@ -246,6 +246,8 @@
     <string name="action_write_mfid">進階：啟用寫入
         製造商區塊</string>
     <string name="action_show_options">顯示選項</string>
+    <string name="action_batch_write">批次寫入：將此傾印寫入多個標籤（使用相同的金鑰），直到停止</string>
+    <string name="action_stop_batch_write">停止</string>
     <string name="action_static_ac">對所有磁區使用以下存取條件：</string>
     <string name="action_retry_authentication">驗證失敗時重試</string>
     <string name="action_auto_reconnect">進階：金鑰對應過程中標籤斷線時
@@ -431,6 +433,7 @@
     <string name="info_no_write_key_for_staging">錯誤：找不到具有寫入權限的
         暫存區塊金鑰</string>
     <string name="info_no_restore_staging">錯誤：暫存區塊沒有還原權限</string>
+    <string name="info_batch_write_stopped">批次寫入已停止</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">NFC 介面卡尚未啟用。
@@ -488,6 +491,8 @@
     <string name="dialog_tools_menu_title">可用工具</string>
     <string name="dialog_wait_write_tag_title">正在寫入&#8230;</string>
     <string name="dialog_wait_write_tag">正在寫入標籤&#8230;\n(請勿移開標籤)</string>
+    <string name="dialog_batch_write_title">批次寫入</string>
+    <string name="dialog_batch_write">成功寫入的標籤數：%1$d\n\n移開目前的標籤並放上下一個標籤，即可繼續寫入同一傾印；或按「停止」結束批次寫入。</string>
     <string name="dialog_share_title">傳送檔案至…</string>
     <string name="dialog_block0_writing_title">寫入製造商區塊</string>
     <string name="dialog_block0_writing">無法對原版 MIFARE Classic 標籤的

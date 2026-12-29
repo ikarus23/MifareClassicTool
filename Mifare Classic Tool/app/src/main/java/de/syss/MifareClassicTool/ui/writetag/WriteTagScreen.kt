@@ -138,6 +138,7 @@ data class WriteTagUiState(
     val staticAcEnabled: Boolean = false,
     val staticAc: String = "",
     val writeManufBlock: Boolean = false,
+    val batchWrite: Boolean = false,
     val vtrStagingSector: String = "",
     val vtrStagingBlock: String = "",
     val vtrDestSector: String = "",
@@ -147,6 +148,7 @@ data class WriteTagUiState(
     val blockModeAvailable: Boolean = true,
     val factoryFormatAvailable: Boolean = true,
     val dumpButtonFromEditor: Boolean = false,
+    val batchWriteCount: Int? = null,
     val progress: WriteProgress? = null,
     val dialog: WriteDialog? = null
 )
@@ -167,6 +169,7 @@ fun WriteTagScreen(
     onDumpOptionsToggle: (Boolean) -> Unit,
     onStaticAcEnabledChange: (Boolean) -> Unit,
     onWriteManufChange: (Boolean) -> Unit,
+    onBatchWriteChange: (Boolean) -> Unit,
     onStaticAcInfoClick: () -> Unit,
     onWriteManufInfoClick: () -> Unit,
     onCloneUidClick: () -> Unit,
@@ -174,6 +177,7 @@ fun WriteTagScreen(
     onWriteValueClick: () -> Unit,
     onIncreaseChange: (Boolean) -> Unit,
     onTransferRestoreClick: () -> Unit,
+    onStopBatchWriteClick: () -> Unit,
     onDialogDismiss: () -> Unit,
     onDialogConfirm: () -> Unit,
     onSectorToggle: (Int, Boolean) -> Unit,
@@ -273,9 +277,9 @@ fun WriteTagScreen(
                             )
                             Text(
                                 text = stringResource(R.string.action_static_ac),
-                                style = MaterialTheme.typography.bodyLarge
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f)
                             )
-                            Spacer(modifier = Modifier.weight(1f))
                             InfoIconButton(
                                 onClick = onStaticAcInfoClick,
                             )
@@ -292,11 +296,22 @@ fun WriteTagScreen(
                             )
                             Text(
                                 text = stringResource(R.string.action_write_mfid),
-                                style = MaterialTheme.typography.bodyLarge
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f)
                             )
-                            Spacer(modifier = Modifier.weight(1f))
                             InfoIconButton(
                                 onClick = onWriteManufInfoClick,
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(
+                                checked = state.batchWrite,
+                                onCheckedChange = onBatchWriteChange,
+                            )
+                            Text(
+                                text = stringResource(R.string.action_batch_write),
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f)
                             )
                         }
                     }
@@ -507,6 +522,8 @@ fun WriteTagScreen(
         }
     }
 
+    state.batchWriteCount?.let { BatchWriteDialog(it, onStopBatchWriteClick) }
+
     state.progress?.let { WriteProgressDialog(it) }
 
     state.dialog?.let { dialog ->
@@ -658,6 +675,38 @@ private fun InfoIconButton(onClick: () -> Unit) {
             modifier = Modifier.size(24.dp)
         )
     }
+}
+
+/**
+ * Dialog that tells the user a batch write session is active and how many tags
+ * have been written so far. It can only be closed by stopping the batch write.
+ */
+@Composable
+private fun BatchWriteDialog(successCount: Int, onStopClick: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = { },
+        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
+        shape = RoundedCornerShape(24.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        title = {
+            Text(
+                text = stringResource(R.string.dialog_batch_write_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+        },
+        text = {
+            MctDialogText(stringResource(R.string.dialog_batch_write, successCount))
+        },
+        confirmButton = {
+            TextButton(onClick = onStopClick) {
+                Text(
+                    text = stringResource(R.string.action_stop_batch_write),
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    )
 }
 
 /**

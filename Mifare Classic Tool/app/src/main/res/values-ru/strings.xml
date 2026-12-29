@@ -220,6 +220,8 @@
     <string name="action_write_value_block">Написать блок значения</string>
     <string name="action_write_mfid">Дополнительно: Включить запись 0 сектора</string>
     <string name="action_show_options">Показать параметры</string>
+    <string name="action_batch_write">Серийная запись: записывать этот дамп на несколько меток (с теми же ключами) до остановки</string>
+    <string name="action_stop_batch_write">Остановить</string>
     <string name="action_static_ac">Используйте следующие условия доступа для всех секторов:</string>
     <string name="action_retry_authentication">Повторите аутентификацию, если она не удалась</string>
     <string name="action_auto_reconnect">Дополнительно: автоматическое повторное подключение, если метка теряется в процессе сопоставления ключей</string>
@@ -420,6 +422,8 @@
     <string name="dialog_tools_menu_title">Доступные инструменты</string>
     <string name="dialog_wait_write_tag_title">Запись&#8230;</string>
     <string name="dialog_wait_write_tag">Запись метки&#8230;\n(Не убирайте метку)</string>
+    <string name="dialog_batch_write_title">Серийная запись</string>
+    <string name="dialog_batch_write">Успешно записано меток: %1$d\n\nУберите текущую метку и приложите следующую, чтобы продолжить запись того же дампа, или нажмите «Остановить», чтобы закончить.</string>
     <string name="dialog_share_title">Отправить файл на…</string>
     <string name="dialog_block0_writing_title">Записать в блок 0</string>
     <string name="dialog_block0_writing">Запись в первый блок сектора 0
@@ -678,6 +682,7 @@
     <string name="info_no_key_for_destination">Ошибка: не найден ключ для блока назначения.</string>
     <string name="info_no_key_for_staging">Ошибка: не найден ключ для промежуточного блока.</string>
     <string name="info_no_restore_staging">Ошибка: нет прав на восстановление промежуточного блока.</string>
+    <string name="info_batch_write_stopped">Серийная запись остановлена</string>
     <string name="info_no_write_key_for_staging">Ошибка: не найден ключ с правами записи для промежуточного блока.</string>
     <string name="info_not_dec_data">Ошибка: данные должны быть в десятичном формате (0–9).</string>
     <string name="info_staging_equal_destination">Ошибка: промежуточный блок и блок назначения не могут совпадать.</string>
