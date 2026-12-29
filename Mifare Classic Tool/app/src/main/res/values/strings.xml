@@ -135,8 +135,8 @@
     <string name="text_sector_count">Number of Sectors</string>
     <string name="text_block_count">Number of Blocks</string>
     <string name="text_signature">EV1 Signature</string>
-    <string name="text_signature_valid">Verification successful</string>
-    <string name="text_signature_invalid">Verification failed</string>
+    <string name="text_signature_valid">NXP verification successful</string>
+    <string name="text_signature_invalid">NXP verification failed</string>
     <string name="text_vb">VB</string>
     <string name="text_vb_as_int">VB as Int</string>
     <string name="text_addr">Addr</string>

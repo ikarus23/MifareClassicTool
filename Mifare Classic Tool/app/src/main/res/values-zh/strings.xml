@@ -129,8 +129,8 @@
     <string name="text_sector_count">扇区数</string>
     <string name="text_block_count">块数</string>
     <string name="text_signature">EV1 签章</string>
-    <string name="text_signature_valid">验证通过</string>
-    <string name="text_signature_invalid">验证失败</string>
+    <string name="text_signature_valid">NXP 验证通过</string>
+    <string name="text_signature_invalid">NXP 验证失败</string>
     <string name="text_vb">值块数据</string>
     <string name="text_vb_as_int">整数值块</string>
     <string name="text_addr">地址</string>
