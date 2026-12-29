@@ -1256,6 +1256,11 @@ class WriteTag : BasicActivity() {
     /**
      * This method is triggered by [checkDumpAgainstTag] and writes a dump
      * to a tag.
+     * If block 0 is part of the dump, sector 0 is written at the end. Some
+     * magic tags use the new UID as soon as block 0 is written, but Android
+     * keeps using the old one for the authentication. Therefore, no
+     * authentication is possible anymore until the tag is scanned again and
+     * the sector trailer has to be written without a new authentication.
      */
     private fun writeDump(
         writeOnPos: HashMap<Int, HashMap<Int, Int>>,
@@ -1294,10 +1299,23 @@ class WriteTag : BasicActivity() {
         val handler = Handler(Looper.getMainLooper())
         Thread {
             var done = 0
-            for (sector in writeOnPos.keys) {
+            val isWritingBlock0 = writeOnPos[0]?.containsKey(0) == true
+            val sectors = if (isWritingBlock0) {
+                writeOnPos.keys.sortedBy { it == 0 }
+            } else {
+                writeOnPos.keys
+            }
+            for (sector in sectors) {
                 val keys = keyMap.get(sector)
                 val blockMap = writeOnPos[sector] ?: continue
-                for (block in blockMap.keys) {
+                // Block 0 is the last one before the sector trailer.
+                val blocks = if (sector == 0 && isWritingBlock0) {
+                    blockMap.keys.sortedWith(compareBy({ it == 3 }, { it == 0 }, { it }))
+                } else {
+                    blockMap.keys
+                }
+                var block0Key: Pair<ByteArray, Boolean>? = null
+                for (block in blocks) {
                     var writeKey: ByteArray? = null
                     var useAsKeyB = true
                     val wi = blockMap[block]
@@ -1312,7 +1330,11 @@ class WriteTag : BasicActivity() {
                     val dumpData = mDumpWithPos?.get(sector)?.get(block)
                     if (writeKey != null && dumpData != null) {
                         for (i in 0 until 2) {
-                            result = reader.writeBlock(sector, block, dumpData, writeKey, useAsKeyB)
+                            val isAuthenticated = i == 0 && block0Key != null &&
+                                    block0Key.second == useAsKeyB &&
+                                    block0Key.first.contentEquals(writeKey)
+                            result = reader.writeBlock(sector, block, dumpData, writeKey,
+                                useAsKeyB, isAuthenticated)
                             if (result == 0) {
                                 break
                             }
@@ -1320,8 +1342,11 @@ class WriteTag : BasicActivity() {
                     }
 
                     if (result != 0) {
+                        val position = getString(R.string.text_sector) + ": " + sector +
+                                ", " + getString(R.string.text_block) + ": " + block
                         handler.post {
-                            Toast.makeText(a, R.string.info_write_error, Toast.LENGTH_LONG).show()
+                            Toast.makeText(a, position + "\n" + getString(R.string.info_write_error),
+                                Toast.LENGTH_LONG).show()
                         }
                         reader.close()
                         handler.post {
@@ -1329,6 +1354,10 @@ class WriteTag : BasicActivity() {
                             onBatchWriteAttemptFinished(false)
                         }
                         return@Thread
+                    }
+
+                    if (sector == 0 && block == 0 && writeKey != null) {
+                        block0Key = Pair(writeKey, useAsKeyB)
                     }
 
                     done++

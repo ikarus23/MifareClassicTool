@@ -189,6 +189,9 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
      * @param key The MIFARE Classic key for the given sector.
      * @param useAsKeyB If true, key will be treated as key B
      * for authentication.
+     * @param isAuthenticated If true, the authentication will be skipped.
+     * Only use this if the last operation was a successful write to the same
+     * sector with the same key.
      * @return The return codes are:
      * - 0 - Everything went fine.
      * - 1 - Sector index is out of range.
@@ -199,7 +202,8 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
      * @see authenticate
      */
     fun writeBlock(sectorIndex: Int, blockIndex: Int, data: ByteArray,
-                   key: ByteArray, useAsKeyB: Boolean): Int {
+                   key: ByteArray, useAsKeyB: Boolean,
+                   isAuthenticated: Boolean = false): Int {
         if (sectorCount - 1 < sectorIndex) {
             return 1
         }
@@ -209,7 +213,7 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
         if (data.size != 16) {
             return 3
         }
-        if (!authenticate(sectorIndex, key, useAsKeyB)) {
+        if (!isAuthenticated && !authenticate(sectorIndex, key, useAsKeyB)) {
             return 4
         }
         // Write block.
