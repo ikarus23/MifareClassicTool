@@ -277,7 +277,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@xml/layout_border"
-                        android:padding="2dp" >
+                        android:padding="2dp"
+                        android:layout_marginBottom="5dp" >
 
                         <CheckBox
                             android:id="@+id/checkBoxWriteTagDumpWriteManuf"
@@ -299,14 +300,20 @@
                             android:src="@android:drawable/ic_dialog_info" />
                     </RelativeLayout>
 
-                    <CheckBox
-                        android:id="@+id/checkBoxWriteTagDumpBatchWrite"
+                    <RelativeLayout
+                        android:id="@+id/layoutWriteTagDumpBatchWrite"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
                         android:background="@xml/layout_border"
-                        android:padding="2dp"
-                        android:text="@string/action_batch_write" />
+                        android:padding="2dp" >
+
+                        <CheckBox
+                            android:id="@+id/checkBoxWriteTagDumpBatchWrite"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/action_batch_write" />
+
+                    </RelativeLayout>
                 </LinearLayout>
             </LinearLayout>
 

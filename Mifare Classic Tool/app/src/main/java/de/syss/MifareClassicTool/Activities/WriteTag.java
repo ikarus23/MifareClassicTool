@@ -1508,7 +1508,7 @@ public class WriteTag extends BasicActivity {
                 .create();
         }
         mBatchWriteDialogText.setText(getString(
-                R.string.text_batch_write_waiting, mBatchWriteSuccessCount));
+                R.string.dialog_batch_write, mBatchWriteSuccessCount));
         if (!mBatchWriteDialog.isShowing()) {
             mBatchWriteDialog.show();
         }
