@@ -227,6 +227,7 @@ public class Common extends Application {
         super.onCreate();
         mAppContext = getApplicationContext();
         mScale = getResources().getDisplayMetrics().density;
+        EdgeToEdgeCompat.register(this);
 
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
