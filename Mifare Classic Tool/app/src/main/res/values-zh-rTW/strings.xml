@@ -246,7 +246,7 @@
     <string name="action_write_mfid">進階：啟用寫入
         製造商區塊</string>
     <string name="action_show_options">顯示選項</string>
-    <string name="action_batch_write">批次寫入：將此傾印寫入多個標籤（使用相同的金鑰），直到停止</string>
+    <string name="action_batch_write">批次寫入：將此傾印寫入多個標籤，直到停止</string>
     <string name="action_stop_batch_write">停止</string>
     <string name="action_static_ac">對所有磁區使用以下存取條件：</string>
     <string name="action_retry_authentication">驗證失敗時重試</string>
@@ -434,6 +434,8 @@
         暫存區塊金鑰</string>
     <string name="info_no_restore_staging">錯誤：暫存區塊沒有還原權限</string>
     <string name="info_batch_write_stopped">批次寫入已停止</string>
+    <string name="info_batch_write_already_written">此標籤已包含該傾印</string>
+    <string name="info_batch_write_unknown_keys">錯誤：金鑰未知（扇區：%1$d）。未寫入標籤</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">NFC 介面卡尚未啟用。

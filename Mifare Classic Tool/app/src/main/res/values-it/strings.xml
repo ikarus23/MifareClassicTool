@@ -242,7 +242,7 @@
     <string name="action_write_value_block">Scrivi il Value Block</string>
     <string name="action_write_mfid">Avanzato: abilita la scrittura sul blocco 0</string>
     <string name="action_show_options">Mostra le opzioni</string>
-    <string name="action_batch_write">Scrittura in serie: scrivi questo dump su più tag (con le stesse chiavi) fino all\'interruzione</string>
+    <string name="action_batch_write">Scrittura in serie: scrivi questo dump su più tag fino all\'interruzione</string>
     <string name="action_stop_batch_write">Interrompi</string>
     <string name="action_static_ac">Applica queste condizioni di accesso a tutti
         i settori:</string>
@@ -411,6 +411,8 @@
         di scrittura per il blocco sorgente</string>
     <string name="info_no_restore_staging">Errore: Nessun permesso di ripristino nel blocco sorgente</string>
     <string name="info_batch_write_stopped">Scrittura in serie interrotta</string>
+    <string name="info_batch_write_already_written">Questo tag contiene già il dump</string>
+    <string name="info_batch_write_unknown_keys">Errore: Chiavi sconosciute (Settore: %1$d). Il tag non è stato scritto</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">Il lettore NFC non è abilitato.

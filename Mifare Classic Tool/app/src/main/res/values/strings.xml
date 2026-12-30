@@ -248,7 +248,7 @@
         manufacturer block</string>
     <string name="action_show_options">Show Options</string>
     <string name="action_batch_write">Batch write: Write this dump to
-        multiple tags (with the same key map) until stopped</string>
+        multiple tags until stopped</string>
     <string name="action_stop_batch_write">Stop</string>
     <string name="action_static_ac">Use these Access Conditions for all
         sectors:</string>
@@ -447,6 +447,8 @@
         found for staging block</string>
     <string name="info_no_restore_staging">Error: No restore permissions on staging block</string>
     <string name="info_batch_write_stopped">Batch write stopped</string>
+    <string name="info_batch_write_already_written">This tag already contains the dump</string>
+    <string name="info_batch_write_unknown_keys">Error: Unknown keys (Sector: %1$d). The tag was not written</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">The NFC adapter is not enabled.

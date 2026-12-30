@@ -381,6 +381,47 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
     }
 
     /**
+     * Search the keys for the given sectors in a small list of likely keys.
+     * This is a lot faster than creating a full key map with
+     * [buildNextKeyMapPart].
+     * @param likelyKeys The sectors and the keys to test for each of them.
+     * @return A key map (see [getKeyMap]). Sectors without a valid key are
+     * not part of the key map.
+     * @throws IOException If the tag was lost.
+     */
+    @Throws(IOException::class)
+    fun findKeys(likelyKeys: Map<Int, List<ByteArray>>): SparseArray<Array<ByteArray?>> {
+        val prefs = Common.getPreferences()
+        val retryAuth = prefs.getBoolean(Preference.UseRetryAuthentication.toString(), false)
+        val retryCount = if (retryAuth) {
+            prefs.getInt(Preference.RetryAuthenticationCount.toString(), 1)
+        } else {
+            0
+        }
+        val keyMap = SparseArray<Array<ByteArray?>>()
+        // Key reuse is very likely, so try the keys of the last sector first.
+        var lastKeys = listOf<ByteArray>()
+        for ((sector, sectorKeys) in likelyKeys) {
+            val keys = (lastKeys + sectorKeys).distinctBy { Common.bytes2Hex(it) }
+            val found = arrayOfNulls<ByteArray>(2)
+            for (i in 0..1) {
+                val useAsKeyB = i == 1
+                for (attempt in 0..retryCount) {
+                    found[i] = keys.firstOrNull { authenticateDirect(sector, it, useAsKeyB) }
+                    if (found[i] != null) {
+                        break
+                    }
+                }
+            }
+            if (found[0] != null || found[1] != null) {
+                keyMap.put(sector, found)
+                lastKeys = found.filterNotNull()
+            }
+        }
+        return keyMap
+    }
+
+    /**
      * Reset the key map after an error.
      * @return Always -1.
      */

@@ -240,7 +240,7 @@
     <string name="action_write_mfid">Avançado: Habilitar escrita do bloco
         de fábrica</string>
     <string name="action_show_options">Mostrar opções</string>
-    <string name="action_batch_write">Escrita em série: Escrever este dump em várias etiquetas (com as mesmas chaves) até parar</string>
+    <string name="action_batch_write">Escrita em série: Escrever este dump em várias etiquetas até parar</string>
     <string name="action_stop_batch_write">Parar</string>
     <string name="action_static_ac">Usar estas condições de acesso para
         todos os sectores:</string>
@@ -738,6 +738,8 @@
     <string name="info_no_key_for_staging">Erro: Nenhuma chave encontrada para o bloco intermédio</string>
     <string name="info_no_restore_staging">Erro: Sem permissão de restauro no bloco intermédio</string>
     <string name="info_batch_write_stopped">Escrita em série parada</string>
+    <string name="info_batch_write_already_written">Esta etiqueta já contém o dump</string>
+    <string name="info_batch_write_unknown_keys">Erro: Chaves desconhecidas (Setor: %1$d). A etiqueta não foi escrita</string>
     <string name="info_no_write_key_for_staging">Erro: Nenhuma chave com permissão de escrita encontrada para o bloco intermédio</string>
     <string name="info_not_dec_data">Erro: Os dados devem estar em decimal (0–9)</string>
     <string name="info_staging_equal_destination">Erro: O bloco intermédio e o bloco de destino não podem ser iguais</string>

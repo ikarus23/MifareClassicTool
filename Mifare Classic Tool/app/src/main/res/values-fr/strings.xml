@@ -234,7 +234,7 @@
     <string name="action_write_value_block">Écrire Value Block</string>
     <string name="action_write_mfid">Avancé: Activer l\'écriture sur le bloc 0</string>
     <string name="action_show_options">Afficher les options</string>
-    <string name="action_batch_write">Écriture en série: Écrire ce dump sur plusieurs tags (avec les mêmes clés) jusqu\'à l\'arrêt</string>
+    <string name="action_batch_write">Écriture en série: Écrire ce dump sur plusieurs tags jusqu\'à l\'arrêt</string>
     <string name="action_stop_batch_write">Arrêter</string>
     <string name="action_static_ac">Appliquer ces Conditions d\'Accès à tous
         les secteurs:</string>
@@ -740,6 +740,8 @@
     <string name="info_no_key_for_staging">Erreur: Aucune clé trouvée pour le bloc intermédiaire</string>
     <string name="info_no_restore_staging">Erreur: Pas de droit de restauration sur le bloc intermédiaire</string>
     <string name="info_batch_write_stopped">Écriture en série arrêtée</string>
+    <string name="info_batch_write_already_written">Ce tag contient déjà le dump</string>
+    <string name="info_batch_write_unknown_keys">Erreur: Clés inconnues (Secteur: %1$d). Le tag n\'a pas été écrit</string>
     <string name="info_no_write_key_for_staging">Erreur: Aucune clé avec droit d\'écriture trouvée pour le bloc intermédiaire</string>
     <string name="info_not_dec_data">Erreur: La donnée doit être au format décimal (0–9)</string>
     <string name="info_staging_equal_destination">Erreur: Le bloc intermédiaire et le bloc de destination ne peuvent pas être identiques</string>

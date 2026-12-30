@@ -24,12 +24,15 @@ import android.nfc.tech.MifareClassic
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
 import android.util.SparseArray
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.os.BundleCompat
 import de.syss.MifareClassicTool.Common
+import de.syss.MifareClassicTool.MCReader
 import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 import de.syss.MifareClassicTool.ui.writetag.WriteDialog
@@ -40,6 +43,7 @@ import de.syss.MifareClassicTool.ui.writetag.WriteProgress
 import de.syss.MifareClassicTool.ui.writetag.WriteTagScreen
 import de.syss.MifareClassicTool.ui.writetag.WriteTagUiState
 import java.io.File
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.util.ArrayList
 import java.util.Arrays
@@ -84,6 +88,20 @@ class WriteTag : BasicActivity() {
         private const val SIS_VB_INCREASE = "vb_increase"
         private const val SIS_STATIC_AC_ENABLED = "static_ac_enabled"
         private const val SIS_STATIC_AC = "static_ac"
+        private const val LOG_TAG = "WriteTag"
+
+        /**
+         * If a tag that was just written is detected again within this time
+         * (in milliseconds), it was most likely not removed.
+         */
+        private const val SAME_TAG_TIMEOUT = 2000L
+
+        /**
+         * How often the next tag of a batch will be checked before showing
+         * an error.
+         */
+        private const val BATCH_WRITE_CHECK_TRIES = 3
+
         private const val SIS_BATCH_WRITE = "batch_write"
         private const val SIS_DUMP_OPTIONS_VISIBLE = "dump_options_visible"
         private const val SIS_VTR_STAGING_SECTOR = "vtr_staging_sector"
@@ -115,15 +133,17 @@ class WriteTag : BasicActivity() {
      * True from the moment a batch write session was started (first tag
      * of the dump written with "batch write" checked) until the user
      * presses "Stop". While active, touching a new tag ([onNewIntent])
-     * automatically writes the same dump ([mDumpWithPos]) again, reusing
-     * the key map that was mapped for the first tag.
+     * automatically writes the same dump ([mDumpWithPos]) again
+     * ([checkNextBatchTag]).
      */
+    @Volatile
     private var mBatchWriteMode: Boolean = false
 
     /**
      * True while a batch write attempt (check + write) is currently
-     * running. Used to ignore tag events while a write is already
+     * running. Used to postpone tag events while a write is already
      * in progress.
+     * @see mBatchWriteIsTagPending
      */
     private var mBatchWriteBusy: Boolean = false
 
@@ -133,6 +153,31 @@ class WriteTag : BasicActivity() {
      */
     private var mBatchWriteIssuesAccepted: Boolean = false
     private var mBatchWriteSuccessCount: Int = 0
+
+    /**
+     * True if a new tag was detected while a batch write attempt was running
+     * ([mBatchWriteBusy]). The tag will be checked as soon as the attempt is
+     * finished.
+     */
+    @Volatile
+    private var mBatchWriteIsTagPending: Boolean = false
+
+    /**
+     * The last tag of the batch that was written successfully.
+     */
+    private var mBatchWriteLastTag: WrittenTag? = null
+
+    /**
+     * A tag that was written successfully.
+     * @property uid The UID of the tag after writing.
+     * @property blocks The blocks that were written (sector -> blocks).
+     * @property time The time at which the write process finished.
+     */
+    private class WrittenTag(
+        val uid: String,
+        val blocks: Map<Int, Set<Int>>,
+        val time: Long
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -229,17 +274,21 @@ class WriteTag : BasicActivity() {
     /**
      * While a batch write session is active ([mBatchWriteMode]),
      * treat every new tag as a request to write the same dump
-     * ([mDumpWithPos]) again, reusing the key map created for the
-     * first tag of the batch.
+     * ([mDumpWithPos]) again.
      * @param intent The new Intent, e.g. containing a new tag.
      * @see mBatchWriteMode
-     * @see checkDumpAgainstTag
+     * @see checkNextBatchTag
      */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (mBatchWriteMode && !mBatchWriteBusy) {
+        if (!mBatchWriteMode) {
+            return
+        }
+        if (mBatchWriteBusy) {
+            mBatchWriteIsTagPending = true
+        } else {
             mBatchWriteBusy = true
-            checkDumpAgainstTag()
+            checkNextBatchTag()
         }
     }
 
@@ -1045,11 +1094,14 @@ class WriteTag : BasicActivity() {
      * If some of these checks "fail", the user will get a report dialog
      * with the two options to cancel the whole write process or to
      * write as much as possible(call [writeDump]).
+     * @param keyMap The keys of the tag.
      * @see MCReader.isWritableOnPositions
      * @see Common.getOperationRequirements
      * @see writeDump
      */
-    private fun checkDumpAgainstTag() {
+    private fun checkDumpAgainstTag(
+        keyMap: SparseArray<Array<ByteArray?>>? = Common.getKeyMap()
+    ) {
         val reader = Common.checkForTagAndCreateReader(this)
         if (reader == null) {
             Toast.makeText(this, R.string.info_tag_lost_check_dump, Toast.LENGTH_LONG).show()
@@ -1065,7 +1117,6 @@ class WriteTag : BasicActivity() {
             return
         }
 
-        val keyMap = Common.getKeyMap()
         if (keyMap == null) {
             reader.close()
             onBatchWriteAttemptFinished(false)
@@ -1277,6 +1328,7 @@ class WriteTag : BasicActivity() {
             onBatchWriteAttemptFinished(false)
             return
         }
+        val uid = Common.getUID()
 
         var total = 0
         for (sector in writeOnPos.keys) {
@@ -1374,6 +1426,7 @@ class WriteTag : BasicActivity() {
                 mUiState.value = mUiState.value.copy(progress = null)
                 Toast.makeText(a, R.string.info_write_successful, Toast.LENGTH_LONG).show()
                 if (mBatchWriteMode) {
+                    rememberWrittenTag(uid, writeOnPos)
                     onBatchWriteAttemptFinished(true)
                 } else {
                     a.finish()
@@ -1381,6 +1434,203 @@ class WriteTag : BasicActivity() {
             }
         }.start()
     }
+
+    /**
+     * Check the next tag of a batch and write the dump to it. The tags of a
+     * batch don't need to have the same keys. A new tag has the default key,
+     * a tag that was written before (or only in part) has the keys of the
+     * dump. Therefore, the keys are searched for every tag.
+     * If the tag already contains the dump, it will not be written again. This
+     * is always the case if the tag that was just written stays on the device,
+     * because it will be detected as new tag if its UID has changed.
+     * @see MCReader.findKeys
+     * @see isAlreadyWritten
+     * @see checkDumpAgainstTag
+     */
+    private fun checkNextBatchTag() {
+        mBatchWriteIsTagPending = false
+        val detectionTime = SystemClock.elapsedRealtime()
+        val dump = mDumpWithPos
+        val reader = Common.checkForTagAndCreateReader(this)
+        if (dump == null || reader == null) {
+            reader?.close()
+            onBatchWriteAttemptFinished(false)
+            return
+        }
+        if (reader.sectorCount - 1 < Collections.max(dump.keys)) {
+            Toast.makeText(this, R.string.info_tag_too_small, Toast.LENGTH_LONG).show()
+            reader.close()
+            onBatchWriteAttemptFinished(false)
+            return
+        }
+
+        val firstKeyMap = Common.getKeyMap() ?: SparseArray()
+        val lastTag = mBatchWriteLastTag?.takeIf { it.uid == uidToHex(Common.getUID()) }
+        val handler = Handler(Looper.getMainLooper())
+        Thread {
+            var keyMap: SparseArray<Array<ByteArray?>>? = null
+            var isWritten = false
+            var sectorWithoutKeys: Int? = null
+            // The connection might be bad while the tag is being placed on
+            // the device. So give it some more tries.
+            for (i in 0 until BATCH_WRITE_CHECK_TRIES) {
+                if (i > 0) {
+                    Thread.sleep(200)
+                }
+                if (mBatchWriteIsTagPending || !mBatchWriteMode) {
+                    // This tag is gone.
+                    break
+                }
+                try {
+                    reader.connect()
+                    isWritten = lastTag != null && isAlreadyWritten(reader, lastTag)
+                    if (isWritten) {
+                        break
+                    }
+                    val foundKeys = reader.findKeys(dump.keys.sorted().associateWith {
+                        getLikelyKeys(it, firstKeyMap.get(it))
+                    })
+                    keyMap = foundKeys
+                    // Sectors without keys were already accepted for the
+                    // first tag.
+                    sectorWithoutKeys = dump.keys.sorted().firstOrNull {
+                        foundKeys.indexOfKey(it) < 0 && firstKeyMap.indexOfKey(it) >= 0
+                    }
+                    if (sectorWithoutKeys == null) {
+                        break
+                    }
+                } catch (ex: Exception) {
+                    Log.d(LOG_TAG, "Error while checking the next tag of the batch.")
+                    reader.close()
+                }
+            }
+            reader.close()
+
+            handler.post {
+                // The user might have stopped the batch write in the meantime.
+                if (!mBatchWriteMode) {
+                    return@post
+                }
+                if (mBatchWriteIsTagPending) {
+                    // There is already another tag. Check this one instead.
+                    checkNextBatchTag()
+                } else if (isWritten) {
+                    // Is it another tag or did the last tag just stay on the device?
+                    if (lastTag != null && detectionTime - lastTag.time > SAME_TAG_TIMEOUT) {
+                        Toast.makeText(this, R.string.info_batch_write_already_written,
+                            Toast.LENGTH_LONG).show()
+                    }
+                    onBatchWriteAttemptFinished(false)
+                } else if (keyMap == null) {
+                    // Removing the tag that was just written is not an error.
+                    if (lastTag == null) {
+                        Toast.makeText(this, R.string.info_tag_lost_check_dump,
+                            Toast.LENGTH_LONG).show()
+                    }
+                    onBatchWriteAttemptFinished(false)
+                } else if (sectorWithoutKeys != null) {
+                    Toast.makeText(this, getString(R.string.info_batch_write_unknown_keys,
+                        sectorWithoutKeys), Toast.LENGTH_LONG).show()
+                    onBatchWriteAttemptFinished(false)
+                } else {
+                    checkDumpAgainstTag(keyMap)
+                }
+            }
+        }.start()
+    }
+
+    /**
+     * Get the keys a tag of the batch most likely has for a sector: The keys
+     * of the first tag, the keys of the dump and the default key.
+     * @param sector The sector.
+     * @param firstTagKeys The keys (A and B) of the first tag of the batch.
+     * @return List of likely keys.
+     */
+    private fun getLikelyKeys(sector: Int, firstTagKeys: Array<ByteArray?>?): List<ByteArray> {
+        val trailer = mDumpWithPos?.get(sector)?.get(getTrailerIndex(sector))
+        return firstTagKeys.orEmpty().filterNotNull() +
+                listOfNotNull(trailer?.copyOfRange(0, 6), trailer?.copyOfRange(10, 16),
+                    Common.hex2Bytes(MCReader.DEFAULT_KEY))
+    }
+
+    /**
+     * Check if a tag still contains all the data that were written to the last
+     * tag of the batch. Blocks that can't be read are ignored.
+     * @param reader The connected reader.
+     * @param tag The last tag of the batch.
+     * @return True if the tag contains all written data. False otherwise.
+     * @throws IOException If the tag was lost.
+     */
+    @Throws(IOException::class)
+    private fun isAlreadyWritten(reader: MCReader, tag: WrittenTag): Boolean {
+        for ((sector, blocks) in tag.blocks) {
+            val dumpSector = mDumpWithPos?.get(sector) ?: return false
+            val trailerIndex = getTrailerIndex(sector)
+            val trailer = dumpSector[trailerIndex]
+            val isTrailerWritten = trailerIndex in blocks && trailer != null
+            val likelyKeys = if (isTrailerWritten) {
+                listOf(trailer.copyOfRange(0, 6), trailer.copyOfRange(10, 16))
+            } else {
+                getLikelyKeys(sector, Common.getKeyMap()?.get(sector))
+            }
+            val keys = reader.findKeys(mapOf(sector to likelyKeys)).get(sector) ?: return false
+            if (isTrailerWritten && !likelyKeys[0].contentEquals(keys[0])) {
+                return false
+            }
+            val data = reader.mergeSectorData(
+                keys[0]?.let { reader.readSector(sector, it, false) },
+                keys[1]?.let { reader.readSector(sector, it, true) }
+            ) ?: return false
+            for (block in blocks) {
+                val expected = Common.bytes2Hex(dumpSector[block])
+                val isSame = when {
+                    data[block] == MCReader.NO_DATA -> true
+                    // Only compare the Access Conditions of sector trailers.
+                    block == trailerIndex ->
+                        data[block].substring(12, 20) == expected.substring(12, 20)
+                    else -> data[block].equals(expected, ignoreCase = true)
+                }
+                if (!isSame) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    /**
+     * Remember the last tag of the batch that was written successfully.
+     * @param uid The UID of the tag before it was written.
+     * @param writeOnPos The blocks that were written (see [writeDump]).
+     * @see mBatchWriteLastTag
+     */
+    private fun rememberWrittenTag(uid: ByteArray?, writeOnPos: Map<Int, Map<Int, Int>>) {
+        // Writing block 0 changes the UID.
+        val block0 = if (writeOnPos[0]?.containsKey(0) == true) {
+            mDumpWithPos?.get(0)?.get(0)
+        } else {
+            null
+        }
+        mBatchWriteLastTag = WrittenTag(
+            uid = uidToHex(if (uid != null && block0 != null) block0.copyOf(uid.size) else uid),
+            blocks = writeOnPos.mapValues { it.value.keys.toSet() },
+            time = SystemClock.elapsedRealtime()
+        )
+    }
+
+    /**
+     * Convert a UID to a hex string.
+     * @param uid The UID.
+     * @return The UID as hex string or an empty string if there is no UID.
+     */
+    private fun uidToHex(uid: ByteArray?): String = uid?.let { Common.bytes2Hex(it) }.orEmpty()
+
+    /**
+     * Get the index of the sector trailer.
+     * @param sector The sector.
+     * @return Index of the last block of the sector.
+     */
+    private fun getTrailerIndex(sector: Int): Int = if (sector < 32) 3 else 15
 
     /**
      * Called after one batch write attempt (a check + write cycle triggered
@@ -1400,6 +1650,10 @@ class WriteTag : BasicActivity() {
             mBatchWriteSuccessCount++
         }
         mUiState.value = mUiState.value.copy(batchWriteCount = mBatchWriteSuccessCount)
+        if (mBatchWriteIsTagPending) {
+            mBatchWriteBusy = true
+            checkNextBatchTag()
+        }
     }
 
     /**
@@ -1419,6 +1673,8 @@ class WriteTag : BasicActivity() {
         mBatchWriteBusy = false
         mBatchWriteIssuesAccepted = false
         mBatchWriteSuccessCount = 0
+        mBatchWriteIsTagPending = false
+        mBatchWriteLastTag = null
         mUiState.value = mUiState.value.copy(batchWriteCount = null)
     }
 

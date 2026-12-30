@@ -244,7 +244,7 @@
     <string name="action_write_mfid">Avanzado: Habilitar escritura al bloque
         de fábrica</string>
     <string name="action_show_options">Mostrar opciones</string>
-    <string name="action_batch_write">Escritura en serie: Escribir este dump en varias etiquetas (con las mismas claves) hasta detenerla</string>
+    <string name="action_batch_write">Escritura en serie: Escribir este dump en varias etiquetas hasta detenerla</string>
     <string name="action_stop_batch_write">Detener</string>
     <string name="action_static_ac">Usar estas condiciones de acceso para
         todos los sectores:</string>
@@ -445,6 +445,8 @@
         para el bloque intermedio</string>
     <string name="info_no_restore_staging">Error: No hay permisos de restauración en el bloque intermedio</string>
     <string name="info_batch_write_stopped">Escritura en serie detenida</string>
+    <string name="info_batch_write_already_written">Esta etiqueta ya contiene el dump</string>
+    <string name="info_batch_write_unknown_keys">Error: Claves desconocidas (Sector: %1$d). No se ha escrito en la etiqueta</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">La antena NFC no está habilitada.

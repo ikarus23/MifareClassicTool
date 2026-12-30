@@ -220,7 +220,7 @@
     <string name="action_write_value_block">Написать блок значения</string>
     <string name="action_write_mfid">Дополнительно: Включить запись 0 сектора</string>
     <string name="action_show_options">Показать параметры</string>
-    <string name="action_batch_write">Серийная запись: записывать этот дамп на несколько меток (с теми же ключами) до остановки</string>
+    <string name="action_batch_write">Серийная запись: записывать этот дамп на несколько меток до остановки</string>
     <string name="action_stop_batch_write">Остановить</string>
     <string name="action_static_ac">Используйте следующие условия доступа для всех секторов:</string>
     <string name="action_retry_authentication">Повторите аутентификацию, если она не удалась</string>
@@ -683,6 +683,8 @@
     <string name="info_no_key_for_staging">Ошибка: не найден ключ для промежуточного блока.</string>
     <string name="info_no_restore_staging">Ошибка: нет прав на восстановление промежуточного блока.</string>
     <string name="info_batch_write_stopped">Серийная запись остановлена</string>
+    <string name="info_batch_write_already_written">Эта метка уже содержит дамп</string>
+    <string name="info_batch_write_unknown_keys">Ошибка: неизвестные ключи (сектор: %1$d). Метка не записана</string>
     <string name="info_no_write_key_for_staging">Ошибка: не найден ключ с правами записи для промежуточного блока.</string>
     <string name="info_not_dec_data">Ошибка: данные должны быть в десятичном формате (0–9).</string>
     <string name="info_staging_equal_destination">Ошибка: промежуточный блок и блок назначения не могут совпадать.</string>
