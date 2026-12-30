@@ -71,13 +71,10 @@
     <string name="text_ac_pos">Posizione:</string>
     <string name="text_ac_error">Errore: Questa configurazione
         è sconosciuta</string>
-    <string name="text_vb_location">Posizione:</string>
-    <string name="text_vb_value">Valore:</string>
     <string name="text_vb_orig">Originale:</string>
     <string name="text_vb_as_int_decoded">Come intero:</string>
     <string name="text_sector_range">Crea mappa per i settori:</string>
     <string name="text_sector_range_all">Tutti</string>
-    <string name="text_update_colors">Aggiorna i colori</string>
     <string name="text_data">Dati</string>
     <string name="text_value">Valore</string>
     <string name="text_write_dump_info">Scrivi un dump (o solo alcuni settori di esso) su
@@ -133,19 +130,12 @@
     <string name="text_option_info">Informazioni sulle opzioni</string>
     <string name="text_static_ac_default">08778F</string>
     <string name="text_no_key_io_error">Nessuna chiave trovata (o settore morto)</string>
-    <string name="text_ac_label">AC</string>
-    <string name="text_block_0">Blocco 0 (0-4):</string>
-    <string name="text_block_1">Blocco 1 (5-9):</string>
-    <string name="text_block_2">Blocco 2 (10-14):</string>
-    <string name="text_block_3">Blocco 3 (15) - Fine del settore:</string>
     <string name="text_step_1_sector_trailer">Passo 1:
         Scegli le Condizioni di Accesso per la fine del settore</string>
     <string name="text_step_2_data_blocks">Passo 2:
         Scegli le Condizioni di Accesso per i valori dei blocchi</string>
     <string name="text_dump_1">Dump 1 (A)</string>
     <string name="text_dump_2">Dump 2 (B)</string>
-    <string name="text_a">A:</string>
-    <string name="text_b">B:</string>
     <string name="text_dump_from_editor">Dump dall\'editor</string>
     <string name="text_incr_decr_value_block">Incr./Decr. Valore di un Blocco</string>
     <string name="text_increment">Incrementa</string>
@@ -252,6 +242,8 @@
     <string name="action_write_value_block">Scrivi il Value Block</string>
     <string name="action_write_mfid">Avanzato: abilita la scrittura sul blocco 0</string>
     <string name="action_show_options">Mostra le opzioni</string>
+    <string name="action_batch_write">Scrittura in serie: scrivi questo dump su più tag fino all\'interruzione</string>
+    <string name="action_stop_batch_write">Interrompi</string>
     <string name="action_static_ac">Applica queste condizioni di accesso a tutti
         i settori:</string>
     <string name="action_retry_authentication">Riprova l\'autenticazione se fallisce</string>
@@ -285,12 +277,10 @@
     <string name="action_replace">Rimpiazza</string>
     <string name="action_append">Appendi</string>
     <string name="action_do_not_show_again">Non mostare questo messaggio di nuovo</string>
-    <string name="action_chose_dump">Scegli un Dump&#8230;</string>
     <string name="action_dont_save">Non salvare</string>
     <string name="action_save_as_default">Salva come Predefinito</string>
     <string name="action_save_keys">Salva Chiavi</string>
     <string name="action_calc_bcc">Calcola BCC</string>
-    <string name="action_install_external_nfc">Installa l\'app \"External NFC\"</string>
     <string name="action_start_external_nfc">Vai all\'app \"External NFC\"</string>
     <string name="action_external_nfc_is_running">L\'app \"External NFC\" è in esecuzione</string>
     <string name="action_clone_uid">Genera il blocco 0 e clona l\'UID</string>
@@ -350,7 +340,7 @@
     <string name="info_block_out_of_range">Errore: Il blocco non è compreso nell\'intervallo</string>
     <string name="info_not_hex_data">Errore: I dati devono essere in esadecimale (0-9 e A-F)</string>
     <string name="info_not_bin_data">Errore: I dati devono essere in binario (0/1, multipli di 8)</string>
-    <string name="info_not_dec_data">Errore: I dati devono essere in decimale (0-9)</string>
+    <string name="info_not_dec_data">Errore: I dati devono essere in decimale (0–9)</string>
     <string name="info_not_16_byte">Errore: I dati devono essere lunghi esattamente 16 byte (32 caratteri)</string>
     <string name="info_is_not_vb">Errore: Non è un Value Block</string>
     <string name="info_block_not_in_sector">Errore: Il settore non contiene un blocco col numero dato.</string>
@@ -359,7 +349,6 @@
     <string name="info_error_writing_value_block">Errore: blocco senza valore, autorizzazioni insufficienti o valore errato</string>
     <string name="info_write_successful">Dati scritti con successo</string>
     <string name="info_none_key_valid_for_reading">Errore: Nessuna delle chiavi è valida per la lettura</string>
-    <string name="info_not_supported_now">Questa funzione non è supportata in questa versione (forse arriverà in futuro…).</string>
     <string name="info_valid_keys_no_keys">Errore: Ci dev\'essere almeno una chiave</string>
     <string name="info_valid_keys_not_hex">Errore: Alcune chiavi contengono dati non validi (non hex)</string>
     <string name="info_valid_keys_not_6_byte">Errore: Alcune chiavi non sono lunghe 6 byte (12 caratteri)</string>
@@ -421,6 +410,9 @@
     <string name="info_no_write_key_for_staging">Errore: Non è stata trovata alcuna chiave con permessi
         di scrittura per il blocco sorgente</string>
     <string name="info_no_restore_staging">Errore: Nessun permesso di ripristino nel blocco sorgente</string>
+    <string name="info_batch_write_stopped">Scrittura in serie interrotta</string>
+    <string name="info_batch_write_already_written">Questo tag contiene già il dump</string>
+    <string name="info_batch_write_unknown_keys">Errore: Chiavi sconosciute (Settore: %1$d). Il tag non è stato scritto</string>
 
     <!-- Dialog messages -->
     <string name="dialog_nfc_not_enabled">Il lettore NFC non è abilitato.
@@ -475,6 +467,8 @@
     <string name="dialog_tools_menu_title">Strumenti disponibili</string>
     <string name="dialog_wait_write_tag_title">Scrivendo&#8230;</string>
     <string name="dialog_wait_write_tag">Scrivendo sul tag&#8230;\n(Non rimuoverlo)</string>
+    <string name="dialog_batch_write_title">Scrittura in serie</string>
+    <string name="dialog_batch_write">Tag scritti con successo: %1$d\n\nRimuovi il tag attuale e appoggia il successivo per continuare a scrivere lo stesso dump, oppure premi Interrompi per terminare.</string>
     <string name="dialog_share_title">Invia il file a…</string>
     <string name="dialog_block0_writing_title">Scrivi il blocco produttore (blocco 0)</string>
     <string name="dialog_block0_writing">Il primo blocco del settore 0 di un normale tag MIFARE Classic non è scrivibile.
@@ -512,9 +506,9 @@
         Informazioni utili:<br />
         &#8226; <a href="https://github.com/ikarus23/MifareClassicTool/issues">Bug
         Tracker</a><br />
-        &#8226; <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Changelog
+        &#8226; <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">Changelog
         / Cronologia delle Versioni</a><br />
-        &#8226; <a href="http://publications.icaria.de/mct/">Documentazione,
+        &#8226; <a href="https://www.icaria.de/mct/">Documentazione,
         APK, ecc.</a><br />
         &#8226; <a href="http://www.proxmark.org/forum/viewtopic.php?id=1535">Discussione
         sul forum Proxmark</a><br /><br />
@@ -557,7 +551,7 @@
     <string name="dialog_donate_title">Dona</string>
     <string name="dialog_donate"><b>MIFARE Classic Tool è stato aggiornato!</b>
         \nPuoi trovare il
-        <a href="https://raw.github.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">changelog completo</a>
+        <a href="https://raw.githubusercontent.com/ikarus23/MifareClassicTool/master/CHANGELOG.txt">changelog completo</a>
         online.
         \n\nSe le nuove funzionalità, i fix, o l\'app in generale ti hanno aiutato,
         prendi in considerazione la possibilità di aiutare lo sviluppatore. Offrigli una birra! ;)
@@ -620,5 +614,88 @@
     <string name="hint_custom_sector_count">es: 16 per 1K</string>
     <string name="hint_custom_retry_authentication_count">Numero di tentativi</string>
     <string name="hint_key">Esadecimale, 6 byte per riga</string>
+
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC pronto</string>
+    <string name="home_status_ready_desc">Pronto per leggere e scrivere tag MIFARE Classic.</string>
+    <string name="home_status_disabled_title">NFC disattivato</string>
+    <string name="home_status_disabled_desc">Attiva l\'NFC nelle impostazioni di sistema per leggere e scrivere i tag.</string>
+    <string name="home_status_editor_title">Modalità \"solo editor\"</string>
+    <string name="home_status_editor_desc">La lettura e la scrittura dei tag sono disattivate. I file dump e i file con le chiavi possono comunque essere modificati.</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">I tag vengono letti con un lettore esterno tramite l\'app \"External NFC\".</string>
+    <string name="home_status_no_mfc_title">MIFARE Classic non supportato</string>
+    <string name="home_status_no_mfc_desc">Il controller NFC di questo dispositivo non supporta i tag MIFARE Classic.</string>
+    <string name="home_status_no_nfc_title">NFC non supportato</string>
+    <string name="home_status_no_nfc_desc">Questo dispositivo non ha un lettore NFC.</string>
+    <string name="home_group_tag">Tag</string>
+    <string name="home_read_tag_desc">Trova le chiavi e leggi</string>
+    <string name="home_write_tag_desc">Scrivi, clona o formatta</string>
+    <string name="home_group_files">File dump e file con le chiavi</string>
+    <string name="home_group_tools">Strumenti e aiuto</string>
+
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">La scrittura può sovrascrivere i dati esistenti. Usa un tag di prova e fai prima un backup.</string>
+    <string name="diff_expand_all">Espandi tutto</string>
+    <string name="diff_collapse_all">Comprimi tutto</string>
+    <string name="diff_empty_none">Nessun settore diverso (o i settori identici sono nascosti)</string>
+    <string name="diff_empty_select">Scegli due file dump da confrontare</string>
+    <string name="diff_empty_hint">Scegli il dump 1 e il dump 2 qui sopra. Verranno confrontati settore per settore e byte per byte.</string>
+    <string name="diff_only_in_dump1">Solo nel dump 1</string>
+    <string name="diff_only_in_dump2">Solo nel dump 2</string>
+    <string name="diff_identical">Identico</string>
+    <plurals name="diff_n_changes">
+        <item quantity="one">%1$d blocco diverso</item>
+        <item quantity="many">%1$d di blocchi diversi</item>
+        <item quantity="other">%1$d blocchi diversi</item>
+    </plurals>
+    <string name="pref_group_rf_and_auth">Comunicazione RF e autenticazione</string>
+    <string name="pref_group_daily_and_keys">Generale e file con le chiavi</string>
+    <string name="pref_group_display_and_ui">Aspetto e lingua</string>
+    <string name="pref_custom_sector_count_label">Numero di settori (1–40)</string>
+    <string name="pref_retry_auth_count_label">Numero di tentativi (1–1000)</string>
+    <string name="pref_uid_format_title">Formato di visualizzazione dell\'UID</string>
+    <string name="pref_dynamic_colors">Colori dinamici</string>
+    <string name="pref_dynamic_colors_desc">Usa la tavolozza di colori dello sfondo (Android 12+)</string>
+    <string name="pref_uid_format_dialog_title">Scegli il formato di visualizzazione dell\'UID</string>
+    <string name="pref_theme_dialog_title">Scegli il tema</string>
+    <string name="pref_language_dialog_title">Scegli la lingua dell\'app</string>
+    <string name="home_action_uid_log_desc">Cronologia degli UID scansionati</string>
+    <string name="dialog_clear_uid_log">Vuoi davvero cancellare tutta la cronologia degli UID? L\'operazione non può essere annullata.</string>
+    <string name="dialog_delete_file">Vuoi davvero eliminare \"%1$s\"? L\'operazione non può essere annullata.</string>
+    <string name="action_rename_file">Rinomina il File</string>
+    <string name="action_restore_std_keys">Ripristina i file delle chiavi standard</string>
+    <string name="action_rename_and_restore">Rinomina e ripristina</string>
+    <string name="info_rename_error">Errore: Impossibile rinominare il file</string>
+    <string name="info_std_keys_restored">Ripristinato: %1$s</string>
+    <string name="dialog_rename_file">Inserisci un nuovo nome per \"%1$s\":</string>
+    <string name="dialog_restore_std_keys">\"%1$s\" è stato modificato e non corrisponde più al file delle chiavi standard. Scegli un nuovo nome per la tua versione per poter ripristinare il file standard. Le tue chiavi verranno conservate.</string>
+    <string name="dialog_delete_std_key_file">Vuoi davvero eliminare \"%1$s\"? Potrai ripristinare questo file delle chiavi standard in seguito.</string>
+    <string name="text_file_chooser_empty">Premi il pulsante + per creare un nuovo file</string>
+    <string name="text_dump_files">File dump</string>
+    <string name="text_key_files">File con le chiavi</string>
+    <string name="text_choose_file_type">Scegli il formato del file</string>
+    <string name="text_no_ac">Nessuna condizione di accesso</string>
+    <string name="text_data_blocks">Blocchi di dati</string>
+    <string name="text_sector_trailer">Trailer del settore</string>
+    <string name="text_new_key_file">Nuovo file con le chiavi</string>
+    <string name="text_unsaved">Non salvato</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="one">%1$d riga</item>
+        <item quantity="many">%1$d di righe</item>
+        <item quantity="other">%1$d righe</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="one">%1$d chiave</item>
+        <item quantity="many">%1$d di chiavi</item>
+        <item quantity="other">%1$d chiavi</item>
+    </plurals>
+    <string name="text_uid_log_count">Voci: %1$d (le più recenti prima)</string>
+    <string name="action_copy_all">Copia tutto</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_more_options">Altre opzioni</string>
+
+    <!-- Previously untranslated -->
+    <string name="info_value_too_small">Errore: Il valore è troppo piccolo</string>
 
 </resources>
