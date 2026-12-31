@@ -93,6 +93,22 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/linearLayoutMainMenuRow4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" >
+
+                <Button
+                    android:id="@+id/buttonMainManageUserData"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:drawableTop="@drawable/edit_dump"
+                    android:onClick="onOpenDataManagement"
+                    android:text="@string/action_manage_user_data" />
+
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/linearLayoutMainMenuRow3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" >

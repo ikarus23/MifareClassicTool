@@ -35,6 +35,7 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 
 import java.io.File;
+import java.util.Date;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
@@ -172,6 +173,10 @@ public class KeyEditor extends BasicActivity
     public boolean onOptionsItemSelected(MenuItem item) {
         // Handle item selection.
         int id = item.getItemId();
+        if (id == R.id.menuKeyEditorSaveWithDate) {
+            onSaveWithDate();
+            return true;
+        }
         if (id == R.id.menuKeyEditorSave) {
             onSave();
             return true;
@@ -339,6 +344,21 @@ public class KeyEditor extends BasicActivity
             .setNegativeButton(R.string.action_cancel,
                     (dialog, whichButton) -> mCloseAfterSuccessfulSave = false)
             .show();
+    }
+
+    /**
+     * Save the current keys directly into the key directory with a
+     * date and time in the file name (keys_yyyy-MM-dd_HH-mm-ss.keys).
+     * No file name dialog is shown.
+     */
+    private void onSaveWithDate() {
+        if (!Common.isValidKeyFileErrorToast(checkDumpAndUpdateLines(), this)) {
+            return;
+        }
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss",
+                Locale.ROOT);
+        String fileName = "keys_" + fmt.format(new Date()) + ".keys";
+        saveFile(fileName, Common.getFile(Common.KEYS_DIR));
     }
 
     /**

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Teil von MIFARE Classic Tool (MCT). Lizenz: GNU GPL v3 (siehe LICENSE.txt im Repository-Stammverzeichnis).
+-->
+<resources>
+    <string name="title_activity_data_management">Nutzdaten verwalten</string>
+    <string name="action_manage_user_data">Nutzdaten verwalten</string>
+    <string name="action_data_copy">Kopieren</string>
+    <string name="action_data_edit">Bearbeiten</string>
+    <string name="action_data_overwrite">Überschreiben</string>
+    <string name="title_activity_data_copy">Nutzdaten kopieren</string>
+    <string name="title_activity_data_edit">Nutzdaten bearbeiten</string>
+    <string name="title_activity_data_overwrite">Nutzdaten überschreiben</string>
+    <string name="text_data_draft_status_none">Kein Entwurf vorhanden. Kopiere zuerst Blöcke aus einem Dump.</string>
+    <string name="text_data_draft_status">Entwurf: %1$d Block/Blöcke.</string>
+    <string name="text_data_copy_hint">Öffne einen lokalen Dump und wähle Nutzdatenblöcke aus. Kopieren schreibt nichts auf einen Tag.</string>
+    <string name="text_data_choose_source_dump">Dump zum Kopieren auswählen</string>
+    <string name="button_data_open_dump">Lokalen Dump öffnen</string>
+    <string name="text_data_copy_select">%1$d Nutzdatenblock/-blöcke gefunden. Wähle die zu kopierenden Blöcke aus.</string>
+    <string name="text_data_copy_no_blocks">Dieser Dump enthält keine Nutzdatenblöcke mit vollständigen Daten.</string>
+    <string name="action_data_take_over">Ausgewählte Blöcke in Entwurf übernehmen</string>
+    <string name="text_data_block_label">Sektor %1$d, Block %2$d: %3$s</string>
+    <string name="text_data_block_header">Sektor %1$d, Block %2$d</string>
+    <string name="text_data_original">Original: %1$s</string>
+    <string name="hint_data_block_input">32 Hex-Zeichen (16 Byte)</string>
+    <string name="text_data_edit_hint">%1$d Block/Blöcke im Entwurf. Speichere, um Änderungen lokal zu behalten.</string>
+    <string name="info_data_invalid_block">Ungültig: genau 32 Hex-Zeichen (16 Byte) erforderlich.</string>
+    <string name="info_data_fix_before_save">Bitte zuerst ungültige Blöcke korrigieren: %1$d</string>
+    <string name="action_data_save_changes">Änderungen speichern</string>
+    <string name="action_data_discard_changes">Änderungen verwerfen</string>
+    <string name="info_data_changes_saved">Änderungen lokal gespeichert.</string>
+    <string name="info_data_changes_discarded">Nicht gespeicherte Änderungen verworfen.</string>
+    <string name="text_data_overwrite_hold_tag">Halte deinen eigenen Ziel-Tag an das Handy, wähle dann die Schlüsseldatei und prüfe das Ziel.</string>
+    <string name="action_data_check_target">Schlüssel wählen und Ziel prüfen</string>
+    <string name="action_data_recheck">Erneut vergleichen</string>
+    <string name="action_data_write_now">Jetzt überschreiben</string>
+    <string name="text_data_overwrite_checking">Zielblöcke werden gelesen, es wird nichts geschrieben…</string>
+    <string name="text_data_overwrite_ready">Prüfung bestanden. Kontrolliere die Änderungen und drücke dann „Jetzt überschreiben“.</string>
+    <string name="text_data_overwrite_writing">Blöcke werden geschrieben und geprüft…</string>
+    <string name="text_data_change_row">Sektor %1$d, Block %2$d\naktuell: %3$s\nneu:     %4$s\n%5$s</string>
+    <string name="info_data_check_failed">Prüfung fehlgeschlagen, es wurde nichts geschrieben: %1$s</string>
+    <string name="info_data_nothing_to_write">Alle ausgewählten Blöcke sind auf dem Tag bereits identisch.</string>
+    <string name="info_data_write_done">Alle Blöcke geschrieben und verifiziert.</string>
+    <string name="info_data_write_stopped">Abgebrochen: %1$s</string>
+    <string name="info_data_hold_target">Kein Tag am Handy.</string>
+    <string name="info_data_target_changed">Ziel-Tag gewechselt oder entfernt. Prüfung verworfen, bitte erneut vergleichen.</string>
+    <string name="info_data_tag_lost">Tag verloren oder nicht lesbar.</string>
+    <string name="info_data_no_key_for_sector">Kein bekannter Schlüssel für Sektor %1$d gefunden.</string>
+    <string name="info_data_unreadable_block">Block %1$d.%2$d kann mit den bekannten Schlüsseln nicht gelesen werden.</string>
+    <string name="info_data_protected_block">Geschützter Block (Herstellerblock oder Sektor-Trailer) ausgewählt.</string>
+    <string name="info_data_write_error">Schreibfehler.</string>
+    <string name="info_data_no_draft">Kein Entwurf vorhanden.</string>
+    <string name="info_data_source_invalid">Diese Datei ist kein gültiger Dump.</string>
+    <string name="info_data_no_source">Öffne zuerst einen Dump.</string>
+    <string name="info_data_no_blocks_selected">Wähle mindestens einen Block aus.</string>
+    <string name="info_data_draft_saved">%1$d Block/Blöcke in den Entwurf übernommen.</string>
+    <string name="status_data_pending">noch nicht bearbeitet</string>
+    <string name="status_data_skipped">identisch, übersprungen</string>
+    <string name="status_data_verified">verifiziert</string>
+    <string name="status_data_unknown">ungeklärt, Tag prüfen</string>
+    <string name="status_data_not_written">nicht geschrieben</string>
+    <string name="action_save_with_date">Mit Datum speichern</string>
+    <string name="action_data_read_tag">Tag lesen (cardRead)</string>
+    <string name="text_data_reading_tag">Tag wird gelesen, es wird nichts geschrieben…</string>
+    <string name="text_data_read_tag_failed">Lesen des Tags fehlgeschlagen. Prüfe die Schlüsseldatei und halte den Tag ruhig.</string>
+    <string name="action_data_copy_and_write">Kopieren und Einfügen (übernehmen, dann schreiben)</string>
+    <string name="title_data_confirm_overwrite">Überschreiben bestätigen</string>
+    <string name="text_data_confirm_overwrite">%1$d Block/Blöcke werden auf den vorgehaltenen Tag geschrieben. Nur die aufgelisteten Nutzdatenblöcke werden geschrieben, jeder wird danach zurückgelesen. Fortfahren?</string>
+    <string name="info_data_write_cancelled">Abgebrochen. Es wurde nichts geschrieben.</string>
+</resources>
