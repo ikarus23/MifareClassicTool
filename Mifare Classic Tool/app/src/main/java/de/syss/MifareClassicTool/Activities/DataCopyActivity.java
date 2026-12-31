@@ -85,34 +85,48 @@ public class DataCopyActivity extends BasicActivity {
      * @param view The clicked view.
      */
     public void onReadTag(View view) {
-        Tag tag = Common.getTag();
+        final Tag tag = Common.getTag();
         if (tag == null) {
             Toast.makeText(this, R.string.info_data_hold_target, Toast.LENGTH_LONG).show();
             return;
         }
-        int sectors;
-        try {
-            MCReader reader = MCReader.get(tag);
-            if (reader == null) {
-                Toast.makeText(this, R.string.info_data_hold_target, Toast.LENGTH_LONG).show();
-                return;
+        // NFC I/O runs in the background, never on the UI thread.
+        mStatus.setText(R.string.text_data_reading_tag);
+        mWorker.execute(() -> {
+            int count = -1;
+            MCReader reader = null;
+            try {
+                reader = MCReader.get(tag);
+                if (reader != null) {
+                    reader.connect();
+                    count = reader.getSectorCount();
+                }
+            } catch (Exception e) {
+                count = -1;
+            } finally {
+                if (reader != null) {
+                    reader.close();
+                }
             }
-            reader.connect();
-            sectors = reader.getSectorCount();
-            reader.close();
-        } catch (Exception e) {
-            Toast.makeText(this, R.string.info_data_tag_lost, Toast.LENGTH_LONG).show();
-            return;
-        }
-        Intent intent = new Intent(this, KeyMapCreator.class);
-        intent.putExtra(KeyMapCreator.EXTRA_KEYS_DIR,
-                Common.getFile(Common.KEYS_DIR).getAbsolutePath());
-        intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER, false);
-        intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER_FROM, 0);
-        intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER_TO, sectors - 1);
-        intent.putExtra(KeyMapCreator.EXTRA_BUTTON_TEXT,
-                getString(R.string.action_data_read_tag));
-        startActivityForResult(intent, CKM_READ_TAG);
+            final int sectors = count;
+            runOnUiThread(() -> {
+                if (sectors <= 0) {
+                    mStatus.setText(R.string.text_data_read_tag_failed);
+                    Toast.makeText(this, R.string.info_data_tag_lost,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                Intent intent = new Intent(this, KeyMapCreator.class);
+                intent.putExtra(KeyMapCreator.EXTRA_KEYS_DIR,
+                        Common.getFile(Common.KEYS_DIR).getAbsolutePath());
+                intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER, false);
+                intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER_FROM, 0);
+                intent.putExtra(KeyMapCreator.EXTRA_SECTOR_CHOOSER_TO, sectors - 1);
+                intent.putExtra(KeyMapCreator.EXTRA_BUTTON_TEXT,
+                        getString(R.string.action_data_read_tag));
+                startActivityForResult(intent, CKM_READ_TAG);
+            });
+        });
     }
 
     @Override
@@ -141,8 +155,9 @@ public class DataCopyActivity extends BasicActivity {
         mWorker.execute(() -> {
             final TreeMap<Integer, String[]> result = new TreeMap<>();
             boolean ok = false;
-            MCReader reader = MCReader.get(tag);
+            MCReader reader = null;
             try {
+                reader = MCReader.get(tag);
                 if (reader != null) {
                     reader.connect();
                     SparseArray<String[]> read = reader.readAsMuchAsPossible(keys);
