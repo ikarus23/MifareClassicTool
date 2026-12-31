@@ -27,6 +27,8 @@
         android:title="@string/action_save"
         android:showAsAction="ifRoom"
         tools:ignore="AppCompatResource" />
+    <item android:id="@+id/menuKeyEditorSaveWithDate"
+        android:title="@string/action_save_with_date" />
     <item android:id="@+id/menuKeyEditorShare"
         android:icon="@android:drawable/ic_menu_share"
         android:title="@string/action_share"

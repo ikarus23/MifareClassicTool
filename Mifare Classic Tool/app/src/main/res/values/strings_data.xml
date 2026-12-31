@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Part of MIFARE Classic Tool (MCT). Licensed under the GNU General Public
+ License v3 (see LICENSE.txt in the repository root).
+-->
+<resources>
+    <string name="title_activity_data_management">Manage user data</string>
+    <string name="action_manage_user_data">Manage user data</string>
+    <string name="action_data_copy">Copy</string>
+    <string name="action_data_edit">Edit</string>
+    <string name="action_data_overwrite">Overwrite</string>
+    <string name="title_activity_data_copy">Copy user data</string>
+    <string name="title_activity_data_edit">Edit user data</string>
+    <string name="title_activity_data_overwrite">Overwrite user data</string>
+    <string name="text_data_draft_status_none">No draft available. Copy blocks from a dump first.</string>
+    <string name="text_data_draft_status">Draft: %1$d block(s).</string>
+    <string name="text_data_copy_hint">Open a local dump and select user data blocks. Copying does not write to any tag.</string>
+    <string name="text_data_choose_source_dump">Choose the dump to copy from</string>
+    <string name="button_data_open_dump">Open local dump</string>
+    <string name="text_data_copy_select">%1$d user data block(s) found. Select the blocks to copy.</string>
+    <string name="text_data_copy_no_blocks">This dump has no user data blocks with full data.</string>
+    <string name="action_data_take_over">Take selected blocks into draft</string>
+    <string name="text_data_block_label">Sector %1$d, block %2$d: %3$s</string>
+    <string name="text_data_block_header">Sector %1$d, block %2$d</string>
+    <string name="text_data_original">Original: %1$s</string>
+    <string name="hint_data_block_input">32 hex characters (16 bytes)</string>
+    <string name="text_data_edit_hint">%1$d block(s) in draft. Save to keep changes locally.</string>
+    <string name="info_data_invalid_block">Invalid: exactly 32 hex characters (16 bytes) required.</string>
+    <string name="info_data_fix_before_save">Fix invalid block(s) first: %1$d</string>
+    <string name="action_data_save_changes">Save changes</string>
+    <string name="action_data_discard_changes">Discard changes</string>
+    <string name="info_data_changes_saved">Changes saved locally.</string>
+    <string name="info_data_changes_discarded">Unsaved changes discarded.</string>
+    <string name="text_data_overwrite_hold_tag">Hold your own target tag to the phone, then choose the key file and check the target.</string>
+    <string name="action_data_check_target">Choose keys and check target</string>
+    <string name="action_data_recheck">Compare again</string>
+    <string name="action_data_write_now">Overwrite now</string>
+    <string name="text_data_overwrite_checking">Reading target blocks, nothing is written…</string>
+    <string name="text_data_overwrite_ready">Check passed. Review the changes, then press \"Overwrite now\".</string>
+    <string name="text_data_overwrite_writing">Writing and verifying blocks…</string>
+    <string name="text_data_change_row">Sector %1$d, block %2$d\ncurrent: %3$s\nnew:     %4$s\n%5$s</string>
+    <string name="info_data_check_failed">Check failed, nothing was written: %1$s</string>
+    <string name="info_data_nothing_to_write">All selected blocks are already identical on the tag.</string>
+    <string name="info_data_write_done">All blocks written and verified.</string>
+    <string name="info_data_write_stopped">Stopped: %1$s</string>
+    <string name="info_data_hold_target">No tag held to the phone.</string>
+    <string name="info_data_target_changed">Target tag changed or removed. Check discarded, please compare again.</string>
+    <string name="info_data_tag_lost">Tag lost or not readable.</string>
+    <string name="info_data_no_key_for_sector">No known key found for sector %1$d.</string>
+    <string name="info_data_unreadable_block">Block %1$d.%2$d cannot be read with the known keys.</string>
+    <string name="info_data_protected_block">Protected block (manufacturer block or sector trailer) was selected.</string>
+    <string name="info_data_write_error">Write error.</string>
+    <string name="info_data_no_draft">No draft available.</string>
+    <string name="info_data_source_invalid">This file is not a valid dump.</string>
+    <string name="info_data_no_source">Open a dump first.</string>
+    <string name="info_data_no_blocks_selected">Select at least one block.</string>
+    <string name="info_data_draft_saved">%1$d block(s) taken into draft.</string>
+    <string name="status_data_pending">not processed yet</string>
+    <string name="status_data_skipped">identical, skipped</string>
+    <string name="status_data_verified">verified</string>
+    <string name="status_data_unknown">unknown, check the tag</string>
+    <string name="status_data_not_written">not written</string>
+    <string name="action_save_with_date">Save with date</string>
+    <string name="action_data_read_tag">Read tag (cardRead)</string>
+    <string name="text_data_reading_tag">Reading tag, nothing is written…</string>
+    <string name="text_data_read_tag_failed">Reading the tag failed. Check the key file and hold the tag still.</string>
+    <string name="action_data_copy_and_write">Copy and paste (take over, then write)</string>
+    <string name="title_data_confirm_overwrite">Confirm overwrite</string>
+    <string name="text_data_confirm_overwrite">%1$d block(s) will be written to the held tag. Only the listed user data blocks are written, and each is read back afterwards. Continue?</string>
+    <string name="info_data_write_cancelled">Cancelled. Nothing was written.</string>
+</resources>

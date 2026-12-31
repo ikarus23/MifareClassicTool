@@ -810,6 +810,14 @@ public class MainMenu extends AppCompatActivity {
     }
 
     /**
+     * Open the "Nutzdaten verwalten" screen (copy, edit, overwrite user data).
+     * @param view The View object that triggered the method.
+     */
+    public void onOpenDataManagement(View view) {
+        startActivity(new Intent(this, DataManagementActivity.class));
+    }
+
+    /**
      * Open a file chooser ({@link FileChooser}). The
      * Activity result will be processed in
      * {@link #onActivityResult(int, int, Intent)}.

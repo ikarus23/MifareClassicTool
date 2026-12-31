@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textViewDataManagementStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="16dp"
+        android:text="@string/text_data_draft_status_none" />
+
+    <Button
+        android:id="@+id/buttonDataManagementCopy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="onOpenDataCopy"
+        android:text="@string/action_data_copy" />
+
+    <Button
+        android:id="@+id/buttonDataManagementEdit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:enabled="false"
+        android:onClick="onOpenDataEdit"
+        android:text="@string/action_data_edit" />
+
+    <Button
+        android:id="@+id/buttonDataManagementOverwrite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:enabled="false"
+        android:onClick="onOpenDataOverwrite"
+        android:text="@string/action_data_overwrite" />
+
+</LinearLayout>
